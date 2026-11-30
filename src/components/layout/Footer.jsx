@@ -23,7 +23,7 @@ const COLUMNS = [
       { key: 'docEditor', label: 'Document Editor', to: '/products/document-editor' },
       { key: 'templates', label: 'Templates', to: '/products/templates' },
       { key: 'workflows', label: 'Workflows', to: '/products/workflows' },
-      { key: 'reminders', label: 'Smart Reminders', to: '/products/reminders' },
+      { key: 'reminders', label: 'Smart Reminders', to: '/products/workflows' },
       { key: 'ai', label: 'AI Assistant', to: '/products/ai-builder' },
     ],
   },

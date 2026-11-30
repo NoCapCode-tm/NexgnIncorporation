@@ -1,9 +1,7 @@
 import React, { useMemo } from 'react';
-import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FiCode, FiUser, FiEye, FiEdit3 } from 'react-icons/fi';
 import useCurrentPath from '../../hooks/useCurrentPath';
-import { SEOHead } from '../../components/seo/SEOHead';
 import ProductLayout, {
   ProductText,
   ProductSubSection,
@@ -12,16 +10,12 @@ import ProductLayout, {
   ProductBulletList,
 } from '../../components/products/ProductLayout';
 
-const LANGS = ['en', 'es', 'hi'];
-
 /**
  * Solutions > By Industry hub. One page, three sections:
  *   /solutions/startups   /solutions/real-estate   /solutions/agencies
  */
 const IndustriesOverview = () => {
   const { t } = useTranslation();
-  const { lng } = useParams();
-  const currentLng = LANGS.includes(lng) ? lng : 'en';
   const pagePath = useCurrentPath('/solutions/startups');
   const k = 'solutions.industries';
   const tr = (key, fallback) => t(`${k}.${key}`, fallback);
@@ -31,17 +25,6 @@ const IndustriesOverview = () => {
     'seo.description',
     'E-signature workflows tailored to startups, real estate and property management, and agencies and consulting.'
   );
-  const pageUrl = `https://nexgn.cloud/${currentLng}${pagePath}`;
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    '@id': `${pageUrl}#webpage`,
-    url: pageUrl,
-    name: seoTitle,
-    description: seoDescription,
-    inLanguage: currentLng,
-    isPartOf: { '@type': 'WebSite', name: 'Nexgn', url: 'https://nexgn.cloud' },
-  };
 
   const sections = useMemo(
     () => [
@@ -148,18 +131,18 @@ const IndustriesOverview = () => {
   );
 
   return (
-    <>
-      <SEOHead title={seoTitle} description={seoDescription} url={pagePath} schema={schema} />
-      <ProductLayout
-        eyebrow={tr('hero.eyebrow', 'SOLUTIONS')}
-        title={tr('hero.title', 'By Industry')}
-        titleAccent={tr('hero.accent', '(Vertical Markets)')}
-        lead={tr('hero.lead', 'Tailoring the language to match the specific regulatory and operational reality of different verticals.')}
-        align="center"
-        navHeader={tr('nav.header', 'CATEGORIES')}
-        sections={sections}
-      />
-    </>
+    <ProductLayout
+      eyebrow={tr('hero.eyebrow', 'SOLUTIONS')}
+      title={tr('hero.title', 'By Industry')}
+      titleAccent={tr('hero.accent', '(Vertical Markets)')}
+      lead={tr('hero.lead', 'Tailoring the language to match the specific regulatory and operational reality of different verticals.')}
+      align="center"
+      navHeader={tr('nav.header', 'CATEGORIES')}
+      sections={sections}
+      seoTitle={seoTitle}
+      seoDescription={seoDescription}
+      seoUrl={pagePath}
+    />
   );
 };
 

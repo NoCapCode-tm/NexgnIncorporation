@@ -672,7 +672,7 @@ const Contact = () => {
                 >
                   <span className={styles.pinPulse} data-ct="pulse" aria-hidden="true" />
                   <span className={styles.pinFlag} aria-hidden="true">
-                    <img src={`https://flagcdn.com/${o.flag}.svg`} alt="" loading="lazy" />
+                    <img src={`https://flagcdn.com/${o.flag}.svg`} alt="" width="24" height="18" loading="lazy" decoding="async" />
                   </span>
                   <span className={styles.pinTip}>{tr('hq.clickMap', 'Click to view on map')}</span>
                 </a>

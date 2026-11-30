@@ -1,10 +1,15 @@
 import React from 'react';
+import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { SEOHead } from '../../components/seo/SEOHead';
 import LegalLayout, { LegalText, LegalCallout } from '../../components/legal/LegalLayout';
 
+const LANGS = ['en', 'es', 'hi'];
+
 const Terms = () => {
   const { t } = useTranslation();
+  const { lng } = useParams();
+  const currentLng = LANGS.includes(lng) ? lng : 'en';
   const tr = (key, fallback) => t(`legal.terms.${key}`, fallback);
 
   const seoTitle = tr('seo.title', 'Terms of Service | Nexgn Legal Hub');
@@ -18,7 +23,8 @@ const Terms = () => {
     '@type': 'WebPage',
     name: seoTitle,
     description: seoDescription,
-    url: 'https://nexgn.cloud/legal/terms',
+    url: `https://nexgn.cloud/${currentLng}/legal/terms`,
+    inLanguage: currentLng,
     isPartOf: { '@id': 'https://nexgn.cloud/#website' },
   };
 

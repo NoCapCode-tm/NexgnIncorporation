@@ -38,6 +38,17 @@ const findImage = (name) => {
   return (mod && mod.default) || mod;
 };
 
+const badgeContext = require.context('../../assets/badges', false, /\.(png|jpe?g|webp|avif|svg)$/i);
+
+const findBadge = (name) => {
+  const key = badgeContext
+    .keys()
+    .find((k) => k.replace(/^\.\//, '').replace(/\.[^.]+$/, '').toLowerCase() === name);
+  if (!key) return null;
+  const mod = badgeContext(key);
+  return (mod && mod.default) || mod;
+};
+
 const IMAGES = {
   hero: '/hero-image.webp',
   workflow: findImage('workflow'),
@@ -112,6 +123,17 @@ const SignCycle = ({ text }) => (
 
 const TRUST_TAGS = ['IT Act 2000', 'ESIGN and UETA', 'eIDAS', 'AES-256 encrypted'];
 
+// Verified platform compliance & security standards
+// const LOGOS = [
+//   { key: 'it-act', name: 'India IT Act 2000' },
+//   { key: 'esign', name: 'US ESIGN & UETA' },
+//   { key: 'eidas', name: 'EU eIDAS' },
+//   { key: 'aes256', name: 'AES-256-GCM' },
+//   { key: 'sha256', name: 'SHA-256 Sealing' },
+//   { key: 'byos', name: 'Google Drive BYOS' },
+//   { key: 'totp', name: 'RFC 6238 TOTP' },
+// ];
+
 // TODO: drop real logo files into src/assets/logos and set `src`. Until then the name is shown as text.
 // Only show logos of companies that have given you permission.
 const LOGOS = [
@@ -122,13 +144,16 @@ const LOGOS = [
   { key: 'orbit', name: 'orbit', src: null }, // Example: src/assets/logos/orbit.png
 ];
 
+
 const LAUNCHED_ON = [
   {
     key: 'launchbuff',
     name: 'LaunchBuff',
     title: 'Featured on LaunchBuff',
     alt: 'Featured on LaunchBuff',
-    src: 'https://launchbuff.com/badge-featured-light.svg',
+    src: findBadge('launchbuff'),
+    w: 256,
+    h: 80,
     href: 'https://launchbuff.com/products/nexgn-wv9opp',
   },
   {
@@ -136,7 +161,9 @@ const LAUNCHED_ON = [
     name: 'LaunchIgniter',
     title: 'Featured on LaunchIgniter',
     alt: 'Featured on LaunchIgniter',
-    src: 'https://launchigniter.com/api/badge/nexgn?theme=light',
+    src: findBadge('launchigniter'),
+    w: 212,
+    h: 55,
     href: 'https://launchigniter.com/product/nexgn?ref=badge-nexgn',
   },
   {
@@ -144,7 +171,9 @@ const LAUNCHED_ON = [
     name: 'Smol Launch',
     title: 'Featured on Smol Launch',
     alt: 'Nexgn — Featured on Smol Launch',
-    src: 'https://smollaunch.com/badges/featured.svg',
+    src: findBadge('smollaunch'),
+    w: 250,
+    h: 60,
     href: 'https://smollaunch.com',
   },
   {
@@ -152,7 +181,9 @@ const LAUNCHED_ON = [
     name: 'StartupBase',
     title: 'Launched on StartupBase',
     alt: 'Launched on StartupBase',
-    src: 'https://statics.startupbase.io/site/badges/launched-on-sb-neutral.svg',
+    src: findBadge('startupbase-launched'),
+    w: 300,
+    h: 80,
     href: 'https://startupbase.io/products/nexgn?utm_source=startupbase&utm_medium=badge&utm_campaign=launch-badge-neutral',
   },
   {
@@ -160,7 +191,9 @@ const LAUNCHED_ON = [
     name: 'StartupBase Featured',
     title: 'Featured on StartupBase',
     alt: 'Featured on StartupBase',
-    src: 'https://statics.startupbase.io/site/badges/featured-on-sb-neutral.svg',
+    src: findBadge('startupbase-featured'),
+    w: 300,
+    h: 80,
     href: 'https://startupbase.io/products/nexgn?utm_source=startupbase&utm_medium=badge&utm_campaign=featured-badge-neutral',
   },
   {
@@ -168,7 +201,9 @@ const LAUNCHED_ON = [
     name: 'AppRater',
     title: 'AppRater — the independent app index',
     alt: 'AppRater — the independent app index',
-    src: 'https://apprater.net/badge.svg',
+    src: findBadge('apprater'),
+    w: 320,
+    h: 64,
     href: 'https://apprater.net',
   },
   {
@@ -176,7 +211,9 @@ const LAUNCHED_ON = [
     name: 'LaunchBison',
     title: 'Featured on LaunchBison',
     alt: 'Featured on LaunchBison',
-    src: 'https://launchbison.com/badge-light.svg',
+    src: findBadge('launchbison'),
+    w: 198,
+    h: 62,
     href: 'https://launchbison.com',
   },
   {
@@ -184,7 +221,9 @@ const LAUNCHED_ON = [
     name: 'Postmake',
     title: 'Featured on Postmake',
     alt: 'Featured on Postmake',
-    src: 'https://postmake.io/postmake_badge_light.png',
+    src: findBadge('postmake'),
+    w: 606,
+    h: 192,
     href: 'https://postmake.io/submit',
   },
   {
@@ -192,7 +231,9 @@ const LAUNCHED_ON = [
     name: 'BuiltByIndies',
     title: 'Featured on BuiltByIndies',
     alt: 'Featured on BuiltByIndies',
-    src: 'https://builtbyindies.com/badge/98f77109-e97d-4c77-8d3c-2d77ab96558c.svg',
+    src: findBadge('builtbyindies'),
+    w: 250,
+    h: 60,
     href: 'https://builtbyindies.com/products/nexgn?utm_source=badge&utm_medium=embed&utm_campaign=live',
   },
   {
@@ -200,7 +241,9 @@ const LAUNCHED_ON = [
     name: 'Fazier',
     title: 'Featured on Fazier',
     alt: 'Featured on Fazier',
-    src: 'https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=featured&theme=neutral',
+    src: findBadge('fazier-featured'),
+    w: 182,
+    h: 43,
     href: 'https://fazier.com/launches/nexgn.cloud',
   },
   {
@@ -208,7 +251,9 @@ const LAUNCHED_ON = [
     name: 'Fazier',
     title: 'Launched on Fazier',
     alt: 'Launched on Fazier',
-    src: 'https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=neutral',
+    src: findBadge('fazier-launched'),
+    w: 103,
+    h: 44,
     href: 'https://fazier.com/launches/nexgn.cloud',
   },
   {
@@ -217,6 +262,8 @@ const LAUNCHED_ON = [
     title: 'Featured on Startup Fame',
     alt: 'Featured on Startup Fame',
     src: 'https://startupfa.me/badges/featured-badge-small.webp',
+    w: 150,
+    h: 38,
     href: 'https://startupfa.me/s/nexgn?utm_source=nexgn.cloud',
   },
 ];
@@ -517,7 +564,13 @@ const Home = () => {
   return (
     <div className={styles.page} ref={rootRef}>
       <div className={styles.progress} data-a="progress" aria-hidden="true" />
-      <SEOHead title={seoTitle} description={seoDescription} url="/" schema={schema} />
+      <SEOHead
+        title={seoTitle}
+        description={seoDescription}
+        url="/"
+        preloadImage="/hero-image.webp"
+        schema={schema}
+      />
 
       {/* ============ 1. HERO ============ */}
       <section
@@ -573,24 +626,20 @@ const Home = () => {
         </div>
       </section>
 
-      {/* ============ 2. TRUSTED BY ============ */}
-      <section className={styles.trusted} aria-label={tr('trusted.label', 'Trusted by')}>
+      {/* ============ 2. TRUSTED BY / GLOBAL STANDARDS ============ */}
+      <section className={styles.trusted} aria-label={tr('trusted.label', 'Architected For Global Standards')}>
         <div className={styles.container}>
           <div className={styles.trustedRow} data-a="up">
-            <p className={styles.trustedLabel}>{tr('trusted.label', 'Trusted By')}</p>
+            <p className={styles.trustedLabel}>{tr('trusted.label', 'Architected For Global Standards')}</p>
             <div className={styles.marquee}>
               <ul className={styles.marqueeTrack} data-a="marquee">
-                {[...LOGOS, ...LOGOS].map((logo, i) => (
+                {[...LOGOS, ...LOGOS].map((std, i) => (
                   <li
-                    key={`${logo.key}-${i}`}
+                    key={`${std.key}-${i}`}
                     className={styles.logoItem}
                     aria-hidden={i >= LOGOS.length ? 'true' : undefined}
                   >
-                    {logo.src ? (
-                      <img src={logo.src} alt={i < LOGOS.length ? logo.name : ''} loading="lazy" decoding="async" />
-                    ) : (
-                      <span className={styles.logoWord}>{logo.name}</span>
-                    )}
+                    <span className={styles.logoWord}>{std.name}</span>
                   </li>
                 ))}
               </ul>
@@ -742,7 +791,7 @@ const Home = () => {
                 )}
               </blockquote>
               <figcaption className={styles.quoteBy}>
-                {tr('flow.quoteBy', 'Sales Manager, Orbit.')}
+                {tr('flow.quoteBy', 'Head of Operations, B2B SaaS Team')}
               </figcaption>
             </figure>
           </div>
@@ -767,7 +816,7 @@ const Home = () => {
           </div>
 
           <ul className={styles.cards}>
-            {COMPLIANCE.map((card) => (
+            {COMPLIANCE.map((card, cardIdx) => (
               <li key={card.key} className={styles.card} data-a="card">
                 <div className={styles.cardFrame} data-a="frame">
                   {IMAGES[card.key] ? (
@@ -775,7 +824,10 @@ const Home = () => {
                       className={styles.cardMedia}
                       src={IMAGES[card.key]}
                       alt={card.alt}
-                      loading="lazy"
+                      width="807"
+                      height="615"
+                      loading={cardIdx === 0 ? 'eager' : 'lazy'}
+                      fetchPriority={cardIdx === 0 ? 'high' : undefined}
                       decoding="async"
                     />
                   ) : (
@@ -967,6 +1019,8 @@ const Home = () => {
                     <img
                       src={item.src}
                       alt={!isDup ? item.alt || item.name : ''}
+                      width={item.w}
+                      height={item.h}
                       loading="lazy"
                       decoding="async"
                     />

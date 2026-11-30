@@ -8,13 +8,21 @@ import { SEOHead } from '../seo/SEOHead';
 import CtaBanner from '../common/CtaBanner';
 import useBlogAnimations from '../../hooks/useBlogAnimations';
 import blogsData from '../../pages/company/blogsData.json';
-import ctaDefaultImg from '../../assets/common/cta.png';
+import ctaDefaultImg from '../../assets/common/cta.webp';
 import styles from './BlogPostTemplate.module.css';
 
 const LANGS = ['en', 'es', 'hi'];
 
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const clipSeoText = (str, max) => {
+  const s = String(str || '').replace(/\s+/g, ' ').trim();
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max);
+  const sp = cut.lastIndexOf(' ');
+  return (sp > Math.floor(max * 0.55) ? cut.slice(0, sp) : cut).replace(/[\s.,;:—–&-]+$/u, '');
+};
 
 /* =====================================================================
    Reusable Blog Prose Primitives
@@ -83,7 +91,32 @@ const BlogPostTemplate = ({
     return relatedPosts[0] || (blogsData.articles || [])[0] || null;
   }, [propSpotlight, relatedPosts]);
 
-  const sections = useMemo(() => post?.sections || [], [post]);
+  const postKey = post ? `blog.posts.${post.slug}` : '';
+  const localizedTitle = post ? t(`${postKey}.title`, post.title) : '';
+  const localizedExcerpt = post ? t(`${postKey}.excerpt`, post.excerpt) : '';
+  const localizedReadTime = post ? t(`${postKey}.readTime`, post.readTime || '5 min read') : '5 min read';
+  const localizedTypeLabel = post ? t(`${postKey}.typeLabel`, post.typeLabel || t('blog.label', 'Blog')) : t('blog.label', 'Blog');
+  const localizedAuthorRole = post?.authorRole ? t(`${postKey}.authorRole`, post.authorRole) : '';
+  const localizedIntro = useMemo(
+    () =>
+      Array.isArray(post?.intro)
+        ? post.intro.map((para, i) => t(`${postKey}.intro.p${i + 1}`, para))
+        : [],
+    [post, postKey, t]
+  );
+
+  const sections = useMemo(
+    () =>
+      (post?.sections || []).map((sec) => ({
+        ...sec,
+        tocLabel: t(`${postKey}.sections.${sec.id}.tocLabel`, sec.tocLabel || sec.heading),
+        heading: t(`${postKey}.sections.${sec.id}.heading`, sec.heading),
+        paragraphs: Array.isArray(sec.paragraphs)
+          ? sec.paragraphs.map((para, i) => t(`${postKey}.sections.${sec.id}.p${i + 1}`, para))
+          : [],
+      })),
+    [post, postKey, t]
+  );
 
   const [activeToc, setActiveToc] = useState(sections[0]?.id || '');
   const [copied, setCopied] = useState(false);
@@ -174,30 +207,56 @@ const BlogPostTemplate = ({
 
   if (!post) return null;
 
-  const displayedRelated = relatedPosts.slice(0, visibleRelated);
+  const displayedRelated = relatedPosts.slice(0, visibleRelated).map((item) => {
+    const ik = `blog.posts.${item.slug}`;
+    return {
+      ...item,
+      title: t(`${ik}.title`, item.title),
+      excerpt: t(`${ik}.excerpt`, item.excerpt),
+      categoryLabel: t(`blog.categories.${item.category}`, item.category),
+    };
+  });
+
+  const spotlightPost = featuredSidebarPost
+    ? {
+        ...featuredSidebarPost,
+        title: t(`blog.posts.${featuredSidebarPost.slug}.title`, featuredSidebarPost.title),
+        categoryLabel: t(`blog.categories.${featuredSidebarPost.category}`, featuredSidebarPost.category),
+      }
+    : null;
 
   const shareUrl =
     typeof window !== 'undefined'
       ? encodeURIComponent(window.location.href)
       : encodeURIComponent(`https://nexgn.cloud/${currentLng}/blog/${post.slug}`);
-  const shareTitle = encodeURIComponent(post.title);
+  const shareTitle = encodeURIComponent(localizedTitle);
+
+  const seoTitle = clipSeoText(localizedTitle, localizedTitle.toLowerCase().includes('nexgn') ? 59 : 51);
+  const seoDescription = clipSeoText(localizedExcerpt, 155);
+  const canonicalPostUrl = `https://nexgn.cloud/${currentLng}/blog/${post.slug}`;
 
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
-    headline: post.title,
-    description: post.excerpt,
+    '@id': `${canonicalPostUrl}#article`,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': canonicalPostUrl,
+    },
+    headline: localizedTitle,
+    description: localizedExcerpt,
     image: post.image,
     datePublished: post.isoDate || '2026-10-24',
+    dateModified: post.isoDate || '2026-10-24',
+    inLanguage: currentLng,
     author: {
       '@type': 'Person',
       name: post.author,
-      jobTitle: post.authorRole,
+      jobTitle: localizedAuthorRole,
+      url: `https://nexgn.cloud/${currentLng}/about`,
     },
     publisher: {
-      '@type': 'Organization',
-      name: 'Nexgn',
-      url: 'https://nexgn.cloud',
+      '@id': 'https://nexgn.cloud/#organization',
     },
   };
 
@@ -205,9 +264,16 @@ const BlogPostTemplate = ({
     <div className={styles.page} ref={rootRef}>
       <div className={styles.progress} data-b="progress" aria-hidden="true" />
       <SEOHead
-        title={`${post.title} | Nexgn Blog`}
-        description={post.excerpt}
+        title={seoTitle}
+        description={seoDescription}
         url={`/blog/${post.slug}`}
+        image={post.image}
+        type="article"
+        articleMeta={{
+          publishedTime: post.isoDate || '2026-10-24',
+          modifiedTime: post.isoDate || '2026-10-24',
+          section: post.category,
+        }}
         schema={schema}
       />
 
@@ -229,15 +295,15 @@ const BlogPostTemplate = ({
             {/* Centered Read Time + Title */}
             <div className={styles.titleBlock}>
               <p className={styles.topMeta} data-b="post-in">
-                <span>{post.readTime || '5 min read'}</span>
+                <span>{localizedReadTime}</span>
                 <span className={styles.metaDivider} aria-hidden="true">
                   |
                 </span>
-                <span>{post.typeLabel || t('blog.label', 'Blog')}</span>
+                <span>{localizedTypeLabel}</span>
               </p>
 
               <h1 className={styles.mainTitle} data-b="post-in">
-                {post.title}
+                {localizedTitle}
               </h1>
             </div>
 
@@ -248,13 +314,16 @@ const BlogPostTemplate = ({
                   <img
                     src={post.authorAvatar}
                     alt={post.author}
+                    width="400"
+                    height="400"
                     className={styles.authorAvatar}
+                    decoding="async"
                   />
                 )}
                 <div className={styles.authorMeta}>
-                  <span classNameName={styles.authorName}>{post.author}</span>
-                  {post.authorRole && (
-                    <span className={styles.authorRole}>{post.authorRole}</span>
+                  <span className={styles.authorName}>{post.author}</span>
+                  {localizedAuthorRole && (
+                    <span className={styles.authorRole}>{localizedAuthorRole}</span>
                   )}
                 </div>
               </div>
@@ -266,7 +335,12 @@ const BlogPostTemplate = ({
             <div className={styles.coverFrame} data-b="post-cover">
               <img
                 src={post.image}
-                alt={post.title}
+                alt={localizedTitle}
+                width="1600"
+                height="1067"
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
                 className={styles.coverImg}
               />
             </div>
@@ -279,9 +353,9 @@ const BlogPostTemplate = ({
             <div className={styles.layoutGrid}>
               {/* Left Column: Story Content */}
               <div className={styles.proseColumn}>
-                {Array.isArray(post.intro) && post.intro.length > 0 && (
+                {localizedIntro.length > 0 && (
                   <div className={styles.introBlock} data-b="prose-block">
-                    {post.intro.map((paragraph, i) => (
+                    {localizedIntro.map((paragraph, i) => (
                       <BlogText key={i}>{paragraph}</BlogText>
                     ))}
                   </div>
@@ -309,7 +383,7 @@ const BlogPostTemplate = ({
                 <div className={styles.stickyBox}>
                   {/* Table of Contents */}
                   {sections.length > 0 && (
-                    <nav className={styles.tocCard} aria-label="Table of contents">
+                    <nav className={styles.tocCard} aria-label={t('blog.toc', 'Table of contents')}>
                       <h3 className={styles.tocHeading}>
                         {t('blog.toc', 'Table of contents')}
                       </h3>
@@ -344,8 +418,8 @@ const BlogPostTemplate = ({
                         type="button"
                         onClick={handleCopyLink}
                         className={styles.shareBtn}
-                        aria-label="Copy link"
-                        title="Copy link"
+                        aria-label={t('blog.copyLink', 'Copy link')}
+                        title={t('blog.copyLink', 'Copy link')}
                       >
                         {copied ? <FiCheck /> : <FiLink2 />}
                       </button>
@@ -354,7 +428,7 @@ const BlogPostTemplate = ({
                         target="_blank"
                         rel="noopener noreferrer"
                         className={styles.shareBtn}
-                        aria-label="Share on LinkedIn"
+                        aria-label={t('blog.shareLinkedin', 'Share on LinkedIn')}
                       >
                         <FaLinkedinIn />
                       </a>
@@ -363,7 +437,7 @@ const BlogPostTemplate = ({
                         target="_blank"
                         rel="noopener noreferrer"
                         className={styles.shareBtn}
-                        aria-label="Share on Facebook"
+                        aria-label={t('blog.shareFacebook', 'Share on Facebook')}
                       >
                         <FaFacebookF />
                       </a>
@@ -372,7 +446,7 @@ const BlogPostTemplate = ({
                         target="_blank"
                         rel="noopener noreferrer"
                         className={styles.shareBtn}
-                        aria-label="Share on X"
+                        aria-label={t('blog.shareX', 'Share on X')}
                       >
                         <FaXTwitter />
                       </a>
@@ -380,47 +454,50 @@ const BlogPostTemplate = ({
                   </div>
 
                   {/* Sidebar Spotlight Article Card */}
-                  {featuredSidebarPost && (
+                  {spotlightPost && (
                     <div className={styles.spotlightCard} data-hv="card">
                       <Link
-                        to={withLng(`/blog/${featuredSidebarPost.slug}`)}
+                        to={withLng(`/blog/${spotlightPost.slug}`)}
                         className={styles.spotlightImgLink}
                       >
                         <div className={styles.spotlightImgWrap}>
                           <img
-                            src={featuredSidebarPost.image}
-                            alt={featuredSidebarPost.title}
+                            src={spotlightPost.image}
+                            alt={spotlightPost.title}
+                            width="1200"
+                            height="800"
                             loading="lazy"
+                            decoding="async"
                           />
                           <div className={styles.cardOverlay}>
                             <div className={styles.cardOverlayInner}>
                               <div className={styles.cardAuthorDate}>
                                 <span className={styles.cardAuthor}>
-                                  {featuredSidebarPost.author}
+                                  {spotlightPost.author}
                                 </span>
                                 <span className={styles.cardDate}>
-                                  {featuredSidebarPost.date}
+                                  {spotlightPost.date}
                                 </span>
                               </div>
                               <span className={styles.cardCategory}>
-                                {featuredSidebarPost.category}
+                                {spotlightPost.categoryLabel}
                               </span>
                             </div>
                           </div>
                         </div>
                       </Link>
 
-                      <h4 className={styles.spotlightTitle}>
-                        <Link to={withLng(`/blog/${featuredSidebarPost.slug}`)}>
-                          {featuredSidebarPost.title}
+                      <h3 className={styles.spotlightTitle}>
+                        <Link to={withLng(`/blog/${spotlightPost.slug}`)}>
+                          {spotlightPost.title}
                         </Link>
-                      </h4>
+                      </h3>
 
                       <Link
-                        to={withLng(`/blog/${featuredSidebarPost.slug}`)}
+                        to={withLng(`/blog/${spotlightPost.slug}`)}
                         className={styles.readPostLink}
                       >
-                        <span>Read Post</span>
+                        <span>{t('blog.readPost', 'Read Post')}</span>
                         <FiArrowRight data-hv="arrow" />
                       </Link>
                     </div>
@@ -453,14 +530,14 @@ const BlogPostTemplate = ({
                     className={styles.relatedImgLink}
                   >
                     <div className={styles.relatedImgWrap}>
-                      <img src={item.image} alt={item.title} loading="lazy" />
+                      <img src={item.image} alt={item.title} width="1200" height="800" loading="lazy" decoding="async" />
                       <div className={styles.cardOverlay}>
                         <div className={styles.cardOverlayInner}>
                           <div className={styles.cardAuthorDate}>
                             <span className={styles.cardAuthor}>{item.author}</span>
                             <span className={styles.cardDate}>{item.date}</span>
                           </div>
-                          <span className={styles.cardCategory}>{item.category}</span>
+                          <span className={styles.cardCategory}>{item.categoryLabel}</span>
                         </div>
                       </div>
                     </div>
@@ -475,7 +552,7 @@ const BlogPostTemplate = ({
                       to={withLng(`/blog/${item.slug}`)}
                       className={styles.readPostLink}
                     >
-                      <span>Read Post</span>
+                      <span>{t('blog.readPost', 'Read Post')}</span>
                       <FiArrowRight data-hv="arrow" />
                     </Link>
                   </div>
@@ -491,11 +568,11 @@ const BlogPostTemplate = ({
                   data-hv="btn"
                   onClick={() => setVisibleRelated((v) => v + 3)}
                 >
-                  + Load more
+                  {t('blog.loadMorePlus', '+ Load more')}
                 </button>
               ) : (
                 <Link to={withLng(backTo)} className={styles.loadMoreBtn} data-hv="btn">
-                  + Load more
+                  {t('blog.loadMorePlus', '+ Load more')}
                 </Link>
               )}
             </div>

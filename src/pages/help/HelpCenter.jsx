@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FiSearch, FiChevronDown, FiPlus, FiMinus, FiX } from 'react-icons/fi';
 import { HiOutlineSparkles } from 'react-icons/hi2';
@@ -393,8 +393,13 @@ const HELP_CATEGORIES = [
   },
 ];
 
+const LANGS = ['en', 'es', 'hi'];
+
 const HelpCenter = () => {
   const { t } = useTranslation();
+  const { lng } = useParams();
+  const currentLng = LANGS.includes(lng) ? lng : 'en';
+  const withLng = (p) => `/${currentLng}${p.startsWith('/') ? p : `/${p}`}`;
   const tr = (key, fallback) => t(`helpCenter.${key}`, fallback);
 
   const [searchQuery, setSearchQuery] = useState('');
@@ -644,7 +649,7 @@ const HelpCenter = () => {
                       "Can't find the answer you're looking for? Reach out to our support and engineering team, and we'll get back to you as soon as possible."
                     )}
                   </p>
-                  <Link to="/contact" className={styles.supportBtn} data-hv="lift">
+                  <Link to={withLng('/contact')} className={styles.supportBtn} data-hv="lift">
                     <span>{tr('support.button', 'Contact Support')}</span>
                     <HiOutlineSparkles className={styles.supportBtnIcon} aria-hidden="true" />
                   </Link>
@@ -656,7 +661,7 @@ const HelpCenter = () => {
             </aside>
 
             {/* Right Main Column: Category Accordions */}
-            <main className={styles.mainContent}>
+            <div className={styles.mainContent}>
               {filteredCategories.length === 0 ? (
                 <div className={styles.emptyState} data-h="article">
                   <h2 className={styles.emptyTitle}>
@@ -855,7 +860,7 @@ const HelpCenter = () => {
                     "Can't find the answer you're looking for? Reach out to our support and engineering team, and we'll get back to you as soon as possible."
                   )}
                 </p>
-                <Link to="/contact" className={styles.supportBtn} data-hv="lift">
+                <Link to={withLng('/contact')} className={styles.supportBtn} data-hv="lift">
                   <span>{tr('support.button', 'Contact Support')}</span>
                   <HiOutlineSparkles className={styles.supportBtnIcon} aria-hidden="true" />
                 </Link>
@@ -863,7 +868,7 @@ const HelpCenter = () => {
                   support@nexgn.cloud
                 </a>
               </div>
-            </main>
+            </div>
           </div>
         </div>
       </section>

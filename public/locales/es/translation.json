@@ -5,8 +5,8 @@
     "share": "Compartir este artículo",
     "related": "Artículos relacionados",
     "seo": {
-      "title": "Blog y Prensa | Nexgn",
-      "description": "Lee los últimos análisis de los equipos legal y de ingeniería de Nexgn sobre infraestructura segura, cumplimiento de firma electrónica y notas de prensa corporativas."
+      "title": "Blog de Ingeniería Legal y Comunicados",
+      "description": "Análisis de ingeniería y equipo legal sobre sellado criptográfico, validez jurídica global de firma electrónica, arquitectura verde y lanzamientos."
     },
     "hero": {
       "eyebrow": "TUS NOVEDADES",
@@ -231,19 +231,19 @@
         }
       },
       "press-1": {
-        "title": "Nexgn anuncia una ronda Serie A de 10 millones de dólares para escalar flujos de acuerdos con IA",
-        "excerpt": "Nexgn asegura financiación Serie A para expandir globalmente su infraestructura de firma electrónica zero-trust e inteligencia contractual mediante IA de retención cero.",
+        "title": "Nexgn lanza BYOS con Google Drive y flujos automatizados de contratos",
+        "excerpt": "La sincronización Bring Your Own Storage y el enrutamiento automático guardan PDFs firmados y certificados SHA-256 directo en tu Google Drive.",
         "readTime": "3 min de lectura",
         "typeLabel": "Nota de prensa",
         "authorRole": "Fundador y CEO",
         "intro": {
-          "p1": "Nexgn anunció hoy una financiación Serie A de 10 millones de dólares para acelerar el despliegue global de su plataforma de firma electrónica zero-trust y gestión inteligente del ciclo de vida contractual."
+          "p1": "Nexgn presentó hoy la sincronización nativa Bring Your Own Storage (BYOS) con Google Drive junto con el enrutamiento automático multi-firmante."
         },
         "sections": {
           "expanding-global-infrastructure": {
-            "tocLabel": "Expansión de la infraestructura Zero-Trust",
-            "heading": "Expansión de la infraestructura Zero-Trust",
-            "p1": "El nuevo capital permitirá escalar la REST API de alta capacidad de Nexgn, ampliar las herramientas de cumplimiento regional en la India, Estados Unidos y la Unión Europea, y profundizar en los flujos contractuales nativos con IA."
+            "tocLabel": "Arquitectura BYOS sin duplicación",
+            "heading": "Arquitectura BYOS sin duplicación",
+            "p1": "En lugar de retener contratos ejecutados en silos propietarios, los acuerdos completados y los certificados SHA-256 se sincronizan directo a tus carpetas de Google Workspace en India, EE. UU. y la UE."
           }
         }
       },
@@ -450,8 +450,8 @@
   },
   "about": {
     "seo": {
-      "title": "Acerca de Nexgn | Construyendo la infraestructura para los acuerdos modernos",
-      "description": "Nexgn es una plataforma unificada de acuerdos creada por el equipo de NoCapCode en la India: firmas digitales seguras, enrutamiento automatizado e infraestructura sostenible."
+      "title": "Sobre Nosotros | Infraestructura de Acuerdos",
+      "description": "Plataforma unificada creada por el equipo de ingeniería de NoCapCode en India y EE. UU.: firmas digitales seguras, flujos automáticos y bajo impacto."
     },
     "values": {
       "eng": {
@@ -500,8 +500,8 @@
   },
   "contact": {
     "seo": {
-      "title": "Contáctanos | Nexgn",
-      "description": "Ponte en contacto con los equipos de soporte, seguridad y empresas de Nexgn, envíanos un mensaje o encuentra nuestras oficinas en Estados Unidos y la India."
+      "title": "Contacto: Soporte, Seguridad y Ventas",
+      "description": "Escribe a nuestro equipo de soporte, seguridad o ventas corporativas, envía dudas de API o consulta nuestras oficinas en Santa Fe e India."
     },
     "hero": {
       "eyebrow": "Contáctanos",
@@ -569,8 +569,8 @@
   },
   "home": {
     "seo": {
-      "title": "Software gratuito de firma electrónica para India y el mundo",
-      "description": "Crea, firma y automatiza documentos legalmente vinculantes desde cualquier dispositivo. Nexgn está desarrollado en la India, cumple con IT Act, ESIGN, UETA y eIDAS, y cuenta con cifrado AES-256. Empieza gratis."
+      "title": "Firma Electrónica Gratis: Global | Nexgn",
+      "description": "Crea, firma y automatiza contratos legales desde cualquier dispositivo. Cumple con IT Act, ESIGN, UETA y eIDAS con cifrado AES-256. Empieza gratis."
     },
     "hero": {
       "line1a": "Crea.",
@@ -590,7 +590,7 @@
       }
     },
     "trusted": {
-      "label": "Con la confianza de"
+      "label": "Diseñado para estándares globales"
     },
     "impact": {
       "eyebrow": "Sostenibilidad y eficiencia",
@@ -605,7 +605,7 @@
       "lead2": "Nada de lo que les sobra.",
       "tabs": "Pasos del flujo de trabajo",
       "quote": "“Pasamos de perseguir firmas por correo electrónico a conseguir acuerdos firmados en minutos. Marca un antes y un después.”",
-      "quoteBy": "Gerente de ventas, Orbit.",
+      "quoteBy": "Dirección de Operaciones, Equipo Beta SaaS",
       "prepare": {
         "label": "Prepara",
         "title": "Deja cada documento listo para firmar.",
@@ -754,8 +754,8 @@
   },
   "pricing": {
     "seo": {
-      "title": "Precios — Planes simples y fijos ($0, $9, $19/mes)",
-      "description": "Precios transparentes de firma electrónica desde $0 Gratis (19 sobres/mes), $9 Inicial y $19/mes Empresas con 15 puestos y sobres ilimitados. Sin cargos ocultos por sobre."
+      "title": "Precios — Planes Fijos ($0, $9 y $19/mes)",
+      "description": "Tarifas claras sin cobros por sobre: $0 Gratis (19/mes), $9 Starter y $19/mes Business con 15 puestos y sobres ilimitados. Cancela cuando quieras."
     },
     "banner": {
       "title": "Detalles de precios"
@@ -876,8 +876,8 @@
   },
   "helpCenter": {
     "seo": {
-      "title": "Centro de ayuda de Nexgn | Soporte, documentación y preguntas frecuentes",
-      "description": "Busca en el Centro de ayuda de Nexgn respuestas sobre preparación de documentos, firmas electrónicas sin fricción, cumplimiento de ESIGN/eIDAS/IT Act, webhooks de API, resúmenes con IA y almacenamiento en la nube BYOS."
+      "title": "Centro de Ayuda: Guías, API y Preguntas",
+      "description": "Guías sobre preparación documental, firma sin cuenta, validez IT Act/ESIGN/eIDAS, webhooks REST, resúmenes con IA y almacenamiento Google Drive BYOS."
     },
     "hero": {
       "title": "Centro de ayuda de Nexgn",
@@ -1180,8 +1180,8 @@
   "legal": {
     "aup": {
       "seo": {
-        "title": "Política de Uso Aceptable | Centro Legal",
-        "description": "Consulta la Política de Uso Aceptable de Nexgn que detalla las actividades prohibidas, las normas antispam y los estándares de cumplimiento."
+        "title": "Política de Uso Aceptable y Antispam",
+        "description": "Normas de uso lícito para envío documental, prohibición de spam o suplantación, límites de uso en API y obligaciones de seguridad de cuenta."
       },
       "policy": {
         "prohibited": {
@@ -1209,8 +1209,8 @@
     },
     "cookies": {
       "seo": {
-        "title": "Política de Cookies | Centro Legal",
-        "description": "Conoce cómo Nexgn utiliza cookies y almacenamiento local para la autenticación segura, continuidad de sesión, verificación de firmantes y analítica orientada a la privacidad."
+        "title": "Política de Cookies y Almacenamiento Local",
+        "description": "Descubre cómo usamos cookies esenciales y almacenamiento local para autenticación segura, verificación de firmantes, idioma y analítica privada."
       },
       "section": {
         "how": {
@@ -1323,8 +1323,8 @@
     },
     "dpa": {
       "seo": {
-        "title": "Anexo de Tratamiento de Datos (DPA) | Centro Legal de Nexgn",
-        "description": "Revisa y descarga el Anexo de Tratamiento de Datos (DPA) de Nexgn, donde se detallan nuestros compromisos de seguridad y privacidad conforme al GDPR, UK GDPR y la DPDP Act de la India."
+        "title": "Anexo de Tratamiento de Datos (GDPR y DPDP)",
+        "description": "Descarga el Anexo de Tratamiento de Datos prefirmado con garantías de seguridad, plazos de brechas y transferencias bajo GDPR y ley DPDP."
       },
       "hero": {
         "eyebrow": "CENTRO LEGAL",
@@ -1340,8 +1340,8 @@
     },
     "privacy": {
       "seo": {
-        "title": "Política de Privacidad | Centro Legal",
-        "description": "Revisa la Política de Privacidad de Nexgn para conocer nuestro rol como encargado del tratamiento, la recopilación de telemetría y nuestras estrictas garantías de aislamiento de datos para IA."
+        "title": "Política de Privacidad y Tratamiento de Datos",
+        "description": "Conoce cómo procesamos metadatos operativos, la minimización de telemetría, límites de almacenamiento BYOS y el aislamiento total de contratos."
       },
       "section": {
         "role": {
@@ -1394,8 +1394,8 @@
     },
     "refunds": {
       "seo": {
-        "title": "Política de Reembolsos y Cancelación | Centro Legal de Nexgn",
-        "description": "Consulta las políticas de reembolso, cancelación y prorrateo de Nexgn para nuestra plataforma de firma electrónica."
+        "title": "Política de Reembolsos, Prorrateo y Bajas",
+        "description": "Condiciones transparentes sobre cancelación mensual o anual, prorrateo de facturación, reintentos de cobro y solicitudes de reembolso elegibles."
       },
       "hero": {
         "eyebrow": "CENTRO LEGAL",
@@ -1424,8 +1424,8 @@
     },
     "terms": {
       "seo": {
-        "title": "Términos de Servicio | Centro Legal de Nexgn",
-        "description": "Lee los Términos de Servicio de Nexgn: aceptación de términos, nuestro modelo Bring Your Own Storage, uso de la API y límites de frecuencia, y limitación de responsabilidad."
+        "title": "Términos de Servicio y Modelo BYOS | Legal",
+        "description": "Consulta los Términos de Servicio sobre aceptación de uso, responsabilidades del modelo Bring Your Own Storage, límites de API y responsabilidad."
       },
       "section": {
         "acceptance": {
@@ -1473,13 +1473,13 @@
   "products": {
     "intelligence": {
       "seo": {
-        "title": "Inteligencia (Nexgn AI) | Nexgn",
-        "description": "Nexgn AI resume los acuerdos antes de que firmes y redacta nuevas plantillas a partir de una indicación en lenguaje natural, siempre con supervisión humana."
+        "title": "IA para Resúmenes y Plantillas Legales",
+        "description": "Resume contratos largos antes de firmar y redacta plantillas desde texto natural con supervisión humana y garantía estricta de cero retención."
       },
       "summary": {
         "navLabel": "Resumen de acuerdos con AI",
         "title": "Resumen de acuerdos con AI",
-        "subtitle": "Entiende el acuerdo antes de firmarlo.",
+        "subtitle": "Extrae obligaciones clave, pagos y plazos de rescisión antes de firmar con retención cero y sin entrenar modelos.",
         "beforeAfter": {
           "title": "Antes/Después",
           "desc": "Los acuerdos extensos son difíciles de leer contra reloj. Nexgn AI extrae las cláusulas más importantes para que los firmantes sepan exactamente qué están aceptando antes de firmar. Un bloque denso de jerga legal, junto a un resumen claro de 5 puntos generado por AI que extrae las condiciones de pago, las cláusulas de rescisión y las fechas de vigencia.",
@@ -1495,7 +1495,7 @@
       "builder": {
         "navLabel": "Generador de plantillas con AI",
         "title": "Generador de plantillas con AI",
-        "subtitle": "Describe el acuerdo. Nexgn redacta el borrador.",
+        "subtitle": "Genera borradores de plantillas reutilizables desde descripciones simples manteniendo control humano completo de revisión.",
         "chat": {
           "title": "Chat",
           "desc": "Describe en lenguaje natural el acuerdo que necesitas, incluyendo el rol y la jurisdicción, y Nexgn AI prepara un primer borrador.",
@@ -1520,13 +1520,13 @@
     },
     "core": {
       "seo": {
-        "title": "Productos principales de acuerdos | Nexgn",
-        "description": "Explora los productos principales de acuerdos de Nexgn: firma electrónica con validez legal, editor de documentos de arrastrar y soltar, plantillas reutilizables y flujos de trabajo y programador automatizados de acuerdos."
+        "title": "Firma Electrónica, Editor PDF y Flujos",
+        "description": "Firmas electrónicas vinculantes, editor visual de PDF, plantillas reutilizables y flujos automáticos de aprobación desde un único espacio de trabajo."
       },
       "esignature": {
         "navLabel": "Firma electrónica",
         "title": "Firma electrónica",
-        "subtitle": "Firma acuerdos en minutos, no en días.",
+        "subtitle": "Envía y firma contratos legalmente vinculantes desde móvil o escritorio en minutos sin exigir registro al firmante.",
         "desc": "Envía documentos a uno o varios firmantes con orden de firma definido, asignación de roles y seguimiento criptográfico en tiempo real.",
         "noAccount": {
           "title": "Sin necesidad de cuenta",
@@ -1554,7 +1554,7 @@
       "editor": {
         "navLabel": "Editor de documentos",
         "title": "Editor de documentos",
-        "subtitle": "Convierte cualquier PDF en un acuerdo interactivo.",
+        "subtitle": "Prepara PDFs con editor visual de arrastrar y soltar para campos de firma, fecha, texto, casillas y orden de firmantes.",
         "widgets": {
           "title": "Cuadrícula de widgets",
           "desc": "Arrastra y suelta campos de entrada validados directamente sobre el lienzo de tu documento y asigna cada campo a un rol de destinatario específico con precisión diferenciada por color:",
@@ -1574,7 +1574,7 @@
       "templates": {
         "navLabel": "Plantillas",
         "title": "Plantillas",
-        "subtitle": "Crea una vez. Envía mil veces.",
+        "subtitle": "Guarda NDAs, ofertas y contratos frecuentes una vez para enviar acuerdos estandarizados en cuestión de segundos.",
         "discovery": {
           "title": "Flujo visual",
           "desc": "Estandariza tus acuerdos más frecuentes para que tu equipo nunca tenga que volver a subir archivos PDF ni arrastrar campos desde cero:",
@@ -1593,7 +1593,7 @@
       "workflows": {
         "navLabel": "Flujos de trabajo y programador de acuerdos",
         "title": "Flujos de trabajo y programador de acuerdos",
-        "subtitle": "Pon el ciclo de vida de tus contratos en piloto automático.",
+        "subtitle": "Automatiza enrutamiento multi-firmante, envíos programados en UTC y recordatorios inteligentes hasta completar el acuerdo.",
         "scheduler": {
           "title": "El programador",
           "desc": "Prepara acuerdos con antelación y programa marcas de tiempo UTC exactas de envío para lanzamientos de productos, acuerdos de prensa bajo embargo o incorporación masiva de empleados."
@@ -1614,13 +1614,13 @@
     },
     "trustEvidence": {
       "seo": {
-        "title": "Confianza y evidencia | Nexgn",
-        "description": "Cada acuerdo de Nexgn incluye un certificado de auditoría a prueba de manipulaciones y controles escalonados de identidad del firmante, diseñado para equipos de TI empresarial, Operaciones Legales y Cumplimiento."
+        "title": "Trazabilidad SHA-256 e Identidad Segura",
+        "description": "Cada contrato incluye certificado forense SHA-256, marcas UTC/IP y verificación de identidad por TOTP o OTP por SMS para auditorías exigentes."
       },
       "audit": {
         "navLabel": "Registro de auditoría y evidencia",
         "title": "Registro de auditoría y evidencia",
-        "subtitle": "Cada acuerdo deja un rastro irrefutable.",
+        "subtitle": "Cada PDF firmado incluye hash SHA-256 a prueba de cambios, marca temporal UTC y certificado forense con IP.",
         "certificate": {
           "title": "Desglose del certificado",
           "desc": "Cada acuerdo completado incluye un Certificado de auditoría. Registra quién firmó, desde dónde, en qué dispositivo y en qué momento exacto, y sella el documento con un hash para detectar cualquier modificación posterior.",
@@ -1653,7 +1653,8 @@
         "privacy": {
           "title": "Compromiso de privacidad",
           "desc": "Nexgn no almacena documentos de identidad oficiales sensibles en texto plano: solo guardamos el token criptográfico de verificación. Obtienes la prueba de que el firmante fue verificado sin conservar una copia de su documento."
-        }
+        },
+        "subtitle": "Combina 2FA TOTP en el espacio de trabajo, códigos OTP por correo/SMS y permisos por rol para auditorías empresariales."
       },
       "hero": {
         "eyebrow": "PRODUCTO",
@@ -1666,8 +1667,8 @@
     },
     "workspace": {
       "seo": {
-        "title": "Espacio de trabajo y gestión | Nexgn",
-        "description": "Da a cada compañero el acceso adecuado con permisos basados en roles y registros de actividad, y guarda los contratos firmados en tu propio Google Drive."
+        "title": "Espacio de Equipo, RBAC y Google Drive",
+        "description": "Gestiona permisos RBAC por departamento y registros de actividad mientras sincronizas contratos firmados directo a tus carpetas de Google Drive."
       },
       "team": {
         "navLabel": "Espacio de trabajo del equipo y RBAC",
@@ -1689,7 +1690,7 @@
       "storage": {
         "navLabel": "Google Drive y almacenamiento",
         "title": "Google Drive y almacenamiento",
-        "subtitle": "Tus datos, tu unidad. No retenemos tus contratos como rehenes.",
+        "subtitle": "Sincroniza contratos firmados y certificados SHA-256 directamente en tus propias carpetas de Google Drive.",
         "byos": {
           "title": "Trae tu propio almacenamiento",
           "desc": "Los documentos firmados se entregan directamente en el Google Drive de tu organización, para que tus contratos permanezcan en el almacenamiento que ya posees y controlas.",
@@ -1709,6 +1710,9 @@
       },
       "nav": {
         "header": "CATEGORÍAS"
+      },
+      "workspace": {
+        "subtitle": "Controla accesos con roles de Administrador, Gestor, Miembro y Auditor junto con registros detallados de actividad."
       }
     },
     "common": {
@@ -1718,8 +1722,8 @@
   "solutions": {
     "size": {
       "seo": {
-        "title": "Nexgn por tamaño de empresa: de autónomos a grandes empresas",
-        "description": "Desde un plan gratuito para profesionales independientes hasta espacios de trabajo para pymes y controles de seguridad para grandes empresas, encuentra el plan de Nexgn que se adapta a tu tamaño."
+        "title": "Planes por Tamaño: Autónomos a Empresas",
+        "description": "Desde plan gratuito para independientes hasta espacios colaborativos para pymes y controles de auditoría empresarial según el tamaño de tu equipo."
       },
       "individuals": {
         "navLabel": "Particulares y profesionales independientes",
@@ -1771,8 +1775,8 @@
     },
     "industries": {
       "seo": {
-        "title": "Nexgn por industria: SaaS, inmobiliaria, agencias",
-        "description": "Flujos de firma electrónica adaptados a startups, sector inmobiliario y gestión de propiedades, y agencias y consultoras."
+        "title": "Firmas para SaaS, Inmobiliaria y Agencias",
+        "description": "Flujos adaptados a startups SaaS, contratos de alquiler inmobiliario multifirmante y propuestas o encargos recurrentes de agencias y consultoras."
       },
       "startups": {
         "navLabel": "Startups y tecnología (SaaS)",
@@ -1831,8 +1835,8 @@
     },
     "teams": {
       "seo": {
-        "title": "Nexgn para equipos: HR, Ventas y Legal",
-        "description": "Flujos departamentales de firma electrónica para equipos de HR, Ventas y Legal: incorporaciones más rápidas, cierres de ventas ágiles y contratos listos para auditoría."
+        "title": "Flujos de Firma para RR. HH., Ventas y Legal",
+        "description": "Agiliza altas laborales, NDAs, cierres comerciales y revisiones legales con plantillas por equipo, orden de firmantes y recordatorios automáticos."
       },
       "hr": {
         "navLabel": "HR",
@@ -1902,8 +1906,8 @@
   },
   "sustainability": {
     "seo": {
-      "title": "Compromiso de sostenibilidad | Nexgn",
-      "description": "Mejores acuerdos, una huella más ligera. Descubre cómo Nexgn mide y reduce el coste ambiental de los acuerdos, optimiza su código y construye a largo plazo."
+      "title": "Sostenibilidad y Tecnología Baja en Carbono",
+      "description": "Mejores acuerdos con menor huella: conoce cómo la arquitectura web eficiente y el modelo BYOS sin duplicación reducen papel y energía en servidores."
     },
     "hero": {
       "eyebrow": "El compromiso de sostenibilidad de Nexgn",
@@ -1951,8 +1955,8 @@
   },
   "legality": {
     "seo": {
-      "title": "Validez legal de la firma electrónica",
-      "description": "Las firmas electrónicas de Nexgn son válidas, vinculantes y admisibles ante los tribunales en todo el mundo. Descubre cómo cumplimos con ESIGN, UETA, eIDAS y la IT Act, y por qué un registro de auditoría digital aporta mayor respaldo probatorio que el papel."
+      "title": "Validez Legal Global de Firma Electrónica",
+      "description": "Firmas vinculantes conformes con ESIGN y UETA (EE. UU.), eIDAS (UE) e IT Act 2000 (India) respaldadas por sellado criptográfico SHA-256."
     },
     "hero": {
       "eyebrow": "Legal y cumplimiento",
@@ -2044,8 +2048,8 @@
   },
   "privacy": {
     "seo": {
-      "title": "Centro de Privacidad",
-      "description": "Sus acuerdos son asunto suyo. Conozca cómo Nexgn minimiza la recopilación de datos, nunca vende su información, nunca entrena la IA con sus contratos y facilita el cumplimiento de GDPR, DPDP y CCPA."
+      "title": "Privacidad: Cero Entrenamiento IA y BYOS",
+      "description": "Tus contratos son solo tuyos: minimización de datos, cero venta de información, cero entrenamiento de IA y cumplimiento GDPR, UK GDPR y DPDP."
     },
     "hero": {
       "eyebrow": "Centro de Confianza de Nexgn",
@@ -2129,8 +2133,8 @@
   },
   "security": {
     "seo": {
-      "title": "Seguridad y Protección de Datos",
-      "description": "Seguridad de firma electrónica de nivel empresarial: privacidad con almacenamiento propio (BYOS), cifrado AES-256 y TLS 1.2, acceso de confianza cero (zero-trust), hashing SHA-256 a prueba de manipulaciones y certificados de auditoría admisibles ante tribunales."
+      "title": "Seguridad Empresarial: AES-256 y Confianza Cero",
+      "description": "Protección empresarial con cifrado AES-256-GCM, TLS 1.3, 2FA TOTP, hash SHA-256 a prueba de cambios y aislamiento en Google Drive BYOS."
     },
     "hero": {
       "eyebrow": "Centro de Confianza de Nexgn",
@@ -2237,8 +2241,8 @@
       "empty": "No hay subencargados que listar en este momento."
     },
     "seo": {
-      "title": "Registro de Subencargados",
-      "description": "La lista oficial de subencargados autorizados de Nexgn, los proveedores opcionales específicos de funciones y cómo notificamos los cambios a los clientes."
+      "title": "Registro Oficial de Subencargados Autorizados",
+      "description": "Lista pública de proveedores autorizados de infraestructura, pagos, correo e IA, con política de preaviso de 30 días ante cambios en el servicio."
     },
     "hero": {
       "eyebrow": "Centro de Confianza de Nexgn",
@@ -2324,8 +2328,8 @@
   },
   "trustCenter": {
     "seo": {
-      "title": "Centro de Confianza: Seguridad, Privacidad y Legalidad",
-      "description": "Consulte la arquitectura de seguridad de Nexgn, la legalidad bajo ESIGN/eIDAS/IT Act, los controles de privacidad GDPR y DPDP, los subencargados, las métricas de sostenibilidad y las políticas legales."
+      "title": "Centro de Confianza: Seguridad y Legalidad",
+      "description": "Verifica nuestra arquitectura AES-256, validez bajo ESIGN/eIDAS/IT Act, controles GDPR y DPDP, lista de subencargados y documentos legales públicos."
     },
     "hero": {
       "eyebrow": "Centro de Confianza de Nexgn",
@@ -2524,7 +2528,7 @@
   "vuln": {
     "seo": {
       "title": "Programa de Divulgación de Vulnerabilidades",
-      "description": "Informa de una vulnerabilidad de seguridad a Nexgn. Consulta nuestra política de puerto seguro, directrices del programa, alcance, plazos de respuesta y el Salón de la Fama de Seguridad."
+      "description": "Política de divulgación responsable con puerto seguro, alcance técnico, tiempos de respuesta garantizados y reconocimiento en Salón de la Fama."
     },
     "hero": {
       "eyebrow": "Seguridad de Nexgn",
@@ -2648,7 +2652,9 @@
   "alternatives": {
     "seo": {
       "hubTitle": "Nexgn vs 24 plataformas de firma electrónica | Comparativa transparente",
-      "hubDesc": "Compara Nexgn vs DocuSign, Adobe Sign, PandaDoc, Dropbox Sign, Zoho Sign, Documenso y 18 herramientas más. Consulta tarifas ocultas, límites de API, ventajas reales y sostenibilidad."
+      "hubDesc": "Compara Nexgn vs DocuSign, Adobe Sign, PandaDoc, Dropbox Sign, Zoho Sign, Documenso y 18 herramientas más. Consulta tarifas ocultas, límites de API, ventajas reales y sostenibilidad.",
+      "title": "Nexgn vs 24 Plataformas de Firma (2026)",
+      "description": "Comparativa transparente frente a DocuSign, Adobe Sign, PandaDoc, Zoho Sign y 20 herramientas más: límites API, costos ocultos, BYOS y ventajas reales."
     },
     "hero": {
       "eyebrow": "Referencia de transparencia radical",

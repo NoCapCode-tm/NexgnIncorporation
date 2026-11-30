@@ -31,7 +31,7 @@ gsap.registerPlugin(ScrollTrigger);
  * Reduced motion: no tweens at all. The CSS has instant fallbacks.
  */
 
-const TA = 'play reverse play reverse';
+const TA = 'play none none none';
 /* One distance unit that grows with the viewport: ~14px on a phone, ~32px at 1440, ~85px at 4K. */
 const U = () => gsap.utils.clamp(14, 90, window.innerWidth / 45);
 

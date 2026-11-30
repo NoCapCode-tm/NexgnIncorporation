@@ -13,7 +13,6 @@ import {
   FiHeadphones,
 } from 'react-icons/fi';
 import useCurrentPath from '../../hooks/useCurrentPath';
-import { SEOHead } from '../../components/seo/SEOHead';
 import ProductLayout, {
   ProductText,
   ProductSubSection,
@@ -41,17 +40,6 @@ const CompanySizeOverview = () => {
     'seo.description',
     'From a free tier for freelancers to team workspaces for SMBs and security controls for enterprise, find the Nexgn plan that fits your size.'
   );
-  const pageUrl = `https://nexgn.cloud/${currentLng}${pagePath}`;
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    '@id': `${pageUrl}#webpage`,
-    url: pageUrl,
-    name: seoTitle,
-    description: seoDescription,
-    inLanguage: currentLng,
-    isPartOf: { '@type': 'WebSite', name: 'Nexgn', url: 'https://nexgn.cloud' },
-  };
 
   const sections = useMemo(
     () => [
@@ -149,17 +137,17 @@ const CompanySizeOverview = () => {
   );
 
   return (
-    <>
-      <SEOHead title={seoTitle} description={seoDescription} url={pagePath} schema={schema} />
-      <ProductLayout
-        eyebrow={tr('hero.eyebrow', 'SOLUTIONS')}
-        title={tr('hero.title', 'By Company Size')}
-        lead={tr('hero.lead', 'Segmenting users to push them to the correct pricing tier.')}
-        align="center"
-        navHeader={tr('nav.header', 'CATEGORIES')}
-        sections={sections}
-      />
-    </>
+    <ProductLayout
+      eyebrow={tr('hero.eyebrow', 'SOLUTIONS')}
+      title={tr('hero.title', 'By Company Size')}
+      lead={tr('hero.lead', 'Segmenting users to push them to the correct pricing tier.')}
+      align="center"
+      navHeader={tr('nav.header', 'CATEGORIES')}
+      sections={sections}
+      seoTitle={seoTitle}
+      seoDescription={seoDescription}
+      seoUrl={pagePath}
+    />
   );
 };
 

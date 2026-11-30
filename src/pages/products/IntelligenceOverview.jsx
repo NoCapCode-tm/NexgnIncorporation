@@ -1,10 +1,8 @@
 import React, { useMemo } from 'react';
-import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FiCalendar, FiCreditCard, FiInfo, FiUser, FiXCircle } from 'react-icons/fi';
 import { HiOutlineSparkles } from 'react-icons/hi2';
 import useCurrentPath from '../../hooks/useCurrentPath';
-import { SEOHead } from '../../components/seo/SEOHead';
 import ProductLayout, {
   ProductText,
   ProductSubSection,
@@ -12,8 +10,6 @@ import ProductLayout, {
   ProductNote,
   ChatExampleGrid,
 } from '../../components/products/ProductLayout';
-
-const LANGS = ['en', 'es', 'hi'];
 
 /**
  * Intelligence (Nexgn AI) hub. One page, two sections:
@@ -23,8 +19,6 @@ const LANGS = ['en', 'es', 'hi'];
  */
 const IntelligenceOverview = () => {
   const { t } = useTranslation();
-  const { lng } = useParams();
-  const currentLng = LANGS.includes(lng) ? lng : 'en';
   const pagePath = useCurrentPath('/products/ai-summary');
   const tr = (key, fallback) => t(`products.intelligence.${key}`, fallback);
 
@@ -33,18 +27,6 @@ const IntelligenceOverview = () => {
     'seo.description',
     'Nexgn AI summarizes agreements before you sign and drafts new templates from a plain-language prompt, with a human always in the loop.'
   );
-
-  const pageUrl = `https://nexgn.cloud/${currentLng}${pagePath}`;
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    '@id': `${pageUrl}#webpage`,
-    url: pageUrl,
-    name: seoTitle,
-    description: seoDescription,
-    inLanguage: currentLng,
-    isPartOf: { '@type': 'WebSite', name: 'Nexgn', url: 'https://nexgn.cloud' },
-  };
 
   const sections = useMemo(
     () => [
@@ -162,20 +144,20 @@ const IntelligenceOverview = () => {
   );
 
   return (
-    <>
-      <SEOHead title={seoTitle} description={seoDescription} url={pagePath} schema={schema} />
-      <ProductLayout
-        eyebrow={tr('hero.eyebrow', 'PRODUCT')}
-        title={tr('hero.title', 'Intelligence (Nexgn AI)')}
-        lead={tr(
-          'hero.lead',
-          'This separates Nexgn from cheap e-sign clones. We are building an intelligent platform.'
-        )}
-        align="center"
-        navHeader={tr('nav.header', 'CATEGORIES')}
-        sections={sections}
-      />
-    </>
+    <ProductLayout
+      eyebrow={tr('hero.eyebrow', 'PRODUCT')}
+      title={tr('hero.title', 'Intelligence (Nexgn AI)')}
+      lead={tr(
+        'hero.lead',
+        'This separates Nexgn from cheap e-sign clones. We are building an intelligent platform.'
+      )}
+      align="center"
+      navHeader={tr('nav.header', 'CATEGORIES')}
+      sections={sections}
+      seoTitle={seoTitle}
+      seoDescription={seoDescription}
+      seoUrl={pagePath}
+    />
   );
 };
 

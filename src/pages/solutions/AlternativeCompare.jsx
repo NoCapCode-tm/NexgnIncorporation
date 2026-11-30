@@ -29,6 +29,63 @@ const LANGS = ['en', 'es', 'hi'];
 const SIGNUP_URL = 'https://sign.nexgn.cloud/signup';
 const LOGIN_URL = 'https://sign.nexgn.cloud/login';
 
+const clipSeoText = (str, max) => {
+  const s = String(str || '').replace(/\s+/g, ' ').trim();
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max);
+  const sp = cut.lastIndexOf(' ');
+  return (sp > Math.floor(max * 0.55) ? cut.slice(0, sp) : cut).replace(/[\s.,;:—–&-]+$/u, '');
+};
+
+const localizeCompetitor = (t, c) => {
+  if (!c) return c;
+  const ck = `alternatives.competitors.${c.slug}`;
+  return {
+    ...c,
+    categoryLabel: t(`alternatives.categories.${c.category}`, c.category),
+    tagline: t(`${ck}.tagline`, c.tagline),
+    startingPrice: t(`${ck}.startingPrice`, c.startingPrice),
+    envelopeCap: t(`${ck}.envelopeCap`, c.envelopeCap),
+    overageTrap: t(`${ck}.overageTrap`, c.overageTrap),
+    apiBarrier: t(`${ck}.apiBarrier`, c.apiBarrier),
+    hiddenTraps: (c.hiddenTraps || []).map((trap, i) => t(`${ck}.hiddenTraps.h${i + 1}`, trap)),
+    whereCompetitorWins: t(`${ck}.whereCompetitorWins`, c.whereCompetitorWins),
+    bestForCompetitor: t(`${ck}.bestForCompetitor`, c.bestForCompetitor),
+    sustainabilityNote: t(`${ck}.sustainabilityNote`, c.sustainabilityNote),
+    techStack: t(`${ck}.techStack`, c.techStack),
+    faqs: (c.faqs || []).map((f, i) => ({
+      q: t(`${ck}.faqs.f${i + 1}.q`, f.q),
+      a: t(`${ck}.faqs.f${i + 1}.a`, f.a),
+    })),
+  };
+};
+
+const getLocalizedBaseline = (t) => ({
+  name: t('alternatives.baseline.name', NEXGN_BASELINE.name),
+  pricingTransparency: t('alternatives.baseline.pricingTransparency', NEXGN_BASELINE.pricingTransparency),
+  envelopeModel: t('alternatives.baseline.envelopeModel', NEXGN_BASELINE.envelopeModel),
+  overageFees: t('alternatives.baseline.overageFees', NEXGN_BASELINE.overageFees),
+  signerFriction: t('alternatives.baseline.signerFriction', NEXGN_BASELINE.signerFriction),
+  apiAccess: t('alternatives.baseline.apiAccess', NEXGN_BASELINE.apiAccess),
+  storageOwnership: t('alternatives.baseline.storageOwnership', NEXGN_BASELINE.storageOwnership),
+  aiPrivacy: t('alternatives.baseline.aiPrivacy', NEXGN_BASELINE.aiPrivacy),
+  securityStack: t('alternatives.baseline.securityStack', NEXGN_BASELINE.securityStack),
+  sustainabilityPractice: t('alternatives.baseline.sustainabilityPractice', NEXGN_BASELINE.sustainabilityPractice),
+});
+
+const getLocalizedTradeoffs = (t) =>
+  NEXGN_HONEST_TRADEOFFS.map((item, i) => ({
+    title: t(`alternatives.tradeoffs.t${i + 1}.title`, item.title),
+    detail: t(`alternatives.tradeoffs.t${i + 1}.detail`, item.detail),
+  }));
+
+const getLocalizedSustain = (t) =>
+  SUSTAINABILITY_PILLARS.map((p, i) => ({
+    metric: t(`alternatives.sustainPillars.p${i + 1}.metric`, p.metric),
+    legacyProblem: t(`alternatives.sustainPillars.p${i + 1}.legacyProblem`, p.legacyProblem),
+    nexgnApproach: t(`alternatives.sustainPillars.p${i + 1}.nexgnApproach`, p.nexgnApproach),
+  }));
+
 /* Reuse core/trust hero backdrop if present; falls back cleanly to dark architectural gradient */
 const coreContext = require.context('../../assets/core', false, /\.(png|jpe?g|webp|avif|svg)$/i);
 const findCoreImage = (name) => {
@@ -69,9 +126,14 @@ const AlternativesHub = ({ currentLng }) => {
 
   useSecurityAnimations(rootRef, { lng: `${currentLng}-hub` });
 
+  const localizedCompetitors = useMemo(
+    () => COMPETITORS.map((c) => localizeCompetitor(t, c)),
+    [t]
+  );
+
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return COMPETITORS.filter((c) => {
+    return localizedCompetitors.filter((c) => {
       const catMatch = category === 'all' || c.category === category;
       const textMatch =
         !q ||
@@ -80,25 +142,39 @@ const AlternativesHub = ({ currentLng }) => {
         c.bestForCompetitor.toLowerCase().includes(q);
       return catMatch && textMatch;
     });
-  }, [category, search]);
+  }, [category, search, localizedCompetitors]);
 
-  const seoTitle = 'Nexgn vs 24 eSignature Platforms | Transparent Compare';
-  const seoDescription =
-    'Compare Nexgn vs DocuSign, Adobe Sign, PandaDoc, Dropbox Sign, Zoho Sign, Documenso & 18 more tools. See hidden fees, API caps, honest trade-offs & sustainability.';
+  const tradeoffs = useMemo(() => getLocalizedTradeoffs(t), [t]);
+  const sustainPillars = useMemo(() => getLocalizedSustain(t), [t]);
+
+  const seoTitle = t('alternatives.seo.title', 'Compare vs 24 eSignature Platforms (2026) | Nexgn');
+  const seoDescription = t(
+    'alternatives.seo.description',
+    'Honest side-by-side comparison against DocuSign, Adobe Sign, PandaDoc, Zoho Sign & 20 more tools: API caps, hidden fees, BYOS privacy & trade-offs.'
+  );
   const hubUrl = `https://nexgn.cloud/${currentLng}/alternatives`;
 
   const hubFaqs = [
     {
-      q: 'What is the best transparent alternative to DocuSign and Adobe Sign?',
-      a: 'Nexgn offers flat-rate pricing ($0 Free, $9 Starter, $19/mo Business with 15 seats and unlimited envelopes), zero overage penalties, Google Drive BYOS storage ownership, and AES-256 + SHA-256 cryptographic sealing.',
+      q: t('alternatives.hubFaqs.q1', 'What is the best transparent alternative to DocuSign and Adobe Sign?'),
+      a: t(
+        'alternatives.hubFaqs.a1',
+        'Nexgn offers flat-rate pricing ($0 Free, $9 Starter, $19/mo Business with 15 seats and unlimited envelopes), zero overage penalties, Google Drive BYOS storage ownership, and AES-256 + SHA-256 cryptographic sealing.'
+      ),
     },
     {
-      q: 'What hidden fees do legacy e-signature providers charge?',
-      a: 'Most legacy providers enforce strict annual caps (like 100 envelopes/user/year), charge $1.50+ per invite overage, bill per sender seat ($15–$49/user/mo), and gate API access behind $1,500–$2,500+/year minimums.',
+      q: t('alternatives.hubFaqs.q2', 'What hidden fees do legacy e-signature providers charge?'),
+      a: t(
+        'alternatives.hubFaqs.a2',
+        'Most legacy providers enforce strict annual caps (like 100 envelopes/user/year), charge $1.50+ per invite overage, bill per sender seat ($15–$49/user/mo), and gate API access behind $1,500–$2,500+/year minimums.'
+      ),
     },
     {
-      q: 'When should you NOT choose Nexgn over a competitor?',
-      a: 'Choose a regional QTSP (like Yousign) if your EU workflow legally requires QES certificates, or an open-source tool (like Documenso/OpenSign) if you require self-hosting on air-gapped private infrastructure. Nexgn transparently documents these boundaries upfront.',
+      q: t('alternatives.hubFaqs.q3', 'When should you NOT choose Nexgn over a competitor?'),
+      a: t(
+        'alternatives.hubFaqs.a3',
+        'Choose a regional QTSP (like Yousign) if your EU workflow legally requires QES certificates, or an open-source tool (like Documenso/OpenSign) if you require self-hosting on air-gapped private infrastructure. Nexgn transparently documents these boundaries upfront.'
+      ),
     },
   ];
 
@@ -114,17 +190,17 @@ const AlternativesHub = ({ currentLng }) => {
         isPartOf: { '@id': 'https://nexgn.cloud/#website' },
       },
       buildBreadcrumbs(currentLng, [
-        { name: 'Home', url: '/' },
-        { name: 'Alternatives (24 Platforms)', url: '/alternatives' },
+        { name: t('nav.home', 'Home'), url: '/' },
+        { name: t('alternatives.hero.title2', '24 eSignature Platforms.'), url: '/alternatives' },
       ]),
       {
         '@type': 'ItemList',
-        name: 'Top 24 eSignature Alternatives Compared with Nexgn',
+        name: seoTitle,
         numberOfItems: COMPETITORS.length,
         itemListElement: COMPETITORS.map((c, idx) => ({
           '@type': 'ListItem',
           position: idx + 1,
-          name: `Nexgn vs ${c.name}`,
+          name: `${t('alternatives.hero.title1', 'Nexgn vs')} ${c.name}`,
           url: `https://nexgn.cloud/${currentLng}/alternatives/${c.slug}`,
         })),
       },
@@ -138,6 +214,12 @@ const AlternativesHub = ({ currentLng }) => {
       },
     ],
   };
+
+  const colPlatform = t('alternatives.matrix.colPlatform', 'Platform');
+  const colPrice = t('alternatives.matrix.colPrice', 'Starting Price');
+  const colCap = t('alternatives.matrix.colCap', 'Envelope / Volume Cap');
+  const colApi = t('alternatives.matrix.colApi', 'API Access Reality');
+  const colDive = t('alternatives.matrix.colDive', 'Deep Dive');
 
   return (
     <div className={styles.page} ref={rootRef}>
@@ -156,24 +238,26 @@ const AlternativesHub = ({ currentLng }) => {
           <div className={styles.heroCard} data-s="card">
             <span className={styles.cardLine} data-s="cardline" aria-hidden="true" />
             <p className={`${styles.eyebrow} ${styles.eyebrowLight}`} data-s="hr">
-              Radical Transparency Benchmark
+              {t('alternatives.hero.eyebrow', 'Radical Transparency Benchmark')}
             </p>
             <h1 className={styles.heroTitle}>
-              <Words text="Nexgn vs" />{' '}
+              <Words text={t('alternatives.hero.title1', 'Nexgn vs')} />{' '}
               <span className={styles.red}>
-                <Words text="24 eSignature Platforms." />
+                <Words text={t('alternatives.hero.title2', '24 eSignature Platforms.')} />
               </span>
             </h1>
             <p className={`${styles.lead} ${styles.leadLight}`} data-s="hr">
-              No cherry-picked tables. Inspect hidden envelope caps, API paywalls, storage lock-in,
-              sustainability practices, where competitors shine, and Nexgn’s own honest boundaries.
+              {t(
+                'alternatives.hero.lead',
+                'No cherry-picked tables. Inspect hidden envelope caps, API paywalls, storage lock-in, sustainability practices, where competitors shine, and Nexgn’s own honest boundaries.'
+              )}
             </p>
             <div className={styles.actions} data-s="hr">
               <a href={SIGNUP_URL} className={styles.btnPrimary} data-s="magnet" data-hv="primary">
-                Start Free (19 Envelopes/mo)
+                {t('alternatives.hero.ctaPrimary', 'Start Free (19 Envelopes/mo)')}
               </a>
               <Link to={withLng('/pricing')} className={styles.btnOutline} data-s="magnet" data-hv="outline">
-                View Open Pricing
+                {t('alternatives.hero.ctaSecondary', 'View Open Pricing')}
               </Link>
             </div>
           </div>
@@ -185,19 +269,21 @@ const AlternativesHub = ({ currentLng }) => {
         <div className={styles.container}>
           <header className={styles.head} data-s="head">
             <p className={styles.eyebrow} data-s="r">
-              Complete Market Matrix
+              {t('alternatives.matrix.eyebrow', 'Complete Market Matrix')}
             </p>
             <h2 className={styles.title}>
-              <Words text="Every major e-signature vendor side by side." />
+              <Words text={t('alternatives.matrix.title', 'Every major e-signature vendor side by side.')} />
             </h2>
             <p className={styles.lead} data-s="r">
-              Filter by category or search any platform to view full commercial terms, hidden traps,
-              and honest fit comparisons.
+              {t(
+                'alternatives.matrix.lead',
+                'Filter by category or search any platform to view full commercial terms, hidden traps, and honest fit comparisons.'
+              )}
             </p>
           </header>
 
           <div className={styles.filterBar} data-s="r">
-            <div className={styles.filterTabs} role="tablist" aria-label="Competitor category filter">
+            <div className={styles.filterTabs} role="tablist" aria-label={t('alternatives.matrix.searchLabel', 'Search competitors')}>
               {COMPETITOR_CATEGORIES.map((cat) => (
                 <button
                   key={cat.key}
@@ -207,7 +293,7 @@ const AlternativesHub = ({ currentLng }) => {
                   className={`${styles.filterTab} ${category === cat.key ? styles.filterTabActive : ''}`}
                   onClick={() => setCategory(cat.key)}
                 >
-                  {cat.label}
+                  {t(`alternatives.categories.${cat.key}`, cat.label)}
                 </button>
               ))}
             </div>
@@ -218,8 +304,8 @@ const AlternativesHub = ({ currentLng }) => {
                 type="search"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search 24 platforms (DocuSign, API, QES...)"
-                aria-label="Search competitors"
+                placeholder={t('alternatives.matrix.searchPh', 'Search 24 platforms (DocuSign, API, QES...)')}
+                aria-label={t('alternatives.matrix.searchLabel', 'Search competitors')}
                 className={styles.searchBox}
               />
             </div>
@@ -228,39 +314,47 @@ const AlternativesHub = ({ currentLng }) => {
           <div className={styles.tableCard}>
             <div className={styles.tableToolbar}>
               <span className={styles.countMeta}>
-                Showing {filtered.length} of {COMPETITORS.length} platforms + Nexgn baseline
+                {t('alternatives.matrix.showing', {
+                  count: filtered.length,
+                  total: COMPETITORS.length,
+                  defaultValue: 'Showing {{count}} of {{total}} platforms + Nexgn baseline',
+                })}
               </span>
             </div>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    <th scope="col">Platform</th>
-                    <th scope="col">Starting Price</th>
-                    <th scope="col">Envelope / Volume Cap</th>
-                    <th scope="col">API Access Reality</th>
-                    <th scope="col">Deep Dive</th>
+                    <th scope="col">{colPlatform}</th>
+                    <th scope="col">{colPrice}</th>
+                    <th scope="col">{colCap}</th>
+                    <th scope="col">{colApi}</th>
+                    <th scope="col">{colDive}</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr className={styles.nexgnRow}>
                     <th scope="row" className={styles.rowLabel}>
-                      <span className={styles.vendor}>Nexgn (Our Baseline)</span>
+                      <span className={styles.vendor}>
+                        {t('alternatives.matrix.baselineName', 'Nexgn (Our Baseline)')}
+                      </span>
                       <span className={styles.nexgnPill}>NoCapCode Inc.</span>
                     </th>
-                    <td data-label="Starting Price">
-                      <strong>$0 / $9 / $19 mo (flat, 15 seats)</strong>
+                    <td data-label={colPrice}>
+                      <strong>{t('alternatives.matrix.baselinePrice', '$0 / $9 / $19 mo (flat, 15 seats)')}</strong>
                     </td>
-                    <td data-label="Envelope / Volume Cap">
+                    <td data-label={colCap}>
                       <span className={`${styles.mark} ${styles.markYes}`} aria-hidden="true">
                         <FiCheck />
                       </span>
-                      Unlimited on Business ($0 overages)
+                      {t('alternatives.matrix.baselineCap', 'Unlimited on Business ($0 overages)')}
                     </td>
-                    <td data-label="API Access Reality">REST + Webhooks + SDKs included</td>
-                    <td data-label="Deep Dive">
+                    <td data-label={colApi}>
+                      {t('alternatives.matrix.baselineApi', 'REST + Webhooks + SDKs included')}
+                    </td>
+                    <td data-label={colDive}>
                       <Link to={withLng('/pricing')} className={styles.inlineLink}>
-                        See Plans <FiArrowRight aria-hidden="true" />
+                        {t('alternatives.matrix.seePlans', 'See Plans')} <FiArrowRight aria-hidden="true" />
                       </Link>
                     </td>
                   </tr>
@@ -268,7 +362,7 @@ const AlternativesHub = ({ currentLng }) => {
                   {filtered.length === 0 ? (
                     <tr>
                       <td colSpan={5} className={styles.emptyRow}>
-                        No matching platforms found. Try clearing your filter.
+                        {t('alternatives.matrix.empty', 'No matching platforms found. Try clearing your filter.')}
                       </td>
                     </tr>
                   ) : (
@@ -276,14 +370,14 @@ const AlternativesHub = ({ currentLng }) => {
                       <tr key={c.slug}>
                         <th scope="row" className={styles.rowLabel}>
                           <span className={styles.vendor}>{c.name}</span>
-                          <span className={styles.catBadge}>{c.category}</span>
+                          <span className={styles.catBadge}>{c.categoryLabel}</span>
                         </th>
-                        <td data-label="Starting Price">{c.startingPrice}</td>
-                        <td data-label="Envelope / Volume Cap">{c.envelopeCap}</td>
-                        <td data-label="API Access Reality">{c.apiBarrier}</td>
-                        <td data-label="Deep Dive">
+                        <td data-label={colPrice}>{c.startingPrice}</td>
+                        <td data-label={colCap}>{c.envelopeCap}</td>
+                        <td data-label={colApi}>{c.apiBarrier}</td>
+                        <td data-label={colDive}>
                           <Link to={withLng(`/alternatives/${c.slug}`)} className={styles.inlineLink}>
-                            Compare <FiArrowRight aria-hidden="true" />
+                            {t('alternatives.matrix.compare', 'Compare')} <FiArrowRight aria-hidden="true" />
                           </Link>
                         </td>
                       </tr>
@@ -301,18 +395,21 @@ const AlternativesHub = ({ currentLng }) => {
         <div className={styles.container}>
           <header className={styles.head} data-s="head">
             <p className={styles.eyebrow} data-s="r">
-              Open Ledger · No Hidden Gotchas
+              {t('alternatives.ledger.eyebrow', 'Open Ledger · No Hidden Gotchas')}
             </p>
             <h2 className={styles.title}>
-              <Words text="Where Nexgn is upfront about its own limits." />
+              <Words text={t('alternatives.ledger.title', 'Where Nexgn is upfront about its own limits.')} />
             </h2>
             <p className={styles.lead} data-s="r">
-              Enterprise trust comes from publishing exact scope boundaries alongside strengths.
+              {t(
+                'alternatives.ledger.lead',
+                'Enterprise trust comes from publishing exact scope boundaries alongside strengths.'
+              )}
             </p>
           </header>
 
           <ul className={styles.threeCol}>
-            {NEXGN_HONEST_TRADEOFFS.map((item, idx) => (
+            {tradeoffs.map((item, idx) => (
               <li key={item.title} className={styles.card} data-s="item spot">
                 <span className={styles.cardTopLine} data-s="line" aria-hidden="true" />
                 <span className={styles.index}>0{idx + 1}</span>
@@ -329,28 +426,31 @@ const AlternativesHub = ({ currentLng }) => {
         <div className={styles.container}>
           <header className={styles.head} data-s="head">
             <p className={styles.eyebrow} data-s="r">
-              Green Web Engineering
+              {t('alternatives.green.eyebrow', 'Green Web Engineering')}
             </p>
             <h2 className={styles.title}>
-              <Words text="Digital sustainability measured in code, not slogans." />
+              <Words text={t('alternatives.green.title', 'Digital sustainability measured in code, not slogans.')} />
             </h2>
             <p className={styles.lead} data-s="r">
-              How architectural choices reduce storage duplication, client energy, and server polling.
+              {t(
+                'alternatives.green.lead',
+                'How architectural choices reduce storage duplication, client energy, and server polling.'
+              )}
             </p>
           </header>
 
           <ul className={styles.twoCol}>
-            {SUSTAINABILITY_PILLARS.map((p) => (
+            {sustainPillars.map((p) => (
               <li key={p.metric} className={styles.cardTint} data-s="item spot">
                 <span className={styles.iconBox} data-s="pop" aria-hidden="true">
                   <FiActivity />
                 </span>
                 <h3 className={styles.cardTitle}>{p.metric}</h3>
                 <p className={styles.bodyMuted}>
-                  <strong>Legacy norm:</strong> {p.legacyProblem}
+                  <strong>{t('alternatives.green.legacyNorm', 'Legacy norm:')}</strong> {p.legacyProblem}
                 </p>
                 <p className={styles.body}>
-                  <strong>Nexgn engineering:</strong> {p.nexgnApproach}
+                  <strong>{t('alternatives.green.nexgnEng', 'Nexgn engineering:')}</strong> {p.nexgnApproach}
                 </p>
               </li>
             ))}
@@ -363,10 +463,10 @@ const AlternativesHub = ({ currentLng }) => {
         <div className={styles.container}>
           <header className={styles.head} data-s="head">
             <p className={`${styles.eyebrow} ${styles.eyebrowLight}`} data-s="r">
-              Common Switching Questions
+              {t('alternatives.faq.eyebrow', 'Common Switching Questions')}
             </p>
             <h2 className={styles.title}>
-              <Words text="Frequently Asked Questions." />
+              <Words text={t('alternatives.faq.title', 'Frequently Asked Questions.')} />
             </h2>
           </header>
 
@@ -415,10 +515,15 @@ export const AlternativeCompare = () => {
     return <AlternativesHub currentLng={currentLang} />;
   }
 
-  const compData = COMPETITORS_MAP[competitor.toLowerCase()];
-  if (!compData) {
+  const rawCompData = COMPETITORS_MAP[competitor.toLowerCase()];
+  if (!rawCompData) {
     return <Navigate to={`/${currentLang}/alternatives`} replace />;
   }
+
+  const compData = localizeCompetitor(t, rawCompData);
+  const baseline = getLocalizedBaseline(t);
+  const tradeoffs = getLocalizedTradeoffs(t);
+  const sustainPillars = getLocalizedSustain(t);
 
   const perSeatEst = Math.max(8, Math.round((compData.estimatedMonthlyFor10Team || 200) / 10));
   const compMonthlyEst =
@@ -431,8 +536,21 @@ export const AlternativeCompare = () => {
     teamSeats <= 5 ? 9 : teamSeats <= 15 ? 19 : 19 * Math.ceil(teamSeats / 15);
   const annualSavings = Math.max(0, (compMonthlyEst - nexgnMonthlyCost) * 12);
 
-  const seoTitle = `Nexgn vs ${compData.name} (2026): Honest Compare`;
-  const seoDescription = `Transparent Nexgn vs ${compData.name} breakdown: ${compData.envelopeCap}. Compare hidden fees, API limits, BYOS security, sustainability & real trade-offs.`;
+  const seoTitle = clipSeoText(
+    currentLang === 'es'
+      ? `Nexgn vs ${compData.name} (2026): Comparativa`
+      : currentLang === 'hi'
+        ? `Nexgn बनाम ${compData.name} (2026): पारदर्शी तुलना`
+        : `Nexgn vs ${compData.name} (2026): Honest Compare`,
+    60
+  );
+  const rawDesc =
+    currentLang === 'es'
+      ? `Nexgn vs ${compData.name}: ${compData.envelopeCap}. Compara tarifas ocultas, límites API, BYOS y ventajas.`
+      : currentLang === 'hi'
+        ? `Nexgn बनाम ${compData.name}: ${compData.envelopeCap}। छिपे शुल्क, API सीमाएं, Google Drive BYOS सुरक्षा और वास्तविक अंतर की तुलना करें।`
+        : `Transparent Nexgn vs ${compData.name} breakdown: ${compData.envelopeCap}. Compare hidden fees, API limits, BYOS security & trade-offs.`;
+  const seoDescription = clipSeoText(rawDesc, 155);
 
   const pagePath = `/alternatives/${compData.slug}`;
   const pageUrl = `https://nexgn.cloud/${currentLang}${pagePath}`;
@@ -440,12 +558,22 @@ export const AlternativeCompare = () => {
   const visibleFaqs = [
     ...(compData.faqs || []),
     {
-      q: `What does ${compData.name} do better than Nexgn?`,
-      a: `${compData.whereCompetitorWins} Meanwhile, Nexgn wins on flat unlimited pricing ($19/mo for 15 seats), Google Drive BYOS ownership, zero-retention AI summaries, and developer-friendly REST webhooks.`,
+      q: t('alternatives.detail.faqBetterQ', {
+        name: compData.name,
+        defaultValue: 'What does {{name}} do better than Nexgn?',
+      }),
+      a: t('alternatives.detail.faqBetterA', {
+        wins: compData.whereCompetitorWins,
+        defaultValue:
+          '{{wins}} Meanwhile, Nexgn wins on flat unlimited pricing ($19/mo for 15 seats), Google Drive BYOS ownership, zero-retention AI summaries, and developer-friendly REST webhooks.',
+      }),
     },
     {
-      q: 'What happens to my signed documents if I leave Nexgn?',
-      a: 'With Nexgn’s Bring Your Own Storage (BYOS) model, completed PDFs and SHA-256 audit certificates sync directly to your own Google Drive automatically—so you never face vendor lock-in.',
+      q: t('alternatives.detail.faqLeaveQ', 'What happens to my signed documents if I leave Nexgn?'),
+      a: t(
+        'alternatives.detail.faqLeaveA',
+        'With Nexgn’s Bring Your Own Storage (BYOS) model, completed PDFs and SHA-256 audit certificates sync directly to your own Google Drive automatically—so you never face vendor lock-in.'
+      ),
     },
   ];
 
@@ -461,15 +589,21 @@ export const AlternativeCompare = () => {
         isPartOf: { '@id': 'https://nexgn.cloud/#website' },
       },
       buildBreadcrumbs(currentLang, [
-        { name: 'Home', url: '/' },
-        { name: 'Alternatives', url: '/alternatives' },
-        { name: `Nexgn vs ${compData.name}`, url: pagePath },
+        { name: t('nav.home', 'Home'), url: '/' },
+        { name: t('alternatives.hero.title2', 'Alternatives'), url: '/alternatives' },
+        { name: `${t('alternatives.hero.title1', 'Nexgn vs')} ${compData.name}`, url: pagePath },
       ]),
       {
         '@type': 'SoftwareApplication',
         name: 'Nexgn',
         applicationCategory: 'BusinessApplication',
         operatingSystem: 'Web, iOS, Android',
+        featureList: [
+          baseline.envelopeModel,
+          baseline.storageOwnership,
+          baseline.apiAccess,
+          baseline.securityStack,
+        ],
         offers: {
           '@type': 'AggregateOffer',
           priceCurrency: 'USD',
@@ -490,6 +624,11 @@ export const AlternativeCompare = () => {
     ],
   };
 
+  const seatUnit =
+    teamSeats === 1
+      ? t('alternatives.detail.seatSingular', 'seat')
+      : t('alternatives.detail.seatPlural', 'seats');
+
   return (
     <div className={styles.page} ref={rootRef}>
       <SEOHead title={seoTitle} description={seoDescription} url={pagePath} schema={dynamicSchema} />
@@ -507,10 +646,13 @@ export const AlternativeCompare = () => {
           <div className={styles.heroCard} data-s="card">
             <span className={styles.cardLine} data-s="cardline" aria-hidden="true" />
             <p className={`${styles.eyebrow} ${styles.eyebrowLight}`} data-s="hr">
-              Transparent Comparison · {compData.category}
+              {t('alternatives.detail.eyebrow', {
+                category: compData.categoryLabel,
+                defaultValue: 'Transparent Comparison · {{category}}',
+              })}
             </p>
             <h1 className={styles.heroTitle}>
-              <Words text="Nexgn vs" />{' '}
+              <Words text={t('alternatives.hero.title1', 'Nexgn vs')} />{' '}
               <span className={styles.red}>
                 <Words text={`${compData.name}.`} />
               </span>
@@ -520,10 +662,10 @@ export const AlternativeCompare = () => {
             </p>
             <div className={styles.actions} data-s="hr">
               <a href={SIGNUP_URL} className={styles.btnPrimary} data-s="magnet" data-hv="primary">
-                Start Free (No Card Required)
+                {t('alternatives.detail.ctaPrimary', 'Start Free (No Card Required)')}
               </a>
               <Link to={withLng('/pricing')} className={styles.btnOutline} data-s="magnet" data-hv="outline">
-                Compare Plans
+                {t('alternatives.detail.ctaSecondary', 'Compare Plans')}
               </Link>
             </div>
           </div>
@@ -535,10 +677,15 @@ export const AlternativeCompare = () => {
         <div className={styles.container}>
           <header className={styles.head} data-s="head">
             <p className={styles.eyebrow} data-s="r">
-              Unfiltered Buyer Briefing
+              {t('alternatives.detail.briefingEyebrow', 'Unfiltered Buyer Briefing')}
             </p>
             <h2 className={styles.title}>
-              <Words text={`What ${compData.name} hides—and where they genuinely win.`} />
+              <Words
+                text={t('alternatives.detail.briefingTitle', {
+                  name: compData.name,
+                  defaultValue: 'What {{name}} hides—and where they genuinely win.',
+                })}
+              />
             </h2>
           </header>
 
@@ -548,11 +695,25 @@ export const AlternativeCompare = () => {
               <span className={`${styles.iconBox} ${styles.iconBoxWarn}`} data-s="pop" aria-hidden="true">
                 <FiAlertTriangle />
               </span>
-              <h3 className={styles.cardTitle}>What {compData.name} Doesn’t Highlight Upfront</h3>
+              <h3 className={styles.cardTitle}>
+                {t('alternatives.detail.hidesTitle', {
+                  name: compData.name,
+                  defaultValue: 'What {{name}} Doesn’t Highlight Upfront',
+                })}
+              </h3>
               <ul className={styles.bulletList}>
-                <li><strong>Envelope / Quota Reality:</strong> {compData.envelopeCap}</li>
-                <li><strong>Overage & Upgrade Trap:</strong> {compData.overageTrap}</li>
-                <li><strong>API Gatekeeping:</strong> {compData.apiBarrier}</li>
+                <li>
+                  <strong>{t('alternatives.detail.quotaLabel', 'Envelope / Quota Reality:')}</strong>{' '}
+                  {compData.envelopeCap}
+                </li>
+                <li>
+                  <strong>{t('alternatives.detail.overageLabel', 'Overage & Upgrade Trap:')}</strong>{' '}
+                  {compData.overageTrap}
+                </li>
+                <li>
+                  <strong>{t('alternatives.detail.apiLabel', 'API Gatekeeping:')}</strong>{' '}
+                  {compData.apiBarrier}
+                </li>
                 {compData.hiddenTraps.map((trap) => (
                   <li key={trap}>{trap}</li>
                 ))}
@@ -564,17 +725,29 @@ export const AlternativeCompare = () => {
               <span className={`${styles.iconBox} ${styles.iconBoxGreen}`} data-s="pop" aria-hidden="true">
                 <FiAward />
               </span>
-              <h3 className={styles.cardTitle}>Where {compData.name} Genuinely Wins</h3>
+              <h3 className={styles.cardTitle}>
+                {t('alternatives.detail.winsTitle', {
+                  name: compData.name,
+                  defaultValue: 'Where {{name}} Genuinely Wins',
+                })}
+              </h3>
               <p className={styles.body}>{compData.whereCompetitorWins}</p>
               <div className={styles.fitNote}>
-                <p className={styles.fitLabel}>Choose {compData.name} if:</p>
+                <p className={styles.fitLabel}>
+                  {t('alternatives.detail.chooseComp', {
+                    name: compData.name,
+                    defaultValue: 'Choose {{name}} if:',
+                  })}
+                </p>
                 <p className={styles.bodySmall}>{compData.bestForCompetitor}</p>
               </div>
               <div className={`${styles.fitNote} ${styles.fitNoteNexgn}`}>
-                <p className={styles.fitLabel}>Choose Nexgn if:</p>
+                <p className={styles.fitLabel}>{t('alternatives.detail.chooseNexgn', 'Choose Nexgn if:')}</p>
                 <p className={styles.bodySmall}>
-                  You want predictable flat pricing ($0–$19/mo), unlimited Business envelopes, Google
-                  Drive BYOS ownership, SHA-256 non-repudiation, and zero-retention AI summaries.
+                  {t(
+                    'alternatives.detail.chooseNexgnBody',
+                    'You want predictable flat pricing ($0–$19/mo), unlimited Business envelopes, Google Drive BYOS ownership, SHA-256 non-repudiation, and zero-retention AI summaries.'
+                  )}
                 </p>
               </div>
             </li>
@@ -592,10 +765,14 @@ export const AlternativeCompare = () => {
               </span>
               <div>
                 <p className={`${styles.eyebrow} ${styles.eyebrowLight} ${styles.eyebrowLeft}`}>
-                  Total Cost of Ownership Estimator
+                  {t('alternatives.detail.tcoEyebrow', 'Total Cost of Ownership Estimator')}
                 </p>
                 <h2 className={styles.tcoTitle}>
-                  Instant cost comparison for {teamSeats} active {teamSeats === 1 ? 'seat' : 'seats'}
+                  {t('alternatives.detail.tcoTitle', {
+                    count: teamSeats,
+                    unit: seatUnit,
+                    defaultValue: 'Instant cost comparison for {{count}} active {{unit}}',
+                  })}
                 </h2>
               </div>
             </div>
@@ -607,31 +784,43 @@ export const AlternativeCompare = () => {
                 max="30"
                 value={teamSeats}
                 onChange={(e) => setTeamSeats(Number(e.target.value))}
-                aria-label="Team seat count"
+                aria-label={t('alternatives.detail.tcoEyebrow', 'Team seat count')}
                 className={styles.tcoSlider}
               />
               <div className={styles.sliderScale}>
-                <span>1 user</span>
-                <span>15 users</span>
-                <span>30 users</span>
+                <span>{t('alternatives.detail.userOne', '1 user')}</span>
+                <span>{t('alternatives.detail.user15', '15 users')}</span>
+                <span>{t('alternatives.detail.user30', '30 users')}</span>
               </div>
             </div>
 
             <div className={styles.tcoGrid}>
               <div className={styles.tcoMetric}>
                 <span className={styles.tcoMetricLabel}>
-                  Estimated {compData.name} ({teamSeats} seats)
+                  {t('alternatives.detail.tcoEstComp', {
+                    name: compData.name,
+                    count: teamSeats,
+                    defaultValue: 'Estimated {{name}} ({{count}} seats)',
+                  })}
                 </span>
                 <strong className={styles.tcoValue}>~${compMonthlyEst.toLocaleString()}/mo</strong>
               </div>
               <div className={`${styles.tcoMetric} ${styles.tcoMetricNexgn}`}>
                 <span className={styles.tcoMetricLabel}>
-                  Nexgn ({teamSeats <= 5 ? 'Starter' : 'Business · Unlimited Envelopes'})
+                  {t('alternatives.detail.tcoEstNexgn', {
+                    tier:
+                      teamSeats <= 5
+                        ? t('alternatives.detail.tierStarter', 'Starter')
+                        : t('alternatives.detail.tierBusiness', 'Business · Unlimited Envelopes'),
+                    defaultValue: 'Nexgn ({{tier}})',
+                  })}
                 </span>
                 <strong className={styles.tcoValue}>${nexgnMonthlyCost}/mo</strong>
               </div>
               <div className={styles.tcoMetric}>
-                <span className={styles.tcoMetricLabel}>Estimated Annual Savings</span>
+                <span className={styles.tcoMetricLabel}>
+                  {t('alternatives.detail.tcoSavings', 'Estimated Annual Savings')}
+                </span>
                 <strong className={`${styles.tcoValue} ${styles.greenValue}`}>
                   ~${annualSavings.toLocaleString()}/yr
                 </strong>
@@ -640,14 +829,18 @@ export const AlternativeCompare = () => {
 
             <div className={styles.tcoFooter}>
               <p className={styles.tcoNote}>
-                * Estimates based on typical published business tiers as of 2026; negotiated enterprise rates vary.
+                {t(
+                  'alternatives.detail.tcoNote',
+                  '* Estimates based on typical published business tiers as of 2026; negotiated enterprise rates vary.'
+                )}
               </p>
               <Link
                 to={`/${currentLang}/contact?subject=sales#contact-form`}
                 state={{ subject: 'sales' }}
                 className={styles.tcoSalesLink}
               >
-                Need a custom plan for 15+ seats? Contact Sales &amp; Pricing <FiArrowRight aria-hidden="true" />
+                {t('alternatives.detail.tcoSalesLink', 'Need a custom plan for 15+ seats? Contact Sales & Pricing')}{' '}
+                <FiArrowRight aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -659,10 +852,10 @@ export const AlternativeCompare = () => {
         <div className={styles.container}>
           <header className={styles.head} data-s="head">
             <p className={styles.eyebrow} data-s="r">
-              Side-by-Side Architecture
+              {t('alternatives.detail.archEyebrow', 'Side-by-Side Architecture')}
             </p>
             <h2 className={styles.title}>
-              <Words text="Technical, commercial & sustainability breakdown." />
+              <Words text={t('alternatives.detail.archTitle', 'Technical, commercial & sustainability breakdown.')} />
             </h2>
           </header>
 
@@ -671,33 +864,33 @@ export const AlternativeCompare = () => {
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    <th scope="col">Evaluation Criteria</th>
-                    <th scope="col" className={styles.nexgnHead}>Nexgn</th>
+                    <th scope="col">{t('alternatives.detail.colCriteria', 'Evaluation Criteria')}</th>
+                    <th scope="col" className={styles.nexgnHead}>{baseline.name}</th>
                     <th scope="col">{compData.name}</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <th scope="row" className={styles.rowLabel}>Pricing Transparency</th>
-                    <td data-label="Nexgn" className={styles.nexgnCell}>
+                    <th scope="row" className={styles.rowLabel}>{t('alternatives.detail.rowPricing', 'Pricing Transparency')}</th>
+                    <td data-label={baseline.name} className={styles.nexgnCell}>
                       <span className={`${styles.mark} ${styles.markYes}`} aria-hidden="true"><FiCheck /></span>
-                      {NEXGN_BASELINE.pricingTransparency}
+                      {baseline.pricingTransparency}
                     </td>
                     <td data-label={compData.name}>{compData.startingPrice}</td>
                   </tr>
                   <tr>
-                    <th scope="row" className={styles.rowLabel}>Envelope / Volume Cap</th>
-                    <td data-label="Nexgn" className={styles.nexgnCell}>
+                    <th scope="row" className={styles.rowLabel}>{t('alternatives.detail.rowCap', 'Envelope / Volume Cap')}</th>
+                    <td data-label={baseline.name} className={styles.nexgnCell}>
                       <span className={`${styles.mark} ${styles.markYes}`} aria-hidden="true"><FiCheck /></span>
-                      {NEXGN_BASELINE.envelopeModel}
+                      {baseline.envelopeModel}
                     </td>
                     <td data-label={compData.name}>{compData.envelopeCap}</td>
                   </tr>
                   <tr>
-                    <th scope="row" className={styles.rowLabel}>Overage Penalties</th>
-                    <td data-label="Nexgn" className={styles.nexgnCell}>
+                    <th scope="row" className={styles.rowLabel}>{t('alternatives.detail.rowOverage', 'Overage Penalties')}</th>
+                    <td data-label={baseline.name} className={styles.nexgnCell}>
                       <span className={`${styles.mark} ${styles.markYes}`} aria-hidden="true"><FiCheck /></span>
-                      {NEXGN_BASELINE.overageFees}
+                      {baseline.overageFees}
                     </td>
                     <td data-label={compData.name}>
                       <span className={`${styles.mark} ${styles.markNo}`} aria-hidden="true"><FiX /></span>
@@ -705,42 +898,46 @@ export const AlternativeCompare = () => {
                     </td>
                   </tr>
                   <tr>
-                    <th scope="row" className={styles.rowLabel}>REST API & Webhooks</th>
-                    <td data-label="Nexgn" className={styles.nexgnCell}>
+                    <th scope="row" className={styles.rowLabel}>{t('alternatives.detail.rowApi', 'REST API & Webhooks')}</th>
+                    <td data-label={baseline.name} className={styles.nexgnCell}>
                       <span className={`${styles.mark} ${styles.markYes}`} aria-hidden="true"><FiCheck /></span>
-                      {NEXGN_BASELINE.apiAccess}
+                      {baseline.apiAccess}
                     </td>
                     <td data-label={compData.name}>{compData.apiBarrier}</td>
                   </tr>
                   <tr>
-                    <th scope="row" className={styles.rowLabel}>Storage Ownership (BYOS)</th>
-                    <td data-label="Nexgn" className={styles.nexgnCell}>
+                    <th scope="row" className={styles.rowLabel}>{t('alternatives.detail.rowByos', 'Storage Ownership (BYOS)')}</th>
+                    <td data-label={baseline.name} className={styles.nexgnCell}>
                       <span className={`${styles.mark} ${styles.markYes}`} aria-hidden="true"><FiCheck /></span>
-                      {NEXGN_BASELINE.storageOwnership}
+                      {baseline.storageOwnership}
                     </td>
-                    <td data-label={compData.name}>Vendor cloud default (manual export or enterprise add-on)</td>
+                    <td data-label={compData.name}>
+                      {t('alternatives.detail.rowByosComp', 'Vendor cloud default (manual export or enterprise add-on)')}
+                    </td>
                   </tr>
                   <tr>
-                    <th scope="row" className={styles.rowLabel}>AI Privacy & Summaries</th>
-                    <td data-label="Nexgn" className={styles.nexgnCell}>
+                    <th scope="row" className={styles.rowLabel}>{t('alternatives.detail.rowAi', 'AI Privacy & Summaries')}</th>
+                    <td data-label={baseline.name} className={styles.nexgnCell}>
                       <span className={`${styles.mark} ${styles.markYes}`} aria-hidden="true"><FiCheck /></span>
-                      {NEXGN_BASELINE.aiPrivacy}
+                      {baseline.aiPrivacy}
                     </td>
-                    <td data-label={compData.name}>Often paid add-on or omitted on entry plans</td>
+                    <td data-label={compData.name}>
+                      {t('alternatives.detail.rowAiComp', 'Often paid add-on or omitted on entry plans')}
+                    </td>
                   </tr>
                   <tr>
-                    <th scope="row" className={styles.rowLabel}>Cryptographic Audit Security</th>
-                    <td data-label="Nexgn" className={styles.nexgnCell}>
+                    <th scope="row" className={styles.rowLabel}>{t('alternatives.detail.rowSec', 'Cryptographic Audit Security')}</th>
+                    <td data-label={baseline.name} className={styles.nexgnCell}>
                       <span className={`${styles.mark} ${styles.markYes}`} aria-hidden="true"><FiShield /></span>
-                      {NEXGN_BASELINE.securityStack}
+                      {baseline.securityStack}
                     </td>
                     <td data-label={compData.name}>{compData.techStack}</td>
                   </tr>
                   <tr>
-                    <th scope="row" className={styles.rowLabel}>Sustainability & Efficiency</th>
-                    <td data-label="Nexgn" className={styles.nexgnCell}>
+                    <th scope="row" className={styles.rowLabel}>{t('alternatives.detail.rowGreen', 'Sustainability & Efficiency')}</th>
+                    <td data-label={baseline.name} className={styles.nexgnCell}>
                       <span className={`${styles.mark} ${styles.markYes}`} aria-hidden="true"><FiActivity /></span>
-                      {NEXGN_BASELINE.sustainabilityPractice}
+                      {baseline.sustainabilityPractice}
                     </td>
                     <td data-label={compData.name}>{compData.sustainabilityNote}</td>
                   </tr>
@@ -756,15 +953,15 @@ export const AlternativeCompare = () => {
         <div className={styles.container}>
           <header className={styles.head} data-s="head">
             <p className={styles.eyebrow} data-s="r">
-              Open Transparency Ledger
+              {t('alternatives.detail.limitsEyebrow', 'Open Transparency Ledger')}
             </p>
             <h2 className={styles.title}>
-              <Words text="Where Nexgn is honest about its current limits." />
+              <Words text={t('alternatives.detail.limitsTitle', 'Where Nexgn is honest about its current limits.')} />
             </h2>
           </header>
 
           <ul className={styles.threeCol}>
-            {NEXGN_HONEST_TRADEOFFS.map((item, idx) => (
+            {tradeoffs.map((item, idx) => (
               <li key={item.title} className={styles.cardTint} data-s="item spot">
                 <span className={styles.cardTopLine} data-s="line" aria-hidden="true" />
                 <span className={styles.index}>0{idx + 1}</span>
@@ -778,25 +975,25 @@ export const AlternativeCompare = () => {
 
           <header className={styles.head} data-s="head">
             <p className={styles.eyebrow} data-s="r">
-              Green Web Engineering
+              {t('alternatives.green.eyebrow', 'Green Web Engineering')}
             </p>
             <h2 className={styles.title}>
-              <Words text="Responsible sustainability practices without greenwashing." />
+              <Words text={t('alternatives.detail.greenTitle', 'Responsible sustainability practices without greenwashing.')} />
             </h2>
           </header>
 
           <ul className={styles.twoCol}>
-            {SUSTAINABILITY_PILLARS.map((p) => (
+            {sustainPillars.map((p) => (
               <li key={p.metric} className={styles.cardTint} data-s="item spot">
                 <span className={styles.iconBox} data-s="pop" aria-hidden="true">
                   <FiActivity />
                 </span>
                 <h3 className={styles.cardTitle}>{p.metric}</h3>
                 <p className={styles.bodyMuted}>
-                  <strong>Legacy gap:</strong> {p.legacyProblem}
+                  <strong>{t('alternatives.green.legacyGap', 'Legacy gap:')}</strong> {p.legacyProblem}
                 </p>
                 <p className={styles.body}>
-                  <strong>Nexgn engineering:</strong> {p.nexgnApproach}
+                  <strong>{t('alternatives.green.nexgnEng', 'Nexgn engineering:')}</strong> {p.nexgnApproach}
                 </p>
               </li>
             ))}
@@ -809,10 +1006,15 @@ export const AlternativeCompare = () => {
         <div className={styles.container}>
           <header className={styles.head} data-s="head">
             <p className={`${styles.eyebrow} ${styles.eyebrowLight}`} data-s="r">
-              Switching FAQ
+              {t('alternatives.detail.faqEyebrow', 'Switching FAQ')}
             </p>
             <h2 className={styles.title}>
-              <Words text={`Common questions: Nexgn vs ${compData.name}.`} />
+              <Words
+                text={t('alternatives.detail.faqTitle', {
+                  name: compData.name,
+                  defaultValue: 'Common questions: Nexgn vs {{name}}.',
+                })}
+              />
             </h2>
           </header>
 
@@ -827,13 +1029,13 @@ export const AlternativeCompare = () => {
 
           <hr className={`${styles.rule} ${styles.ruleDark}`} data-s="rule" />
 
-          <nav className={styles.directoryNav} aria-label="Compare all 24 eSignature competitors" data-s="item">
+          <nav className={styles.directoryNav} aria-label={t('alternatives.detail.dirHeading', 'Explore All 24 Platform Comparisons')} data-s="item">
             <p className={`${styles.eyebrow} ${styles.eyebrowLight}`}>
-              Explore All 24 Platform Comparisons
+              {t('alternatives.detail.dirHeading', 'Explore All 24 Platform Comparisons')}
             </p>
             <div className={styles.directoryPills}>
               <Link to={withLng('/alternatives')} className={styles.dirPill}>
-                All 24 Overview
+                {t('alternatives.detail.dirAll', 'All 24 Overview')}
               </Link>
               {COMPETITORS.map((c) => (
                 <Link
@@ -841,7 +1043,7 @@ export const AlternativeCompare = () => {
                   to={withLng(`/alternatives/${c.slug}`)}
                   className={`${styles.dirPill} ${c.slug === compData.slug ? styles.dirPillActive : ''}`}
                 >
-                  vs {c.name}
+                  {t('alternatives.detail.vsPrefix', 'vs')} {c.name}
                 </Link>
               ))}
             </div>

@@ -1,5 +1,4 @@
 import React, { useMemo } from 'react';
-import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   FiUser,
@@ -14,7 +13,6 @@ import {
   FiShield,
 } from 'react-icons/fi';
 import useCurrentPath from '../../hooks/useCurrentPath';
-import { SEOHead } from '../../components/seo/SEOHead';
 import { FlagUS, FlagEU, FlagIN } from '../../components/products/Flags';
 import ProductLayout, {
   ProductText,
@@ -26,16 +24,12 @@ import ProductLayout, {
   FlagList,
 } from '../../components/products/ProductLayout';
 
-const LANGS = ['en', 'es', 'hi'];
-
 /**
  * Solutions > By Team hub. One page, three sections:
  *   /solutions/hr    /solutions/sales    /solutions/legal
  */
 const TeamsOverview = () => {
   const { t } = useTranslation();
-  const { lng } = useParams();
-  const currentLng = LANGS.includes(lng) ? lng : 'en';
   const pagePath = useCurrentPath('/solutions/hr');
   const k = 'solutions.teams';
   const tr = (key, fallback) => t(`${k}.${key}`, fallback);
@@ -45,17 +39,6 @@ const TeamsOverview = () => {
     'seo.description',
     'Departmental e-signature workflows for HR, Sales and Legal teams: faster onboarding, quicker deal closes and audit-ready contracts.'
   );
-  const pageUrl = `https://nexgn.cloud/${currentLng}${pagePath}`;
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    '@id': `${pageUrl}#webpage`,
-    url: pageUrl,
-    name: seoTitle,
-    description: seoDescription,
-    inLanguage: currentLng,
-    isPartOf: { '@type': 'WebSite', name: 'Nexgn', url: 'https://nexgn.cloud' },
-  };
 
   const pain = (key, text) => ({ role: tr(`${key}.painLabel`, 'PAIN'), icon: <FiZap />, text });
   const fix = (key, text) => ({ role: tr(`${key}.fixLabel`, 'NEXGN SOLUTION'), icon: <FiCheckCircle />, text });
@@ -167,18 +150,18 @@ const TeamsOverview = () => {
   );
 
   return (
-    <>
-      <SEOHead title={seoTitle} description={seoDescription} url={pagePath} schema={schema} />
-      <ProductLayout
-        eyebrow={tr('hero.eyebrow', 'SOLUTIONS')}
-        title={tr('hero.title', 'By Team')}
-        titleAccent={tr('hero.accent', '(Departmental Workflows)')}
-        lead={tr('hero.lead', 'The right workflow for every department.')}
-        align="center"
-        navHeader={tr('nav.header', 'CATEGORIES')}
-        sections={sections}
-      />
-    </>
+    <ProductLayout
+      eyebrow={tr('hero.eyebrow', 'SOLUTIONS')}
+      title={tr('hero.title', 'By Team')}
+      titleAccent={tr('hero.accent', '(Departmental Workflows)')}
+      lead={tr('hero.lead', 'The right workflow for every department.')}
+      align="center"
+      navHeader={tr('nav.header', 'CATEGORIES')}
+      sections={sections}
+      seoTitle={seoTitle}
+      seoDescription={seoDescription}
+      seoUrl={pagePath}
+    />
   );
 };
 

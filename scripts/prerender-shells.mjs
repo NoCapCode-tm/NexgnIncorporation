@@ -220,15 +220,28 @@ const applyHeadFallbacks = async (html, pathname, info) => {
   const end = html.search(/<\/head>/i);
   if (end === -1) return { html, used };
   let head = html.slice(0, end);
-  const rest = html.slice(end);
+  let rest = html.slice(end);
   const lng = pathname.split('/')[1];
   const productSlug = (pathname.match(/^\/(?:en|es|hi)\/products\/([^/]+)$/) || [])[1];
   const pageName = info.secTitle || info.h1;
 
-  // Hub URLs (/products/<slug>, /solutions/<slug>) share one page component and so one SEO title/description.
-  // Give each URL its own, taken from the section it shows (avoids "duplicate title / description" in audits).
+  // Hoist any React 19 <script type="application/ld+json"> tags rendered in <body> cleanly into <head>
+  rest = rest.replace(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>\s*/gi, (tag) => {
+    head += `  ${tag.trim()}\n`;
+    return '';
+  });
+
+  // Hub URLs (/products/<slug>, /solutions/<slug>) share one hub component; only fall back to the section's
+  // heading/subtitle if ProductLayout's Helmet did not already emit a section-specific title + description.
+  const live = (info.liveTitle || '').trim();
   const isHubSection = /^\/(?:en|es|hi)\/(?:products|solutions)\/[^/]+$/.test(pathname) && info.secTitle;
-  if (isHubSection) {
+  const hasDesc = /<meta\b[^>]*name=["']description["'][^>]*content=["'][^"']{110,}/i.test(head);
+  const secPrefix = (info.secTitle || '').toLowerCase().slice(0, Math.min(8, (info.secTitle || '').length));
+  const hasSectionHead = Boolean(
+    isHubSection && live && !DEFAULT_TITLE.test(live) && secPrefix && live.toLowerCase().includes(secPrefix) && hasDesc
+  );
+
+  if (isHubSection && !hasSectionHead) {
     const st = clip(`${info.secTitle} | Nexgn`, 60);
     head = head.replace(/<title\b[^>]*>[\s\S]*?<\/title>\s*/gi, '') + `  <title>${esc(st)}</title>\n`;
     head = head.replace(/<meta\b[^>]*name=["']description["'][^>]*>\s*/gi, '');
@@ -240,9 +253,8 @@ const applyHeadFallbacks = async (html, pathname, info) => {
 
   // title: the live document.title is what react-helmet-async set, so it is authoritative.
   // (the shell's static generic <title> must never win over it)
-  const live = (info.liveTitle || '').trim();
   const t = (head.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '';
-  if (isHubSection) {
+  if (isHubSection && !hasSectionHead) {
     /* already set above */
   } else if (live && !DEFAULT_TITLE.test(live)) {
     head = head.replace(/<title\b[^>]*>[\s\S]*?<\/title>\s*/gi, '') + `  <title>${esc(live)}</title>\n`;
@@ -255,9 +267,9 @@ const applyHeadFallbacks = async (html, pathname, info) => {
   }
 
   // missing description
-  const hasDesc = /<meta\b[^>]*name=["']description["'][^>]*content=["'][^"']+/i.test(head);
+  const anyDesc = /<meta\b[^>]*name=["']description["'][^>]*content=["'][^"']+/i.test(head);
   const desc = info.secSub || info.lead;
-  if (!hasDesc && desc) {
+  if (!anyDesc && desc) {
     head += `  <meta name="description" content="${esc(clip(desc))}" />\n`;
     used.push('description');
   }
@@ -381,7 +393,8 @@ const snapshotPages = async (pathnames, shell) => {
 
   let browser;
   try {
-    browser = await chromium.launch();
+    const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined;
+    browser = await chromium.launch(executablePath ? { executablePath } : undefined);
   } catch (err) {
     const msg = `prerender: Chromium could not start (${err.message.split('\n')[0]})`;
     if (process.env.CI) throw new Error(msg);

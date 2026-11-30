@@ -81,7 +81,7 @@ const Sustainability = () => {
     '@type': 'WebPage',
     name: seoTitle,
     description: seoDescription,
-    url: 'https://nexgn.cloud/sustainability',
+    url: `https://nexgn.cloud/${currentLng}/sustainability`,
     inLanguage: currentLng,
     isPartOf: { '@id': 'https://nexgn.cloud/#website' },
   };
@@ -149,7 +149,17 @@ const Sustainability = () => {
           </header>
 
           <div className={styles.introMedia} data-sus="media">
-            {IMAGES.intro && <img src={IMAGES.intro} alt="" loading="lazy" />}
+            {IMAGES.intro && (
+              <img
+                src={IMAGES.intro}
+                alt={tr('intro.imgAlt', 'Physical paper agreements transitioned into low-footprint digital workflows')}
+                width="1008"
+                height="884"
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+              />
+            )}
           </div>
         </div>
       </section>

@@ -27,7 +27,7 @@ gsap.registerPlugin(ScrollTrigger);
    5. Herr Von Muellerhoff
    ===================================================================== */
 
-const TOGGLE = 'play reverse play reverse';
+const TOGGLE = 'play none none none';
 const SIGN_HOLD = 2.3;
 
 const $$ = (root, sel) =>

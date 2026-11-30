@@ -14,6 +14,11 @@ export default defineConfig({
   ],
   html: {
     title: 'Nexgn | The Modern Agreement Platform',
+    favicon: './public/favicon.ico',
+    tags: [
+      { tag: 'link', attrs: { rel: 'manifest', href: '/manifest.json' } },
+      { tag: 'link', attrs: { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' } },
+    ],
   },
   output: {
     assetPrefix: '/',

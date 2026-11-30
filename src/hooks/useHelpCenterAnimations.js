@@ -208,7 +208,7 @@ export default function useHelpCenterAnimations(rootRef, { activeCategory, isSea
             y: 0,
             duration: 0.9,
             ease: 'expo.out',
-            scrollTrigger: { trigger: el, start: 'top 92%', toggleActions: 'play reverse play reverse' },
+            scrollTrigger: { trigger: el, start: 'top 92%', toggleActions: 'play none none none' },
           },
         );
       });

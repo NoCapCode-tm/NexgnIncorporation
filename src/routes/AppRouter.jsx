@@ -86,10 +86,7 @@ const PRODUCT_HUBS = [
       '/products/esignature',
       '/products/document-editor',
       '/products/templates',
-      '/products/automation',
       '/products/workflows',
-      '/products/reminders',
-      '/products/scheduler',
     ],
   },
   {
@@ -178,6 +175,9 @@ const LanguageWrapper = () => {
               {PRODUCT_HUBS.flatMap(({ Page, paths }) =>
                 paths.map((path) => <Route key={path} path={path} element={<Page />} />)
               )}
+              <Route path="/products/automation" element={<Navigate to={`/${lng}/products/workflows`} replace />} />
+              <Route path="/products/reminders" element={<Navigate to={`/${lng}/products/workflows`} replace />} />
+              <Route path="/products/scheduler" element={<Navigate to={`/${lng}/products/workflows`} replace />} />
               <Route path="/products/storage" element={<Navigate to={`/${lng}/products/cloud-storage`} replace />} />
 
               {/* Solutions Routes: one hub per group, each serving 3 section URLs */}
@@ -234,6 +234,7 @@ const LanguageWrapper = () => {
               <Route path="/blog" element={<Blog />} />
               {/* /press lives on the Blog page (#press section); there is no separate Press page */}
               <Route path="/press" element={<Navigate to={`/${lng}/blog#press`} replace />} />
+              <Route path="/blog/building-trust-at-scale" element={<Navigate to={`/${lng}/blog/nexgn-origin-story`} replace />} />
               <Route path="/blog/:slug" element={<Blog />} />
 
               {/* Global 404 Catch-All */}

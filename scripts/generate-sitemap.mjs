@@ -44,9 +44,20 @@ const getLastMod = (relFilePath) => {
 
 /* =====================================================================
    1. STATIC LOCALIZED ROUTES (Mapped from src/routes/AppRouter.jsx)
-   Note: Redirect-only aliases (/legal/cookies, /products/storage) are excluded to keep SEO clean.
-   /products/workflows and /products/reminders are real hub sections and stay in.
+   Note: Redirect-only aliases (/legal/cookies, /products/storage, /products/automation,
+   /products/reminders, /products/scheduler) and 0-byte placeholder route files are excluded
+   automatically until populated so sitemap.xml contains only live, rendered HTML pages.
    ===================================================================== */
+const isNonEmptyRouteFile = (relFilePath) => {
+  if (!relFilePath) return true;
+  const fullPath = path.resolve(ROOT_DIR, relFilePath);
+  try {
+    return fs.statSync(fullPath).size > 0;
+  } catch {
+    return false;
+  }
+};
+
 const STATIC_ROUTES = [
   // Core Pages
   { path: '', priority: '1.0', changefreq: 'weekly', file: 'src/pages/core/Home.jsx' },
@@ -60,9 +71,7 @@ const STATIC_ROUTES = [
   { path: '/products/esignature', priority: '0.9', changefreq: 'monthly', file: 'src/pages/products/ProductOverview.jsx' },
   { path: '/products/document-editor', priority: '0.8', changefreq: 'monthly', file: 'src/pages/products/ProductOverview.jsx' },
   { path: '/products/templates', priority: '0.8', changefreq: 'monthly', file: 'src/pages/products/ProductOverview.jsx' },
-  { path: '/products/automation', priority: '0.8', changefreq: 'monthly', file: 'src/pages/products/ProductOverview.jsx' },
-  { path: '/products/workflows', priority: '0.7', changefreq: 'monthly', file: 'src/pages/products/ProductOverview.jsx' },
-  { path: '/products/reminders', priority: '0.7', changefreq: 'monthly', file: 'src/pages/products/ProductOverview.jsx' },
+  { path: '/products/workflows', priority: '0.8', changefreq: 'monthly', file: 'src/pages/products/ProductOverview.jsx' },
 
   // Product Hub 2: Nexgn AI (Intelligence)
   { path: '/products/ai-summary', priority: '0.8', changefreq: 'monthly', file: 'src/pages/products/IntelligenceOverview.jsx' },
@@ -182,7 +191,7 @@ const getAlternativeRoutes = () => [
 ];
 
 const DEFAULT_BLOG_SLUGS = [
-  'building-trust-at-scale',
+  'nexgn-origin-story',
   'shift-to-aes-256',
   'navigating-it-act-2000',
   'designing-frictionless-workflows',
@@ -262,50 +271,6 @@ const generateLlmsFull = () => {
   }
 };
 
-/* =====================================================================
-   3. AEO / GEO STATIC KNOWLEDGE BASE FILES (Non-localized root assets)
-   ===================================================================== */
-const getGeoKnowledgeRoutes = () => {
-  const geoRoutes = [];
-  const llmsTxt = path.resolve(ROOT_DIR, 'public/llms.txt');
-  if (fs.existsSync(llmsTxt)) {
-    geoRoutes.push({
-      loc: `${BASE_URL}/llms.txt`,
-      lastmod: getLastMod('public/llms.txt'),
-      changefreq: 'monthly',
-      priority: '0.8',
-    });
-  }
-
-  const llmsFullTxt = path.resolve(ROOT_DIR, 'public/llms-full.txt');
-  if (fs.existsSync(llmsFullTxt)) {
-    geoRoutes.push({
-      loc: `${BASE_URL}/llms-full.txt`,
-      lastmod: getLastMod('public/llms-full.txt'),
-      changefreq: 'monthly',
-      priority: '0.8',
-    });
-  }
-
-  const llmsDir = path.resolve(ROOT_DIR, 'public/llms');
-  if (fs.existsSync(llmsDir)) {
-    const files = fs.readdirSync(llmsDir).filter((f) => f.endsWith('.md'));
-    files.forEach((file) => {
-      geoRoutes.push({
-        loc: `${BASE_URL}/llms/${file}`,
-        lastmod: getLastMod(`public/llms/${file}`),
-        changefreq: 'monthly',
-        priority: '0.7',
-      });
-    });
-  }
-
-  return geoRoutes;
-};
-
-/* =====================================================================
-   4. XML GENERATOR
-   ===================================================================== */
 const escapeXml = (str) =>
   String(str)
     .replace(/&/g, '&amp;')
@@ -331,8 +296,10 @@ const generateSitemap = () => {
     }
   });
 
-  const localizedRoutes = Array.from(uniqueRoutesMap.values());
-  const geoRoutes = getGeoKnowledgeRoutes();
+  // Exclude 0-byte placeholder route files automatically until populated
+  const localizedRoutes = Array.from(uniqueRoutesMap.values()).filter((route) =>
+    isNonEmptyRouteFile(route.file)
+  );
 
   let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
   xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n`;
@@ -361,24 +328,14 @@ const generateSitemap = () => {
     });
   });
 
-  // 2. Render AEO / GEO Markdown documents (/llms.txt & /llms/*.md)
-  geoRoutes.forEach((doc) => {
-    xml += `  <url>\n`;
-    xml += `    <loc>${escapeXml(doc.loc)}</loc>\n`;
-    xml += `    <lastmod>${doc.lastmod}</lastmod>\n`;
-    xml += `    <changefreq>${doc.changefreq}</changefreq>\n`;
-    xml += `    <priority>${doc.priority}</priority>\n`;
-    xml += `  </url>\n`;
-  });
-
   xml += `</urlset>\n`;
 
   const outputPath = path.resolve(ROOT_DIR, 'public/sitemap.xml');
   fs.writeFileSync(outputPath, xml, 'utf-8');
 
-  const totalUrls = localizedRoutes.length * LOCALES.length + geoRoutes.length;
+  const totalUrls = localizedRoutes.length * LOCALES.length;
   console.log(
-    `✅ Dynamic sitemap generated at public/sitemap.xml (${localizedRoutes.length} routes × ${LOCALES.length} locales + ${geoRoutes.length} AEO/GEO docs = ${totalUrls} total URLs).`
+    `✅ Dynamic sitemap generated at public/sitemap.xml (${localizedRoutes.length} routes × ${LOCALES.length} locales = ${totalUrls} total URLs).`
   );
 };
 

@@ -1,18 +1,14 @@
 import React, { useMemo } from 'react';
-import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FiEye, FiFileText, FiTrash2, FiCreditCard, FiServer } from 'react-icons/fi';
 import { FaGoogleDrive } from 'react-icons/fa';
 import useCurrentPath from '../../hooks/useCurrentPath';
-import { SEOHead } from '../../components/seo/SEOHead';
 import ProductLayout, {
   ProductText,
   ProductSubSection,
   FeatureCardsGrid,
   ProductStepList,
 } from '../../components/products/ProductLayout';
-
-const LANGS = ['en', 'es', 'hi'];
 
 /**
  * Workspace & Management hub. One page, two sections:
@@ -22,8 +18,6 @@ const LANGS = ['en', 'es', 'hi'];
  */
 const WorkspaceOverview = () => {
   const { t } = useTranslation();
-  const { lng } = useParams();
-  const currentLng = LANGS.includes(lng) ? lng : 'en';
   const pagePath = useCurrentPath('/products/workspace');
   const k = 'products.workspace';
   const tr = (key, fallback) => t(`${k}.${key}`, fallback);
@@ -33,18 +27,6 @@ const WorkspaceOverview = () => {
     'seo.description',
     'Give every teammate the right access with role-based permissions and activity logs, and keep signed contracts in your own Google Drive.'
   );
-
-  const pageUrl = `https://nexgn.cloud/${currentLng}${pagePath}`;
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    '@id': `${pageUrl}#webpage`,
-    url: pageUrl,
-    name: seoTitle,
-    description: seoDescription,
-    inLanguage: currentLng,
-    isPartOf: { '@type': 'WebSite', name: 'Nexgn', url: 'https://nexgn.cloud' },
-  };
 
   const sections = useMemo(
     () => [
@@ -134,17 +116,17 @@ const WorkspaceOverview = () => {
   );
 
   return (
-    <>
-      <SEOHead title={seoTitle} description={seoDescription} url={pagePath} schema={schema} />
-      <ProductLayout
-        eyebrow={tr('hero.eyebrow', 'PRODUCT')}
-        title={tr('hero.title', 'Workspace & Management')}
-        lead={tr('hero.lead', 'How teams organize the chaos of paperwork.')}
-        align="center"
-        navHeader={tr('nav.header', 'CATEGORIES')}
-        sections={sections}
-      />
-    </>
+    <ProductLayout
+      eyebrow={tr('hero.eyebrow', 'PRODUCT')}
+      title={tr('hero.title', 'Workspace & Management')}
+      lead={tr('hero.lead', 'How teams organize the chaos of paperwork.')}
+      align="center"
+      navHeader={tr('nav.header', 'CATEGORIES')}
+      sections={sections}
+      seoTitle={seoTitle}
+      seoDescription={seoDescription}
+      seoUrl={pagePath}
+    />
   );
 };
 

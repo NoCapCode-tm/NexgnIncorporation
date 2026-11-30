@@ -1,5 +1,4 @@
 import React, { useMemo } from 'react';
-import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   FiCalendar,
@@ -18,7 +17,6 @@ import {
   FiZap,
 } from 'react-icons/fi';
 import useCurrentPath from '../../hooks/useCurrentPath';
-import { SEOHead } from '../../components/seo/SEOHead';
 import ProductLayout, {
   ProductText,
   ProductSubSection,
@@ -30,12 +28,8 @@ import ProductLayout, {
   ProductCheckList,
 } from '../../components/products/ProductLayout';
 
-const LANGS = ['en', 'es', 'hi'];
-
 const ProductOverview = () => {
   const { t } = useTranslation();
-  const { lng } = useParams();
-  const currentLng = LANGS.includes(lng) ? lng : 'en';
   const pagePath = useCurrentPath('/products');
   const tr = (key, fallback) => t(`products.core.${key}`, fallback);
 
@@ -44,18 +38,6 @@ const ProductOverview = () => {
     'seo.description',
     'Explore Nexgn’s core agreement products: legally binding eSignature, drag-and-drop Document Editor, reusable Templates, and automated Agreement Workflows & Scheduler.'
   );
-
-  const pageUrl = `https://nexgn.cloud/${currentLng}${pagePath}`;
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    '@id': `${pageUrl}#webpage`,
-    url: pageUrl,
-    name: seoTitle,
-    description: seoDescription,
-    inLanguage: currentLng,
-    isPartOf: { '@type': 'WebSite', name: 'Nexgn', url: 'https://nexgn.cloud' },
-  };
 
   // Memoized so ProductLayout never re-triggers effects unnecessarily on re-renders
   const sections = useMemo(
@@ -316,7 +298,7 @@ const ProductOverview = () => {
          =============================================================== */
       {
         id: 'workflows',
-        routeSlug: 'automation',
+        routeSlug: 'workflows',
         aliases: ['automation', 'workflows', 'reminders', 'scheduler'],
         navLabel: t('products.core.workflows.navLabel', 'Agreement Workflows & Scheduler'),
         title: t('products.core.workflows.title', 'Agreement Workflows & Scheduler'),
@@ -355,20 +337,20 @@ const ProductOverview = () => {
   );
 
   return (
-    <>
-      <SEOHead title={seoTitle} description={seoDescription} url={pagePath} schema={schema} />
-      <ProductLayout
-        eyebrow={tr('hero.eyebrow', 'PRODUCTS')}
-        title={tr('hero.title', 'Core Agreement Products')}
-        lead={tr(
-          'hero.lead',
-          'Everything you need to prepare, route, sign, and automate\nhigh-trust agreements in a single unified workspace.'
-        )}
-        align="center"
-        navHeader={tr('nav.header', 'ON THIS PAGE')}
-        sections={sections}
-      />
-    </>
+    <ProductLayout
+      eyebrow={tr('hero.eyebrow', 'PRODUCTS')}
+      title={tr('hero.title', 'Core Agreement Products')}
+      lead={tr(
+        'hero.lead',
+        'Everything you need to prepare, route, sign, and automate\nhigh-trust agreements in a single unified workspace.'
+      )}
+      align="center"
+      navHeader={tr('nav.header', 'ON THIS PAGE')}
+      sections={sections}
+      seoTitle={seoTitle}
+      seoDescription={seoDescription}
+      seoUrl={pagePath}
+    />
   );
 };
 

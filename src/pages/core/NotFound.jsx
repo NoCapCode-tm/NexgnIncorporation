@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { SEOHead } from '../../components/seo/SEOHead';
 import useNotFoundAnimations from '../../hooks/useNotFoundAnimations';
@@ -8,8 +8,12 @@ import styles from './NotFound.module.css';
 // Ensure you export the line-art illustration from Figma to this path
 import illustration404 from '../../assets/core/404-illustration.svg';
 
+const LANGS = ['en', 'es', 'hi'];
+
 const NotFound = () => {
   const { t } = useTranslation();
+  const { lng } = useParams();
+  const currentLng = LANGS.includes(lng) ? lng : 'en';
   const rootRef = useRef(null);
 
   // Initialize GSAP animations
@@ -20,12 +24,15 @@ const NotFound = () => {
       <SEOHead 
         title="Page Not Found | Nexgn" 
         description="The page you are looking for does not exist or has been moved." 
+        noindex
       />
       
       <div className={styles.container}>
         <img 
           src={illustration404} 
           alt="404 Page Not Found" 
+          width="388"
+          height="362"
           className={styles.illustration} 
           data-nf="img" 
         />
@@ -41,7 +48,7 @@ const NotFound = () => {
         </p>
         
         {/* Navigates back to the current language's homepage root */}
-        <Link to="/" className={styles.btn} data-nf="text">
+        <Link to={`/${currentLng}`} className={styles.btn} data-nf="text">
           {t('notfound.button', 'Try again')}
         </Link>
       </div>

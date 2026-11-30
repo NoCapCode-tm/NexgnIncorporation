@@ -193,7 +193,7 @@
       "featured": false,
       "typeLabel": "Blog",
       "title": "Designing Frictionless Signing Workflows for Enterprise HR & Sales",
-      "excerpt": "How optimizing the mobile signing flow and eliminating account walls increases completion speed by 60%.",
+      "excerpt": "How optimizing mobile browser signing and removing signer account walls boosts completion rates by 60% while keeping SHA-256 audit proof intact.",
       "author": "Robert Y.",
       "authorRole": "Chief Design Officer",
       "authorAvatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80",
@@ -325,8 +325,8 @@
       "id": "press-1",
       "slug": "press-1",
       "typeLabel": "Press Release",
-      "title": "Nexgn Announces $10M Series A Funding to Scale AI Agreement Workflows",
-      "excerpt": "Nexgn secures Series A backing to expand its zero-trust eSignature infrastructure and zero-retention AI contract intelligence globally.",
+      "title": "Nexgn Launches Google Drive BYOS & Automated Contract Workflows",
+      "excerpt": "Bring Your Own Storage sync and automated workflow routing let teams store signed PDFs and SHA-256 certificates directly inside Google Drive.",
       "author": "Odin O.",
       "authorRole": "Founder & CEO",
       "authorAvatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&q=80",
@@ -336,15 +336,15 @@
       "category": "Press Release",
       "image": "https://images.unsplash.com/photo-1585776245991-cf89dd7fc73a?w=1200&q=80",
       "intro": [
-        "Nexgn today announced $10M in Series A funding to accelerate the global rollout of its zero-trust electronic signature and intelligent contract lifecycle platform."
+        "Nexgn today introduced native Google Drive Bring Your Own Storage (BYOS) synchronization alongside automated multi-signer contract routing."
       ],
       "sections": [
         {
           "id": "expanding-global-infrastructure",
-          "tocLabel": "Expanding Zero-Trust Infrastructure",
-          "heading": "Expanding Zero-Trust Infrastructure",
+          "tocLabel": "Zero-Duplication BYOS Architecture",
+          "heading": "Zero-Duplication BYOS Architecture",
           "paragraphs": [
-            "The new capital will scale Nexgn’s high-burst REST API, expand regional compliance tooling across India, the US, and the European Union, and deepen native AI contract workflows."
+            "Instead of holding executed contracts hostage inside proprietary cloud silos, completed agreements and SHA-256 audit certificates sync directly into your team’s existing Google Workspace folders across India, the US, and the EU."
           ]
         }
       ]

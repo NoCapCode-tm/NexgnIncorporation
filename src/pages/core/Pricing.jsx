@@ -8,7 +8,7 @@ import CtaBanner from '../../components/common/CtaBanner';
 import usePricingAnimations from '../../hooks/usePricingAnimations';
 import styles from './Pricing.module.css';
 
-import ctaCommonImg from '../../assets/common/cta.png';
+import ctaCommonImg from '../../assets/common/cta.webp';
 
 const SIGNUP_URL = 'https://sign.nexgn.cloud/signup';
 const LOGIN_URL = 'https://sign.nexgn.cloud/login';

@@ -63,7 +63,7 @@
        is now in public/ as a stable, unhashed file and preloaded correctly.
        ACTION NEEDED: Export your hero image as /public/hero-image.webp (see Fix 6 below).
        Then un-comment the line below: -->
-  <link rel="preload" as="image" href="/hero-image.webp" type="image/webp" />
+  <link rel="preload" as="image" href="/hero-image.webp" type="image/webp" fetchpriority="high" />
 
   <!-- JSON-LD Structured Data for AEO/GEO Indexing -->
   <script type="application/ld+json">

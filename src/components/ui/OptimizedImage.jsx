@@ -7,9 +7,10 @@ export const OptimizedImage = ({
   width,         // Mandatory to prevent CLS
   height,        // Mandatory to prevent CLS
   className = '', 
-  loading = 'lazy' // 'eager' for hero images, 'lazy' for everything else
+  loading = 'lazy', // 'eager' for hero images, 'lazy' for everything else
+  fetchPriority,
 }) => {
-  const [isLoaded, setIsLoaded] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(loading === 'eager');
 
   return (
     <div 
@@ -33,6 +34,8 @@ export const OptimizedImage = ({
           width={width}
           height={height}
           loading={loading}
+          fetchPriority={fetchPriority}
+          decoding="async"
           onLoad={() => setIsLoaded(true)}
           style={{
             width: '100%',

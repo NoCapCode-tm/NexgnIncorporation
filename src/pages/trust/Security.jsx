@@ -412,15 +412,18 @@ const Security = () => {
           <hr className={styles.rule} data-s="rule" />
 
           <ul className={styles.certs}>
-            {CERTS.map(({ name, img }) => (
+            {CERTS.map(({ name, img }, i) => (
               <li key={name} className={styles.cert} data-s="item" data-hv="cert">
                 {img ? (
                   <img
                     src={img}
                     alt=""
+                    width="120"
+                    height="120"
                     className={styles.certLogo}
                     data-s="certLogo"
-                    loading="lazy"
+                    loading={i === 0 ? 'eager' : 'lazy'}
+                    fetchPriority={i === 0 ? 'high' : undefined}
                     decoding="async"
                   />
                 ) : (

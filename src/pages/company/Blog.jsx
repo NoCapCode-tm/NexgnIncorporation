@@ -9,7 +9,7 @@ import useBlogAnimations from '../../hooks/useBlogAnimations';
 import blogsData from './blogsData.json';
 import styles from './Blog.module.css';
 
-import ctaOtherImg from '../../assets/common/cta-blog.png';
+import ctaOtherImg from '../../assets/common/cta-blog.webp';
 
 const LANGS = ['en', 'es', 'hi'];
 
@@ -35,22 +35,41 @@ const Blog = () => {
 
   // When URL is /:lng/blog/:slug -> render the dynamic BlogPostTemplate
   if (slug) {
-    return <BlogPostTemplate backTo="/blog" backLabel="Go To Blog Page" />;
+    return <BlogPostTemplate backTo="/blog" backLabel={t('blog.backToBlog', 'Go To Blog Page')} />;
   }
+
+  const localizePost = (p) => {
+    if (!p) return p;
+    const k = `blog.posts.${p.slug}`;
+    return {
+      ...p,
+      title: t(`${k}.title`, p.title),
+      excerpt: t(`${k}.excerpt`, p.excerpt),
+      readTime: t(`${k}.readTime`, p.readTime),
+      typeLabel: t(`${k}.typeLabel`, p.typeLabel),
+      relativeDate: p.relativeDate ? t(`${k}.relativeDate`, p.relativeDate) : p.relativeDate,
+      categoryLabel: t(`blog.categories.${p.category}`, p.category),
+    };
+  };
+
+  const featuredPost = localizePost(FEATURED_POST);
 
   const handleSubscribe = (e) => {
     e.preventDefault();
     setEmail('');
   };
 
-  const filteredPosts =
+  const filteredPosts = (
     activeCategory === 'View All'
       ? GRID_POSTS
-      : GRID_POSTS.filter((post) => post.category === activeCategory);
+      : GRID_POSTS.filter((post) => post.category === activeCategory)
+  ).map(localizePost);
 
-  const seoTitle = 'Blog & Press | Nexgn';
-  const seoDescription =
-    'Read the latest insights from the Nexgn engineering and legal teams regarding secure infrastructure, eSignature compliance, and company press releases.';
+  const seoTitle = t('blog.seo.title', 'eSignature Engineering Blog & Press Updates');
+  const seoDescription = t(
+    'blog.seo.description',
+    'Insights from our engineering and legal teams on cryptographic document sealing, global eSignature laws, green web architecture, and product releases.'
+  );
 
   return (
     <div className={styles.page} ref={rootRef}>
@@ -64,29 +83,29 @@ const Blog = () => {
         <div className={styles.container}>
           <div className={styles.heroContent}>
             <p className={styles.eyebrow} data-b="hr">
-              YOUR UPDATES
+              {t('blog.hero.eyebrow', 'YOUR UPDATES')}
             </p>
             <h1 className={styles.heroTitle} data-b="hr">
-              Blog & <span className={styles.red}>Press</span>
+              {t('blog.hero.title1', 'Blog &')} <span className={styles.red}>{t('blog.hero.title2', 'Press')}</span>
             </h1>
             <p className={styles.heroLead} data-b="hr">
-              Insights on digital trust, secure infrastructure, and
+              {t('blog.hero.lead1', 'Insights on digital trust, secure infrastructure, and')}
               <br />
-              the future of document automation.
+              {t('blog.hero.lead2', 'the future of document automation.')}
             </p>
 
             <form onSubmit={handleSubscribe} className={styles.subscribeForm} data-b="hr">
               <input
                 type="email"
-                placeholder="Enter your email"
+                placeholder={t('blog.hero.emailPh', 'Enter your email')}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 className={styles.subscribeInput}
-                aria-label="Email address"
+                aria-label={t('blog.hero.emailLabel', 'Email address')}
               />
               <button type="submit" className={styles.subscribeBtn} data-hv="btn">
-                Subscribe
+                {t('blog.hero.subscribe', 'Subscribe')}
               </button>
             </form>
           </div>
@@ -94,44 +113,47 @@ const Blog = () => {
       </section>
 
       {/* ============ 2. FEATURED BLOG ============ */}
-      {FEATURED_POST && (
+      {featuredPost && (
         <section className={styles.featuredSection}>
           <div className={styles.container}>
             <h2 className={styles.sectionTitle} data-b="head">
-              Feature Blog
+              {t('blog.featured.title', 'Feature Blog')}
             </h2>
 
             <div className={styles.featuredCard} data-b="item" data-hv="card">
               <Link
-                to={withLng(`/blog/${FEATURED_POST.slug}`)}
+                to={withLng(`/blog/${featuredPost.slug}`)}
                 className={styles.featuredImgWrapper}
               >
                  <img
-                  src={FEATURED_POST.image}
-                  alt={FEATURED_POST.title}
+                  src={featuredPost.image}
+                  alt={featuredPost.title}
+                  width="1600"
+                  height="1067"
                   className={styles.featuredImg}
-                  loading="lazy"
+                  loading="eager"
+                  fetchPriority="high"
                   decoding="async"
                 />
               </Link>
               <div className={styles.featuredContent}>
                 <h3 className={styles.featuredTitle}>
-                  <Link to={withLng(`/blog/${FEATURED_POST.slug}`)}>
-                    {FEATURED_POST.title}
+                  <Link to={withLng(`/blog/${featuredPost.slug}`)}>
+                    {featuredPost.title}
                   </Link>
                 </h3>
-                <p className={styles.featuredExcerpt}>{FEATURED_POST.excerpt}</p>
+                <p className={styles.featuredExcerpt}>{featuredPost.excerpt}</p>
 
                 <div className={styles.featuredMeta}>
-                  <span className={styles.featuredAuthor}>{FEATURED_POST.author}.</span>
+                  <span className={styles.featuredAuthor}>{featuredPost.author}.</span>
                   <span className={styles.featuredDate}>
-                    {FEATURED_POST.relativeDate || FEATURED_POST.date}.
+                    {featuredPost.relativeDate || featuredPost.date}.
                   </span>
-                  <span className={styles.featuredTime}>{FEATURED_POST.readTime}</span>
+                  <span className={styles.featuredTime}>{featuredPost.readTime}</span>
                 </div>
 
-                <Link to={withLng(`/blog/${FEATURED_POST.slug}`)} className={styles.readMoreLink}>
-                  Read Post <FiArrowRight data-hv="arrow" />
+                <Link to={withLng(`/blog/${featuredPost.slug}`)} className={styles.readMoreLink}>
+                  {t('blog.readPost', 'Read Post')} <FiArrowRight data-hv="arrow" />
                 </Link>
               </div>
             </div>
@@ -153,7 +175,7 @@ const Blog = () => {
                     }`}
                     onClick={() => setActiveCategory(cat)}
                   >
-                    {cat}
+                    {t(`blog.categories.${cat}`, cat)}
                   </button>
                 </li>
               ))}
@@ -168,8 +190,11 @@ const Blog = () => {
                     <img
                       src={post.image}
                       alt={post.title}
+                      width="1200"
+                      height="800"
                       className={styles.postImg}
                       loading="lazy"
+                      decoding="async"
                     />
                     <div className={styles.imgOverlay}>
                       <div className={styles.imgOverlayContent}>
@@ -177,7 +202,7 @@ const Blog = () => {
                           <span className={styles.author}>{post.author}</span>
                           <span className={styles.date}>{post.date}</span>
                         </div>
-                        <span className={styles.postBadge}>{post.category}</span>
+                        <span className={styles.postBadge}>{post.categoryLabel}</span>
                       </div>
                     </div>
                   </div>
@@ -189,21 +214,21 @@ const Blog = () => {
                   </h3>
                   <p className={styles.postExcerpt}>{post.excerpt}</p>
                   <Link to={withLng(`/blog/${post.slug}`)} className={styles.readMoreLink}>
-                    Read Post <FiArrowRight data-hv="arrow" />
+                    {t('blog.readPost', 'Read Post')} <FiArrowRight data-hv="arrow" />
                   </Link>
                 </div>
               </div>
             ))}
           </div>
 
-          {filteredPosts.length > 0 && FEATURED_POST && (
+          {filteredPosts.length > 0 && featuredPost && (
             <div className={styles.loadMoreWrapper} data-b="head">
               <Link
-                to={withLng(`/blog/${FEATURED_POST.slug}`)}
+                to={withLng(`/blog/${featuredPost.slug}`)}
                 className={styles.loadMoreBtn}
                 data-hv="btn"
               >
-                Load more
+                {t('blog.loadMore', 'Load more')}
               </Link>
             </div>
           )}
@@ -214,23 +239,26 @@ const Blog = () => {
       <section className={styles.newsSection}>
         <div className={styles.container}>
           <h2 className={styles.sectionTitleCenter} data-b="head">
-            Nexgn in the News
+            {t('blog.news.title', 'Nexgn in the News')}
           </h2>
           <div className={styles.newsCard} data-b="item">
             <div className={styles.newsContent}>
               <h3 className={styles.newsTitle}>
-                To find out more about Nexgn in the news or press releases
+                {t('blog.news.heading', 'To find out more about Nexgn in the news or press releases')}
               </h3>
-              <p className={styles.newsText}>Drop us a note at hello@nexgn.cloud</p>
+              <p className={styles.newsText}>{t('blog.news.text', 'Drop us a note at hello@nexgn.cloud')}</p>
               <a href="mailto:hello@nexgn.cloud" className={styles.newsBtn} data-hv="btn">
-                Reach out
+                {t('blog.news.cta', 'Reach out')}
               </a>
             </div>
             <div className={styles.newsImgWrapper}>
               <img
                 src="https://images.unsplash.com/photo-1512486130939-2c4f79935e4f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                alt="Nexgn News"
+                alt={t('blog.news.title', 'Nexgn in the News')}
+                width="800"
+                height="533"
                 loading="lazy"
+                decoding="async"
               />
             </div>
           </div>
@@ -241,16 +269,16 @@ const Blog = () => {
       <section className={styles.teamSection}>
         <div className={styles.container}>
           <h2 className={styles.subSectionTitle} data-b="head">
-            Meet Our Team
+            {t('blog.team.title', 'Meet Our Team')}
           </h2>
           <div className={styles.teamGrid}>
             {TEAM.map((member) => (
               <div key={member.name} className={styles.teamCard} data-b="item">
                 <div className={styles.teamImgWrapper}>
-                  <img src={member.img} alt={member.name} loading="lazy" />
+                  <img src={member.img} alt={member.name} width="400" height="400" loading="lazy" decoding="async" />
                 </div>
-                <h4 className={styles.teamName}>{member.name}</h4>
-                <p className={styles.teamRole}>{member.role}</p>
+                <h3 className={styles.teamName}>{member.name}</h3>
+                <p className={styles.teamRole}>{t(`blog.teamRoles.${member.id}`, member.role)}</p>
               </div>
             ))}
           </div>
@@ -261,22 +289,25 @@ const Blog = () => {
       <section className={styles.pressSection}>
         <div className={styles.container}>
           <h2 className={styles.subSectionTitle} data-b="head">
-            Press Release
+            {t('blog.press.title', 'Press Release')}
           </h2>
           <div className={styles.pressGrid}>
-            {PRESS_RELEASES.map((press) => (
-              <div key={press.id} className={styles.pressCard} data-b="item" data-hv="card">
-                <Link to={withLng(`/blog/${press.slug}`)} className={styles.pressImgLink}>
-                  <div className={styles.pressImgWrapper}>
-                    <img src={press.image} alt={press.title} loading="lazy" />
-                  </div>
-                </Link>
-                <h4 className={styles.pressTitle}>
-                  <Link to={withLng(`/blog/${press.slug}`)}>{press.title}</Link>
-                </h4>
-                <p className={styles.pressDate}>{press.date}</p>
-              </div>
-            ))}
+            {PRESS_RELEASES.map((press) => {
+              const pressTitle = t(`blog.posts.${press.slug}.title`, press.title);
+              return (
+                <div key={press.id} className={styles.pressCard} data-b="item" data-hv="card">
+                  <Link to={withLng(`/blog/${press.slug}`)} className={styles.pressImgLink}>
+                    <div className={styles.pressImgWrapper}>
+                      <img src={press.image} alt={pressTitle} width="1200" height="800" loading="lazy" decoding="async" />
+                    </div>
+                  </Link>
+                  <h3 className={styles.pressTitle}>
+                    <Link to={withLng(`/blog/${press.slug}`)}>{pressTitle}</Link>
+                  </h3>
+                  <p className={styles.pressDate}>{press.date}</p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>

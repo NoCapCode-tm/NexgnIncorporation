@@ -326,7 +326,10 @@ const Legality = () => {
                       <img
                         src={`https://flagcdn.com/${r.flagCode}.svg`}
                         alt=""
+                        width="24"
+                        height="18"
                         loading="lazy"
+                        decoding="async"
                       />
                       )}
                     </span>

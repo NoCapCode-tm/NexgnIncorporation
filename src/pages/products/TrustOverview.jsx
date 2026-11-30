@@ -1,9 +1,7 @@
 import React, { useMemo } from 'react';
-import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FiClock, FiGlobe, FiHash, FiKey, FiMail, FiMonitor, FiShield } from 'react-icons/fi';
 import useCurrentPath from '../../hooks/useCurrentPath';
-import { SEOHead } from '../../components/seo/SEOHead';
 import ProductLayout, {
   ProductText,
   ProductSubSection,
@@ -13,8 +11,6 @@ import ProductLayout, {
 } from '../../components/products/ProductLayout';
 import { FlagUS, FlagEU, FlagIN } from '../../components/products/Flags';
 
-const LANGS = ['en', 'es', 'hi'];
-
 /**
  * Trust & Evidence hub. One page, two sections:
  *   /products/audit-trail        -> Audit Trail & Evidence
@@ -23,8 +19,6 @@ const LANGS = ['en', 'es', 'hi'];
  */
 const TrustOverview = () => {
   const { t } = useTranslation();
-  const { lng } = useParams();
-  const currentLng = LANGS.includes(lng) ? lng : 'en';
   const pagePath = useCurrentPath('/products/audit-trail');
   const tr = (key, fallback) => t(`products.trustEvidence.${key}`, fallback);
 
@@ -33,18 +27,6 @@ const TrustOverview = () => {
     'seo.description',
     'Every Nexgn agreement carries a tamper-evident audit certificate and tiered signer identity checks, built for Enterprise IT, Legal Ops and Compliance teams.'
   );
-
-  const pageUrl = `https://nexgn.cloud/${currentLng}${pagePath}`;
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    '@id': `${pageUrl}#webpage`,
-    url: pageUrl,
-    name: seoTitle,
-    description: seoDescription,
-    inLanguage: currentLng,
-    isPartOf: { '@type': 'WebSite', name: 'Nexgn', url: 'https://nexgn.cloud' },
-  };
 
   const sections = useMemo(
     () => [
@@ -177,20 +159,20 @@ const TrustOverview = () => {
   );
 
   return (
-    <>
-      <SEOHead title={seoTitle} description={seoDescription} url={pagePath} schema={schema} />
-      <ProductLayout
-        eyebrow={tr('hero.eyebrow', 'PRODUCT')}
-        title={tr('hero.title', 'Trust & Evidence')}
-        lead={tr(
-          'hero.lead',
-          'This is for the Enterprise IT buyers, Legal Ops, and Compliance Officers.'
-        )}
-        align="center"
-        navHeader={tr('nav.header', 'CATEGORIES')}
-        sections={sections}
-      />
-    </>
+    <ProductLayout
+      eyebrow={tr('hero.eyebrow', 'PRODUCT')}
+      title={tr('hero.title', 'Trust & Evidence')}
+      lead={tr(
+        'hero.lead',
+        'This is for the Enterprise IT buyers, Legal Ops, and Compliance Officers.'
+      )}
+      align="center"
+      navHeader={tr('nav.header', 'CATEGORIES')}
+      sections={sections}
+      seoTitle={seoTitle}
+      seoDescription={seoDescription}
+      seoUrl={pagePath}
+    />
   );
 };
 

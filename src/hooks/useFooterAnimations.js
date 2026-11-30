@@ -30,7 +30,7 @@ gsap.registerPlugin(ScrollTrigger);
  * (no GSAP at all) just see the finished footer.
  */
 
-const TOGGLE = 'play reverse play reverse';
+const TOGGLE = 'play none none none';
 // links are revealed through this window: the top and sides stay open, the bottom edge is the mask
 const MASK = 'inset(-0.6em -2em 0em -2em)';
 

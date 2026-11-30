@@ -35,7 +35,7 @@ export const MENUS = [
           { key: 'esignature', label: 'eSignature', to: '/products/esignature' },
           { key: 'docEditor', label: 'Document Editor', to: '/products/document-editor' },
           { key: 'templates', label: 'Templates', to: '/products/templates' },
-          { key: 'workflows', label: 'Agreement Workflows & Scheduler', to: '/products/automation' },
+          { key: 'workflows', label: 'Agreement Workflows & Scheduler', to: '/products/workflows' },
         ],
       },
       {

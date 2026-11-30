@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const TOGGLE = 'play reverse play reverse';
+const TOGGLE = 'play none none none';
 const $$ = (root, sel) => gsap.utils.toArray(root.querySelectorAll(sel));
 
 export default function useProductAnimations(rootRef, deps = []) {

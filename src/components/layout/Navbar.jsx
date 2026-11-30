@@ -221,7 +221,7 @@ const Navbar = () => {
                             className={`${styles.group} ${group.strip ? styles.strip : ''}`}
                             data-n="group"
                           >
-                            <h3 className={styles.groupTitle}>{groupTitle(item, group)}</h3>
+                            <p className={styles.groupTitle}>{groupTitle(item, group)}</p>
                             <ul className={styles.groupList}>
                               {group.links.map((link) => (
                                 <li key={link.key}>
@@ -323,7 +323,7 @@ const Navbar = () => {
                       )}
                       {item.groups.map((group) => (
                         <div key={group.key} className={styles.mGroup}>
-                          <h3 className={styles.mGroupTitle}>{groupTitle(item, group)}</h3>
+                          <p className={styles.mGroupTitle}>{groupTitle(item, group)}</p>
                           <ul className={styles.mLinks}>
                             {group.links.map((link) => (
                               <li key={link.key}>

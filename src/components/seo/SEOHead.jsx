@@ -132,6 +132,7 @@ export const SEOHead = ({
   description = '',
   url = '/',
   image = null,
+  preloadImage = null,
   type = 'website',
   noindex = false,
   articleMeta = null,
@@ -201,6 +202,9 @@ export const SEOHead = ({
       <meta name="description" content={description} />
       <meta name="robots" content={robotsContent} />
       <link rel="canonical" href={canonicalUrl} />
+      {preloadImage && (
+        <link rel="preload" as="image" href={preloadImage} type="image/webp" fetchpriority="high" />
+      )}
 
       <link rel="alternate" hrefLang="en" href={`${BASE_URL}/en${cleanUrl}`} />
       <link rel="alternate" hrefLang="es" href={`${BASE_URL}/es${cleanUrl}`} />

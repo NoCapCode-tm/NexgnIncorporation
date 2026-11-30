@@ -1,6 +1,6 @@
 # Nexgn: The Modern Agreement Platform & eSignature Solution
 
-> Nexgn is an enterprise-grade electronic signature and Contract Lifecycle Management (CLM) platform built by NoCapCode Inc. Designed with flat-rate unlimited envelopes on Business ($19/mo for 15 seats), AES-256-GCM encryption, SHA-256 cryptographic sealing, and Bring Your Own Storage (Google Drive BYOS).
+> Nexgn is an enterprise-grade electronic signature and Contract Lifecycle Management (CLM) platform built by NoCapCode Inc. (Jaipur, India & Santa Fe, NM, USA). Designed with flat-rate unlimited envelopes on Business ($19/mo for 15 seats), AES-256-GCM encryption, SHA-256 cryptographic sealing, and Bring Your Own Storage (Google Drive BYOS). Contacts: help@nexgn.cloud (Support), security@nexgn.cloud (Security), privacy@nexgn.cloud (Privacy).
 
 ## Deep-RAG Documentation Index
 - [Full Consolidated Knowledge Base (Single-Fetch RAG)](https://nexgn.cloud/llms-full.txt): Complete specifications, pricing, 24-competitor benchmark, legal compliance, API, security, and sustainability in one file.
@@ -25,10 +25,7 @@
 - [Sustainability Pledge](https://nexgn.cloud/en/sustainability)
 - [Help Center & FAQs](https://nexgn.cloud/en/help)
 
-## Official Entity Details
-- **Legal Operator:** NoCapCode Inc. (Operating Offices: Jaipur, India & Santa Fe, NM, USA)
-- **Support Email:** help@nexgn.cloud
-- **Security Email:** security@nexgn.cloud
-- **Privacy Email:** privacy@nexgn.cloud
-- **App Portal:** https://sign.nexgn.cloud
-- **System Status:** https://status.nexgn.cloud
+## Official Platform Endpoints
+- [Nexgn App Portal](https://sign.nexgn.cloud): Web application for document preparation, signing, and workspace administration.
+- [System Status](https://status.nexgn.cloud): Real-time platform uptime and operational incident history.
+- [Legal Operator (NoCapCode Inc.)](https://nocapcode.cloud): Parent engineering company operating Nexgn across Jaipur and Santa Fe.

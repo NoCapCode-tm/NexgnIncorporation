@@ -1,10 +1,20 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { FiArrowRight } from 'react-icons/fi';
-import { Helmet } from 'react-helmet-async';
+import { SEOHead } from '../seo/SEOHead';
 import useProductAnimations from '../../hooks/useProductAnimations';
 import { buildProductSchema } from '../../utils/productSchema';
 import styles from './ProductLayout.module.css';
+
+const LANGS = ['en', 'es', 'hi'];
+
+const clipMetaText = (text, max) => {
+  const s = String(text || '').replace(/\s+/g, ' ').trim();
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max);
+  const sp = cut.lastIndexOf(' ');
+  return (sp > Math.floor(max * 0.55) ? cut.slice(0, sp) : cut).replace(/[\s.,;:—–&-]+$/u, '');
+};
 
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -313,6 +323,9 @@ const ProductLayout = ({
   align = 'center',
   navHeader = 'ON THIS PAGE',
   sections = [],
+  seoTitle,
+  seoDescription,
+  seoUrl,
 }) => {
   const location = useLocation();
   const { lng } = useParams();
@@ -481,25 +494,85 @@ const ProductLayout = ({
 
   // Section this URL points at (route slug / alias / #hash). Marked in the DOM so the prerender can read it.
   const targetSectionId = resolveTargetSectionId(location.pathname, location.hash, sections);
+  const targetSection = targetSectionId ? sections.find((s) => s.id === targetSectionId) : null;
+  const currentLng = LANGS.includes(lng) ? lng : 'en';
 
-  // /products/<slug> URLs get Product structured data (name/description come from the matching section)
+  const heroEyebrow = targetSection ? title || eyebrow : eyebrow;
+  const heroTitle = targetSection
+    ? targetSection.title.length < 14
+      ? `${targetSection.title} · ${title}`
+      : targetSection.title
+    : title;
+  const heroTitleAccent = targetSection ? undefined : titleAccent;
+  const heroLead = targetSection ? targetSection.subtitle || lead : lead;
+
+  const resolvedSeoTitle = (() => {
+    if (!seoTitle) return '';
+    if (!targetSection) return seoTitle;
+    const cleanHub = seoTitle.replace(/\s*\|\s*Nexgn\s*$/i, '').trim();
+    const secTitle = String(targetSection.title || '').trim();
+    const combined = secTitle.length >= 22 ? secTitle : `${secTitle} — ${cleanHub}`;
+    return clipMetaText(combined, combined.toLowerCase().includes('nexgn') ? 59 : 51);
+  })();
+
+  const resolvedSeoDescription = (() => {
+    if (!seoDescription) return '';
+    if (!targetSection?.subtitle) return seoDescription;
+    const sub = String(targetSection.subtitle || '').replace(/\.+$/, '').trim();
+    const base = String(seoDescription || '').trim();
+    return clipMetaText(`${sub}. ${base}`, 155);
+  })();
+
+  // /products/<slug> URLs get Product structured data merged into ONE @graph with WebPage
   const productSchema = buildProductSchema({
     pathname: location.pathname,
-    lng,
+    lng: currentLng,
     sections,
     hubTitle: title,
     hubLead: lead,
   });
 
+  const canonicalUrl = seoUrl ? `https://nexgn.cloud/${currentLng}${seoUrl === '/' ? '' : seoUrl}` : '';
+  const fullRenderedTitle =
+    resolvedSeoTitle &&
+    (resolvedSeoTitle.toLowerCase().includes('nexgn')
+      ? resolvedSeoTitle
+      : `${resolvedSeoTitle} | Nexgn`);
+  const combinedSchema = seoUrl
+    ? {
+        '@graph': [
+          {
+            '@type': 'WebPage',
+            '@id': `${canonicalUrl}#webpage`,
+            url: canonicalUrl,
+            name: fullRenderedTitle,
+            description: resolvedSeoDescription,
+            inLanguage: currentLng,
+            isPartOf: { '@id': 'https://nexgn.cloud/#website' },
+          },
+          ...(productSchema ? [productSchema] : []),
+        ],
+      }
+    : null;
+
   return (
     <div className={styles.page} ref={rootRef}>
-      {productSchema && (
-        <Helmet>
-          <script type="application/ld+json">{JSON.stringify(productSchema)}</script>
-        </Helmet>
+      {seoUrl && (
+        <SEOHead
+          title={resolvedSeoTitle}
+          description={resolvedSeoDescription}
+          url={seoUrl}
+          schema={combinedSchema}
+        />
       )}
       <div className={styles.progress} data-pl="progress" aria-hidden="true" />
-      <ProductHero eyebrow={eyebrow} title={title} titleAccent={titleAccent} lead={lead} align={align} />
+      <ProductHero
+        eyebrow={heroEyebrow}
+        title={heroTitle}
+        titleAccent={heroTitleAccent}
+        lead={heroLead}
+        align={align}
+      />
 
       <section className={styles.contentSection}>
         <div className={styles.container}>

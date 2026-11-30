@@ -41,7 +41,7 @@ export const DEFAULT_STATS = [
 // Number that counts up when it scrolls into view
 const CountUp = ({ to, suffix = '', duration = 1800 }) => {
   const [ref, inView] = useInView(0.4);
-  const [value, setValue] = useState(0);
+  const [value, setValue] = useState(to);
 
   useEffect(() => {
     if (!inView) return undefined;

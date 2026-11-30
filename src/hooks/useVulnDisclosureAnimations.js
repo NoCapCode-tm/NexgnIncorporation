@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const TA = 'play reverse play reverse';
+const TA = 'play none none none';
 const U = () => gsap.utils.clamp(14, 90, window.innerWidth / 45);
 
 export default function useVulnDisclosureAnimations(rootRef, { lng } = {}) {

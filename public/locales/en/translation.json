@@ -5,8 +5,8 @@
     "share": "Share this article",
     "related": "Related Blogs",
     "seo": {
-      "title": "Blog & Press | Nexgn",
-      "description": "Read the latest insights from the Nexgn engineering and legal teams regarding secure infrastructure, eSignature compliance, and company press releases."
+      "title": "eSignature Engineering Blog & Press Updates",
+      "description": "Insights from our engineering and legal teams on cryptographic document sealing, global eSignature laws, green web architecture, and product releases."
     },
     "hero": {
       "eyebrow": "YOUR UPDATES",
@@ -154,7 +154,7 @@
       },
       "designing-frictionless-workflows": {
         "title": "Designing Frictionless Signing Workflows for Enterprise HR & Sales",
-        "excerpt": "How optimizing the mobile signing flow and eliminating account walls increases completion speed by 60%.",
+        "excerpt": "How optimizing mobile browser signing and removing signer account walls boosts completion rates by 60% while keeping SHA-256 audit proof intact.",
         "readTime": "4 min read",
         "typeLabel": "Blog",
         "authorRole": "Chief Design Officer",
@@ -231,19 +231,19 @@
         }
       },
       "press-1": {
-        "title": "Nexgn Announces $10M Series A Funding to Scale AI Agreement Workflows",
-        "excerpt": "Nexgn secures Series A backing to expand its zero-trust eSignature infrastructure and zero-retention AI contract intelligence globally.",
+        "title": "Nexgn Launches Google Drive BYOS & Automated Contract Workflows",
+        "excerpt": "Bring Your Own Storage sync and automated workflow routing let teams store signed PDFs and SHA-256 certificates directly inside Google Drive.",
         "readTime": "3 min read",
         "typeLabel": "Press Release",
         "authorRole": "Founder & CEO",
         "intro": {
-          "p1": "Nexgn today announced $10M in Series A funding to accelerate the global rollout of its zero-trust electronic signature and intelligent contract lifecycle platform."
+          "p1": "Nexgn today introduced native Google Drive Bring Your Own Storage (BYOS) synchronization alongside automated multi-signer contract routing."
         },
         "sections": {
           "expanding-global-infrastructure": {
-            "tocLabel": "Expanding Zero-Trust Infrastructure",
-            "heading": "Expanding Zero-Trust Infrastructure",
-            "p1": "The new capital will scale Nexgn’s high-burst REST API, expand regional compliance tooling across India, the US, and the European Union, and deepen native AI contract workflows."
+            "tocLabel": "Zero-Duplication BYOS Architecture",
+            "heading": "Zero-Duplication BYOS Architecture",
+            "p1": "Instead of holding executed contracts hostage inside proprietary cloud silos, completed agreements and SHA-256 audit certificates sync directly into your team’s existing Google Workspace folders across India, the US, and the EU."
           }
         }
       },
@@ -450,8 +450,8 @@
   },
   "about": {
     "seo": {
-      "title": "About Nexgn | Building the Infrastructure for Modern Agreements",
-      "description": "Nexgn is a unified agreement platform built by the NoCapCode team in India: secure digital signatures, automated routing and sustainable infrastructure."
+      "title": "About Nexgn | Modern Agreement Infrastructure",
+      "description": "Built by the NoCapCode engineering team in India and the US for secure digital signatures, automated routing, and sustainable agreement infrastructure."
     },
     "values": {
       "eng": {
@@ -500,8 +500,8 @@
   },
   "contact": {
     "seo": {
-      "title": "Contact Us | Nexgn",
-      "description": "Contact the Nexgn support, security and enterprise teams, send us a message, or find our offices in the United States and India."
+      "title": "Contact Support, Security & Sales Teams",
+      "description": "Reach customer support, security, or enterprise sales, submit API questions, or view our operating offices in Santa Fe (US) and Jaipur (India)."
     },
     "hero": {
       "eyebrow": "Contact Us",
@@ -569,8 +569,8 @@
   },
   "home": {
     "seo": {
-      "title": "Free eSignature Software for India & Worldwide",
-      "description": "Create, sign and automate legally binding documents from any device. Nexgn is built in India, compliant with IT Act, ESIGN, UETA and eIDAS, with AES-256 encryption. Free to start."
+      "title": "Free eSignature Software India & Global | Nexgn",
+      "description": "Create, sign, and automate legally binding documents on any device. Built in India, compliant with IT Act 2000, ESIGN, UETA, and eIDAS. Free to start."
     },
     "hero": {
       "line1a": "Create.",
@@ -590,7 +590,7 @@
       }
     },
     "trusted": {
-      "label": "Trusted by"
+      "label": "Architected For Global Standards"
     },
     "impact": {
       "eyebrow": "Sustainability & Efficiency",
@@ -605,7 +605,7 @@
       "lead2": "Nothing they don’t.",
       "tabs": "Workflow steps",
       "quote": "“We went from chasing signatures over email to getting agreements signed in minutes. It’s a game-changer.”",
-      "quoteBy": "Sales Manager, Orbit.",
+      "quoteBy": "Head of Operations, B2B SaaS Team",
       "prepare": {
         "label": "Prepare",
         "title": "Make every document ready to sign.",
@@ -755,7 +755,7 @@
   "pricing": {
     "seo": {
       "title": "Pricing — Simple Flat Plans ($0, $9, $19/mo)",
-      "description": "Transparent eSignature pricing starting at $0 Free (19 envelopes/mo), $9 Starter, and $19/mo Business with 15 seats & unlimited envelopes. No per-envelope taxes."
+      "description": "Flat-rate eSignature pricing starting at $0 Free (19 envelopes/mo), $9 Starter, and $19/mo Business with 15 seats and unlimited envelopes included."
     },
     "banner": {
       "title": "Pricing Details"
@@ -876,8 +876,8 @@
   },
   "helpCenter": {
     "seo": {
-      "title": "Nexgn Help Center | Support, Documentation & FAQs",
-      "description": "Search the Nexgn Help Center for answers on document preparation, frictionless e-signatures, ESIGN/eIDAS/IT Act compliance, API webhooks, AI summaries, and BYOS cloud storage."
+      "title": "Help Center — Guides, API & Compliance FAQs",
+      "description": "Browse guides on document prep, frictionless guest signing, IT Act 2000, ESIGN and eIDAS rules, REST webhooks, AI summaries, and Google Drive BYOS."
     },
     "hero": {
       "title": "Nexgn Help Center",
@@ -1180,8 +1180,8 @@
   "legal": {
     "aup": {
       "seo": {
-        "title": "Acceptable Use Policy | Legal Hub",
-        "description": "Review the Nexgn Acceptable Use Policy outlining prohibited activities, anti-spam rules, and compliance standards."
+        "title": "Acceptable Use Policy & Anti-Abuse Rules",
+        "description": "Policy governing lawful document transmission, anti-spam enforcement, prohibited fraud, API abuse thresholds, and workspace security obligations."
       },
       "policy": {
         "prohibited": {
@@ -1209,8 +1209,8 @@
     },
     "cookies": {
       "seo": {
-        "title": "Cookie Policy | Legal Hub",
-        "description": "Learn how Nexgn uses cookies and local storage for secure authentication, session continuity, signer verification, and privacy-first analytics."
+        "title": "Cookie Policy & Local Storage Transparency",
+        "description": "See how essential session cookies and local storage support authentication, signer verification, language routing, and privacy-respecting telemetry."
       },
       "section": {
         "how": {
@@ -1323,8 +1323,8 @@
     },
     "dpa": {
       "seo": {
-        "title": "Data Processing Addendum (DPA) | Nexgn Legal Hub",
-        "description": "Review and download the Nexgn Data Processing Addendum (DPA). Outlining our GDPR, UK GDPR, and India DPDP Act commitments to data security and privacy."
+        "title": "Data Processing Addendum (GDPR & DPDP)",
+        "description": "Download the pre-signed Data Processing Addendum covering EU GDPR, UK GDPR, and India DPDP Act security, breach response, and transfer clauses."
       },
       "hero": {
         "eyebrow": "LEGAL HUB",
@@ -1340,8 +1340,8 @@
     },
     "privacy": {
       "seo": {
-        "title": "Privacy Policy | Legal Hub",
-        "description": "Review the Nexgn Privacy Policy to understand our role as a data processor, telemetry collection, and strict AI data isolation guarantees."
+        "title": "Privacy Policy & Data Processing Commitments",
+        "description": "Understand how operational metadata is handled, telemetry minimization, BYOS file boundaries, and strict customer contract isolation guarantees."
       },
       "section": {
         "role": {
@@ -1394,8 +1394,8 @@
     },
     "refunds": {
       "seo": {
-        "title": "Refund & Cancellation Policy | Nexgn Legal Hub",
-        "description": "Read the Nexgn refund, cancellation, and proration policies for our electronic signature platform."
+        "title": "Refund, Proration & Cancellation Policy",
+        "description": "Clear guidelines covering monthly and annual plan cancellations, billing cycle proration, failed charge retries, and refund eligibility requests."
       },
       "hero": {
         "eyebrow": "LEGAL HUB",
@@ -1424,8 +1424,8 @@
     },
     "terms": {
       "seo": {
-        "title": "Terms of Service | Nexgn Legal Hub",
-        "description": "Read the Nexgn Terms of Service: acceptance of terms, our Bring Your Own Storage model, API usage and rate limits, and limitation of liability."
+        "title": "Terms of Service & BYOS Agreement | Legal",
+        "description": "Review Terms of Service covering platform acceptance, Google Drive Bring Your Own Storage responsibilities, API rate limits, and liability boundaries."
       },
       "section": {
         "acceptance": {
@@ -1473,13 +1473,13 @@
   "products": {
     "intelligence": {
       "seo": {
-        "title": "Intelligence (Nexgn AI) | Nexgn",
-        "description": "Nexgn AI summarizes agreements before you sign and drafts new templates from a plain-language prompt, with a human always in the loop."
+        "title": "Agreement AI Summary & Template Builder",
+        "description": "Summarize multi-page contracts clearly before signing and generate structured templates from plain prompts with strict zero-data-retention guarantees."
       },
       "summary": {
         "navLabel": "AI Agreement Summary",
         "title": "AI Agreement Summary",
-        "subtitle": "Understand the agreement before you sign it.",
+        "subtitle": "Extract key obligations, payment terms, and termination clauses before signing with zero model training retention.",
         "beforeAfter": {
           "title": "Before/After",
           "desc": "Long agreements are hard to read on a deadline. Nexgn AI pulls out the terms that matter most, so signers know what they are agreeing to before they sign. A dense wall of legal jargon, next to a clean, 5-point AI summary extracting Payment Terms, Termination Clauses, and Effective Dates.",
@@ -1495,7 +1495,7 @@
       "builder": {
         "navLabel": "AI Template Builder",
         "title": "AI Template Builder",
-        "subtitle": "Describe the agreement. Nexgn builds the draft.",
+        "subtitle": "Generate structured reusable contract templates from plain-language prompts with complete human review control.",
         "chat": {
           "title": "Chat",
           "desc": "Describe the agreement you need in plain language, including the role and the jurisdiction, and Nexgn AI prepares a first draft.",
@@ -1520,13 +1520,13 @@
     },
     "core": {
       "seo": {
-        "title": "Core Agreement Products | Nexgn",
-        "description": "Explore Nexgn’s core agreement products: legally binding eSignature, drag-and-drop Document Editor, reusable Templates, and automated Agreement Workflows & Scheduler."
+        "title": "Core eSignature, Editor & Workflow Suite",
+        "description": "Legally binding eSignatures, drag-and-drop PDF editor, reusable templates, and automated approval routing in one fast, flat-rate agreement workspace."
       },
       "esignature": {
         "navLabel": "eSignature",
         "title": "eSignature",
-        "subtitle": "Sign agreements in minutes, not days.",
+        "subtitle": "Send and sign legally binding agreements from any mobile or desktop browser in minutes without signer accounts.",
         "desc": "Send documents to one or multiple signers with clear signing order, role assignment, and real-time cryptographic tracking.",
         "noAccount": {
           "title": "No Account Required",
@@ -1554,7 +1554,7 @@
       "editor": {
         "navLabel": "Document Editor",
         "title": "Document Editor",
-        "subtitle": "Turn any PDF into an interactive agreement.",
+        "subtitle": "Prepare PDF contracts with visual drag-and-drop signature, date, text, checkbox, and recipient role fields.",
         "widgets": {
           "title": "Widget Grid",
           "desc": "Drag and drop validated input fields directly onto your document canvas and assign each field to a specific recipient role with color-coded precision:",
@@ -1574,7 +1574,7 @@
       "templates": {
         "navLabel": "Templates",
         "title": "Templates",
-        "subtitle": "Build once. Send a thousand times.",
+        "subtitle": "Save repeatable NDA, offer letter, and vendor contracts once to dispatch standardized agreements in seconds.",
         "discovery": {
           "title": "Visual Discovery",
           "desc": "Standardize your most frequent agreements so your team never has to re-upload PDFs or drag fields from scratch:",
@@ -1593,7 +1593,7 @@
       "workflows": {
         "navLabel": "Agreement Workflows & Scheduler",
         "title": "Agreement Workflows & Scheduler",
-        "subtitle": "Put your contract lifecycle on autopilot.",
+        "subtitle": "Automate multi-signer contract routing, scheduled UTC dispatches, and smart reminder cadences until completion.",
         "scheduler": {
           "title": "The Scheduler",
           "desc": "Prepare agreements ahead of time and schedule exact UTC dispatch timestamps for product launches, embargoed press agreements, or batch employee onboarding."
@@ -1614,13 +1614,13 @@
     },
     "trustEvidence": {
       "seo": {
-        "title": "Trust & Evidence | Nexgn",
-        "description": "Every Nexgn agreement carries a tamper-evident audit certificate and tiered signer identity checks, built for Enterprise IT, Legal Ops and Compliance teams."
+        "title": "Audit Trail, SHA-256 Sealing & Identity",
+        "description": "Verify every signed agreement with SHA-256 cryptographic seals, UTC & IP evidence certificates, and TOTP/OTP signer identity checks built for audits."
       },
       "audit": {
         "navLabel": "Audit Trail & Evidence",
         "title": "Audit Trail & Evidence",
-        "subtitle": "Every agreement leaves an irrefutable trail.",
+        "subtitle": "Every signed PDF carries a tamper-evident SHA-256 checksum, UTC timestamp, and IPv4/IPv6 forensic certificate.",
         "certificate": {
           "title": "The Certificate Breakdown",
           "desc": "Every completed agreement carries an Audit Certificate. It records who signed, from where, on which device and at what exact moment, and seals the document with a hash so any later change can be detected.",
@@ -1653,7 +1653,8 @@
         "privacy": {
           "title": "Privacy Commitment",
           "desc": "Nexgn does not store sensitive government IDs in plain text—we only store the cryptographic verification token. You get proof that a signer was verified, without holding a copy of their ID."
-        }
+        },
+        "subtitle": "Combine workspace TOTP 2FA, recipient email/SMS OTP checks, and role-based access for enterprise IT compliance."
       },
       "hero": {
         "eyebrow": "PRODUCT",
@@ -1666,8 +1667,8 @@
     },
     "workspace": {
       "seo": {
-        "title": "Workspace & Management | Nexgn",
-        "description": "Give every teammate the right access with role-based permissions and activity logs, and keep signed contracts in your own Google Drive."
+        "title": "Team Workspace, RBAC & Google Drive BYOS",
+        "description": "Control team access with granular RBAC roles and activity logs while syncing signed PDFs and certificates directly to your own Google Drive storage."
       },
       "team": {
         "navLabel": "Team Workspace & RBAC",
@@ -1689,7 +1690,7 @@
       "storage": {
         "navLabel": "Google Drive & Storage",
         "title": "Google Drive & Storage",
-        "subtitle": "Your data, your drive. We don’t hold your contracts hostage.",
+        "subtitle": "Sync signed agreements and SHA-256 certificates straight to your connected Google Drive folders automatically.",
         "byos": {
           "title": "Bring Your Own Storage",
           "desc": "Signed documents are delivered straight to your organization’s Google Drive, so your contracts stay in storage you already own and control.",
@@ -1709,6 +1710,9 @@
       },
       "nav": {
         "header": "CATEGORIES"
+      },
+      "workspace": {
+        "subtitle": "Manage workspace teams with granular Admin, Manager, Member, and Auditor permissions plus live activity logs."
       }
     },
     "common": {
@@ -1718,8 +1722,8 @@
   "solutions": {
     "size": {
       "seo": {
-        "title": "Nexgn by Company Size: Solo to Enterprise",
-        "description": "From a free tier for freelancers to team workspaces for SMBs and security controls for enterprise, find the Nexgn plan that fits your size."
+        "title": "Plans by Team Size: Solo, SMB & Enterprise",
+        "description": "From a $0 free tier for freelancers to shared SMB workspaces and zero-trust enterprise controls, pick an agreement plan priced cleanly for your scale."
       },
       "individuals": {
         "navLabel": "Individuals & Freelancers",
@@ -1771,8 +1775,8 @@
     },
     "industries": {
       "seo": {
-        "title": "Nexgn by Industry: SaaS, Real Estate, Agencies",
-        "description": "E-signature workflows tailored to startups, real estate and property management, and agencies and consulting."
+        "title": "eSignatures for SaaS, Real Estate & Agencies",
+        "description": "Industry workflows for fast-growing SaaS startups, residential and commercial real estate leases, and client retainers across consulting agencies."
       },
       "startups": {
         "navLabel": "Startups & Technology (SaaS)",
@@ -1831,8 +1835,8 @@
     },
     "teams": {
       "seo": {
-        "title": "Nexgn for Teams: HR, Sales & Legal",
-        "description": "Departmental e-signature workflows for HR, Sales and Legal teams: faster onboarding, quicker deal closes and audit-ready contracts."
+        "title": "eSignature Workflows for HR, Sales & Legal",
+        "description": "Speed up offer letters, NDAs, sales contracts, and legal reviews using role-based templates, sequential multi-signer routing, and automated reminders."
       },
       "hr": {
         "navLabel": "HR",
@@ -1902,8 +1906,8 @@
   },
   "sustainability": {
     "seo": {
-      "title": "Sustainability Pledge | Nexgn",
-      "description": "Better agreements, a lighter footprint. See how Nexgn measures and reduces the environmental cost of agreements, optimizes its code and builds for the long term."
+      "title": "Sustainability Pledge & Low-Carbon Tech",
+      "description": "Better agreements, lighter footprint. See how green web engineering, zero-duplication BYOS storage, and paperless signing cut emissions over time."
     },
     "hero": {
       "eyebrow": "The Nexgn Sustainability Pledge",
@@ -1951,8 +1955,8 @@
   },
   "legality": {
     "seo": {
-      "title": "eSignature Legality",
-      "description": "Nexgn electronic signatures are valid, binding and court-admissible worldwide. See how we meet ESIGN, UETA, eIDAS and the India IT Act, and why a digital audit trail is stronger evidence than paper."
+      "title": "Global eSignature Legality & Admissibility",
+      "description": "Court-admissible electronic signatures aligned with US ESIGN & UETA, EU eIDAS, and India IT Act 2000 (Sec. 65B) with SHA-256 tamper-evident proof."
     },
     "hero": {
       "eyebrow": "Legal & Compliance",
@@ -2044,8 +2048,8 @@
   },
   "privacy": {
     "seo": {
-      "title": "Privacy Center",
-      "description": "Your agreements are your business. Learn how Nexgn minimizes data collection, never sells your data, never trains AI on your contracts, and supports GDPR, DPDP and CCPA compliance."
+      "title": "Privacy Center — Zero AI Training & BYOS",
+      "description": "Your contracts stay yours: strict data minimization, zero data monetization, zero AI training on customer files, plus GDPR, UK GDPR & DPDP support."
     },
     "hero": {
       "eyebrow": "Nexgn Trust Center",
@@ -2129,8 +2133,8 @@
   },
   "security": {
     "seo": {
-      "title": "Security & Data Protection",
-      "description": "Enterprise-grade eSignature security: bring-your-own-storage privacy, AES-256 and TLS 1.2 encryption, zero-trust access, SHA-256 tamper-evident hashing and court-admissible audit certificates."
+      "title": "Security Architecture — AES-256 & Zero Trust",
+      "description": "Enterprise-grade protection with AES-256-GCM encryption, TLS 1.3 transport, TOTP 2FA, SHA-256 sealing, RBAC permissions, and BYOS storage isolation."
     },
     "hero": {
       "eyebrow": "Nexgn Trust Center",
@@ -2237,8 +2241,8 @@
       "empty": "No subprocessors to list at this time."
     },
     "seo": {
-      "title": "Subprocessor Registry",
-      "description": "The official list of Nexgn authorized subprocessors, the optional feature-specific vendors, and how we notify customers of changes."
+      "title": "Authorized Subprocessor Registry & Notices",
+      "description": "Inspect authorized cloud, payment, email, and AI infrastructure providers alongside 30-day advance change notifications for enterprise compliance."
     },
     "hero": {
       "eyebrow": "Nexgn Trust Center",
@@ -2324,8 +2328,8 @@
   },
   "trustCenter": {
     "seo": {
-      "title": "Trust Center: Security, Privacy & Legality",
-      "description": "Review Nexgn security architecture, ESIGN/eIDAS/IT Act legality, GDPR & DPDP privacy controls, subprocessors, sustainability metrics, and legal policies."
+      "title": "Trust Center — Security, Privacy & Legality",
+      "description": "Verify AES-256 security architecture, ESIGN/eIDAS/IT Act enforceability, GDPR & DPDP privacy controls, authorized subprocessors, and legal terms."
     },
     "hero": {
       "eyebrow": "Nexgn Trust Center",
@@ -2523,8 +2527,8 @@
   },
   "vuln": {
     "seo": {
-      "title": "Vulnerability Disclosure Program",
-      "description": "Report a security vulnerability to Nexgn. Read our safe harbor policy, program guidelines, scope, reporting timelines and Security Hall of Fame."
+      "title": "Vulnerability Disclosure & Safe Harbor Policy",
+      "description": "Responsible security disclosure policy covering testing scope, safe harbor protection, triage response SLAs, and our Security Hall of Fame guidelines."
     },
     "hero": {
       "eyebrow": "Nexgn Security",
@@ -2648,7 +2652,9 @@
   "alternatives": {
     "seo": {
       "hubTitle": "Nexgn vs 24 eSignature Platforms | Transparent Compare",
-      "hubDesc": "Compare Nexgn vs DocuSign, Adobe Sign, PandaDoc, Dropbox Sign, Zoho Sign, Documenso & 18 more tools. See hidden fees, API caps, honest trade-offs & sustainability."
+      "hubDesc": "Compare Nexgn vs DocuSign, Adobe Sign, PandaDoc, Dropbox Sign, Zoho Sign, Documenso & 18 more tools. See hidden fees, API caps, honest trade-offs & sustainability.",
+      "title": "Compare vs 24 eSignature Platforms (2026) | Nexgn",
+      "description": "Honest side-by-side comparison against DocuSign, Adobe Sign, PandaDoc, Zoho Sign & 20 more tools: API caps, hidden fees, BYOS privacy & trade-offs."
     },
     "hero": {
       "eyebrow": "Radical Transparency Benchmark",

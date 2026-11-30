@@ -112,7 +112,7 @@ const About = () => {
   return (
     <>
       <SEOHead title={seoTitle} description={seoDescription} url="/about" schema={schema} />
-      <main className={styles.page} ref={rootRef}>
+      <div className={styles.page} ref={rootRef}>
         {/* ---------- Hero ---------- */}
         <section className={styles.hero} data-ab="hero">
           <div className={styles.heroMedia} data-ab="hero-media" style={IMAGES.hero ? { backgroundImage: `url(${IMAGES.hero})` } : undefined} />
@@ -198,7 +198,7 @@ const About = () => {
               {TEAM.map((m) => (
                 <li key={m.key} className={styles.member} data-ab="card">
                   <div className={styles.photo} data-ab="photo">
-                    {IMAGES[m.key] && <img src={IMAGES[m.key]} alt={m.name} loading="lazy" decoding="async" />}
+                    {IMAGES[m.key] && <img src={IMAGES[m.key]} alt={m.name} width="400" height="400" loading="lazy" decoding="async" />}
                   </div>
                   <div className={styles.memberRow}>
                     <div>
@@ -226,7 +226,7 @@ const About = () => {
             </ul>
           </div>
         </section>
-      </main>
+      </div>
     </>
   );
 };
