@@ -3353,5 +3353,189 @@
         }
       }
     }
+  },
+  "changelog": {
+    "seo": {
+      "title": "Product Changelog — What's New | Nexgn",
+      "description": "Follow every Nexgn release transparently: VaultLink BYOS storage, Unified Document Studio, 7-Tab Lifecycle Command Center, INR GST billing, and API upgrades.",
+      "listName": "Nexgn Release History"
+    },
+    "breadcrumb": {
+      "home": "Home",
+      "changelog": "Changelog"
+    },
+    "hero": {
+      "eyebrow": "PRODUCT UPDATES",
+      "title": "What's new in Nexgn.",
+      "lead": "Every platform release, VaultLink integration, API upgrade, and performance improvement — shipped transparently.",
+      "emailPh": "Enter your work email",
+      "emailLabel": "Work email address",
+      "subscribe": "Subscribe to updates",
+      "subscribed": "Subscribed — you will receive release digests for major updates.",
+      "rss": "RSS Feed",
+      "rssDownloaded": "RSS feed downloaded (nexgn-changelog XML).",
+      "apiLink": "API Changelog"
+    },
+    "filters": {
+      "ariaLabel": "Filter changelog updates by type",
+      "all": "All updates",
+      "added": "Added",
+      "improved": "Improved",
+      "fixed": "Fixed",
+      "api": "API & Webhooks",
+      "deprecated": "Deprecated"
+    },
+    "search": {
+      "placeholder": "Search releases...",
+      "ariaLabel": "Search releases",
+      "clear": "Clear search"
+    },
+    "feedAria": "Release timeline",
+    "majorBadge": "MAJOR RELEASE",
+    "copyLink": "Copy link to release",
+    "copied": "Copied!",
+    "loadOlder": "Load older versions",
+    "empty": {
+      "title": "No matching releases found",
+      "desc": "Try clearing your filter or searching another keyword like VaultLink, webhooks, or Razorpay.",
+      "reset": "Reset filters"
+    },
+    "badges": {
+      "added": "ADDED",
+      "improved": "IMPROVED",
+      "fixed": "FIXED",
+      "deprecated": "DEPRECATED"
+    },
+    "showcase": {
+      "badge": "Nexgn V2 · Studio + VaultLink",
+      "c1": {
+        "eyebrow": "STORAGE HUB",
+        "title": "VaultLink BYOS",
+        "desc": "1-click Google Drive OAuth sync with zero lock-in."
+      },
+      "c2": {
+        "eyebrow": "2-STEP WORKFLOW",
+        "title": "Unified Document Studio",
+        "desc": "Multi-PDF reorder, sequential routing & auto-reminders."
+      },
+      "c3": {
+        "eyebrow": "COMPLIANCE",
+        "title": "Enterprise RBAC & INR",
+        "desc": "Role isolation, GST tax invoices & HMAC-SHA256 webhooks."
+      },
+      "footLeft": "AES-256-GCM · Zero AI Retention",
+      "footRight": "v2/webhooks · 40% less canvas RAM"
+    },
+    "releases": {
+      "v2-0-0": {
+        "date": "November 26, 2026",
+        "title": "Introducing Nexgn V2: VaultLink, Unified Document Studio & Enterprise RBAC",
+        "items": {
+          "vaultlink": {
+            "title": "VaultLink Storage Hub:",
+            "desc": "Free workspaces now link Google Drive via single-click OAuth with zero permanent retention; Starter, Business, and Custom plans choose freely between BYOS or AES-256 Nexgn Dedicated Storage."
+          },
+          "studio": {
+            "title": "Unified Send & Sign Studio:",
+            "desc": "Merged Request Signature and Sign Yourself into one 2-step workflow with multi-PDF drag-rearrange, Send Scheduler, Smart Auto-Reminders, Sequential Routing, and CC recipients."
+          },
+          "templates": {
+            "title": "Create Template Overlay & Pre-Made Library:",
+            "desc": "Clone and edit industry-ready HR, Sales, Real Estate, and Agency templates, build from scratch, or generate drafts with zero-retention Nexgn AI."
+          },
+          "billing": {
+            "title": "INR Billing, GST Invoicing & Redeem Codes:",
+            "desc": "Native Razorpay subscriptions (₹0 / ₹900 / ₹1,900), automatic CGST/SGST vs. IGST tax invoices, and 2-step partner Redeem Code activation."
+          },
+          "canvas": {
+            "title": "PDF Canvas Performance:",
+            "desc": "Virtualized pdf.js disc rendering cuts browser memory usage by 40% on 100+ page agreements while storing widget coordinates as resolution-independent percentages."
+          },
+          "v1webhooks": {
+            "title": "Legacy v1/legacy Webhooks:",
+            "desc": "v1 webhook endpoints will sunset on December 31, 2026. Migrate to HMAC-SHA256 signed v2/webhooks inside Settings → API & Integrations."
+          }
+        },
+        "links": {
+          "docs": "Read Documentation",
+          "app": "Try in sign.nexgn.cloud",
+          "migration": "Migration Guide"
+        }
+      },
+      "v1-4-0": {
+        "date": "October 18, 2026",
+        "title": "7-Tab Agreement Lifecycle, Status Safety & Mobile Signer Polish",
+        "items": {
+          "tabs": {
+            "title": "Lifecycle Command Center:",
+            "desc": "Expanded Agreements into 7 dedicated tabs (Need Your Sign, In Progress, Completed, Drafts, Declined, Expired, System) with a slide-over Audit Detail Drawer."
+          },
+          "contacts": {
+            "title": "Contact Directory:",
+            "desc": "Added E.164 phone numbers, multi-tag grouping, signer history lookups, and 3-step CSV bulk import up to 2,000 rows."
+          },
+          "safari": {
+            "title": "iOS Safari Signature Rendering:",
+            "desc": "Resolved cursive font clipping across Caveat, Dancing Script, Great Vibes, and Pacifico on mobile WebKit viewports."
+          }
+        },
+        "links": {
+          "docs": "Read Documentation",
+          "app": "Try in sign.nexgn.cloud"
+        }
+      },
+      "v1-3-0": {
+        "date": "September 25, 2026",
+        "title": "Nexgn Public Beta Launch",
+        "items": {
+          "beta": {
+            "desc": "Launched Nexgn Public Beta with core PDF signature placement, SHA-256 tamper-evident Audit Certificates, and multi-signer email dispatch."
+          }
+        },
+        "links": {
+          "docs": "Read Documentation"
+        }
+      },
+      "v1-2-0": {
+        "date": "August 14, 2026",
+        "title": "Google Drive BYOS Sync, TOTP 2FA & Sub-Admin RBAC",
+        "items": {
+          "byosSync": {
+            "title": "Automatic Google Drive Routing:",
+            "desc": "Connected workspaces deposit completed PDFs and SHA-256 Audit Certificates directly into team folders on completion without vendor lock-in."
+          },
+          "totp": {
+            "title": "Workspace RBAC & TOTP Verification:",
+            "desc": "Shipped granular Sub-Admin permission scopes, session token rotation, and authenticator-app 2FA across workspace roles."
+          }
+        },
+        "links": {
+          "docs": "Read Security Docs"
+        }
+      },
+      "v1-1-0": {
+        "date": "July 02, 2026",
+        "title": "REST API v2 Sandbox, Embedded Signing & SHA-256 Sealing Engine",
+        "items": {
+          "rest": {
+            "title": "JSON REST API & Node/React SDKs:",
+            "desc": "Released test-key (`sk_test_`) sandbox environments alongside single-use embedded signing sessions for SaaS iframe integrations."
+          },
+          "sha256": {
+            "title": "Cryptographic Audit Sealing:",
+            "desc": "Added deterministic SHA-256 checksum computation over finalized PDFs paired with UTC timestamps and IPv4/IPv6 telemetry."
+          }
+        },
+        "links": {
+          "docs": "Explore API Reference"
+        }
+      }
+    },
+    "callout": {
+      "leftPrompt": "Curious what's shipping next?",
+      "leftCta": "Explore Product Roadmap",
+      "rightPrompt": "Building automated workflows?",
+      "rightCta": "Explore API & Webhooks"
+    }
   }
 }

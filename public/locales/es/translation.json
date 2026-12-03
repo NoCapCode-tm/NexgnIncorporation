@@ -3353,5 +3353,189 @@
         }
       }
     }
+  },
+  "changelog": {
+    "seo": {
+      "title": "Historial de cambios del producto — Novedades | Nexgn",
+      "description": "Sigue cada lanzamiento de Nexgn con total transparencia: almacenamiento VaultLink BYOS, Estudio Unificado, centro de 7 pestañas, facturación GST y mejoras de API.",
+      "listName": "Historial de versiones de Nexgn"
+    },
+    "breadcrumb": {
+      "home": "Inicio",
+      "changelog": "Historial de cambios"
+    },
+    "hero": {
+      "eyebrow": "ACTUALIZACIONES DEL PRODUCTO",
+      "title": "Novedades en Nexgn.",
+      "lead": "Cada lanzamiento de la plataforma, integración de VaultLink, mejora de API y optimización de rendimiento, publicado con total transparencia.",
+      "emailPh": "Introduce tu correo corporativo",
+      "emailLabel": "Correo electrónico laboral",
+      "subscribe": "Suscribirse a novedades",
+      "subscribed": "Suscrito: recibirás resúmenes de lanzamiento para actualizaciones importantes.",
+      "rss": "Feed RSS",
+      "rssDownloaded": "Feed RSS descargado (nexgn-changelog XML).",
+      "apiLink": "Changelog de API"
+    },
+    "filters": {
+      "ariaLabel": "Filtrar actualizaciones del historial por tipo",
+      "all": "Todas las actualizaciones",
+      "added": "Añadido",
+      "improved": "Mejorado",
+      "fixed": "Corregido",
+      "api": "API y Webhooks",
+      "deprecated": "Obsoleto"
+    },
+    "search": {
+      "placeholder": "Buscar versiones...",
+      "ariaLabel": "Buscar versiones",
+      "clear": "Limpiar búsqueda"
+    },
+    "feedAria": "Cronología de lanzamientos",
+    "majorBadge": "LANZAMIENTO PRINCIPAL",
+    "copyLink": "Copiar enlace de esta versión",
+    "copied": "¡Copiado!",
+    "loadOlder": "Cargar versiones anteriores",
+    "empty": {
+      "title": "No se encontraron versiones coincidentes",
+      "desc": "Prueba limpiar el filtro o buscar otro término como VaultLink, webhooks o Razorpay.",
+      "reset": "Restablecer filtros"
+    },
+    "badges": {
+      "added": "AÑADIDO",
+      "improved": "MEJORADO",
+      "fixed": "CORREGIDO",
+      "deprecated": "OBSOLETO"
+    },
+    "showcase": {
+      "badge": "Nexgn V2 · Estudio + VaultLink",
+      "c1": {
+        "eyebrow": "CENTRO DE ALMACENAMIENTO",
+        "title": "VaultLink BYOS",
+        "desc": "Sincronización OAuth con Google Drive en 1 clic sin permanencia forzada."
+      },
+      "c2": {
+        "eyebrow": "FLUJO EN 2 PASOS",
+        "title": "Estudio Unificado",
+        "desc": "Reordenamiento multi-PDF, enrutamiento secuencial y recordatorios automáticos."
+      },
+      "c3": {
+        "eyebrow": "CUMPLIMIENTO",
+        "title": "RBAC Empresarial e INR",
+        "desc": "Aislamiento por rol, facturas GST y webhooks firmados con HMAC-SHA256."
+      },
+      "footLeft": "AES-256-GCM · IA sin retención",
+      "footRight": "v2/webhooks · 40% menos RAM en lienzo PDF"
+    },
+    "releases": {
+      "v2-0-0": {
+        "date": "26 de noviembre de 2026",
+        "title": "Presentamos Nexgn V2: VaultLink, Estudio Documental Unificado y RBAC Empresarial",
+        "items": {
+          "vaultlink": {
+            "title": "Centro de almacenamiento VaultLink:",
+            "desc": "Los espacios gratuitos ahora conectan Google Drive mediante OAuth en un clic sin retención permanente; los planes Starter, Business y Custom eligen libremente entre BYOS o almacenamiento dedicado Nexgn AES-256."
+          },
+          "studio": {
+            "title": "Estudio unificado de envío y firma:",
+            "desc": "Fusionamos Solicitar firma y Firmar tú mismo en un flujo de 2 pasos con reordenamiento multi-PDF por arrastre, programación de envíos, recordatorios inteligentes, enrutamiento secuencial y destinatarios CC."
+          },
+          "templates": {
+            "title": "Superposición de creación de plantillas y biblioteca previa:",
+            "desc": "Clona y edita plantillas listas para RR. HH., Ventas, Inmobiliaria y Agencias, crea desde cero o genera borradores con Nexgn AI sin retención de datos."
+          },
+          "billing": {
+            "title": "Facturación en INR, facturas GST y códigos promocionales:",
+            "desc": "Suscripciones nativas con Razorpay (₹0 / ₹900 / ₹1,900), facturas automáticas CGST/SGST frente a IGST y activación en 2 pasos de códigos de socios."
+          },
+          "canvas": {
+            "title": "Rendimiento del lienzo PDF:",
+            "desc": "El renderizado virtualizado en disco con pdf.js reduce el consumo de memoria del navegador en un 40% en contratos de más de 100 páginas y guarda coordenadas independientes de la resolución."
+          },
+          "v1webhooks": {
+            "title": "Webhooks heredados v1/legacy:",
+            "desc": "Los endpoints webhook v1 dejarán de funcionar el 31 de diciembre de 2026. Migra a v2/webhooks firmados con HMAC-SHA256 desde Configuración → API e Integraciones."
+          }
+        },
+        "links": {
+          "docs": "Leer documentación",
+          "app": "Probar en sign.nexgn.cloud",
+          "migration": "Guía de migración"
+        }
+      },
+      "v1-4-0": {
+        "date": "18 de octubre de 2026",
+        "title": "Ciclo de vida en 7 pestañas, seguridad de estados y mejoras móviles",
+        "items": {
+          "tabs": {
+            "title": "Centro de mando de ciclo de vida:",
+            "desc": "Ampliamos Acuerdos a 7 pestañas dedicadas (Pendientes de tu firma, En curso, Completados, Borradores, Rechazados, Expirados y Sistema) con panel lateral de auditoría."
+          },
+          "contacts": {
+            "title": "Directorio de contactos:",
+            "desc": "Se añadieron números en formato E.164, agrupación con múltiples etiquetas, búsqueda del historial de firmantes e importación CSV en 3 pasos de hasta 2.000 filas."
+          },
+          "safari": {
+            "title": "Renderizado de firmas en iOS Safari:",
+            "desc": "Se resolvió el recorte de fuentes cursivas en Caveat, Dancing Script, Great Vibes y Pacifico en pantallas móviles WebKit."
+          }
+        },
+        "links": {
+          "docs": "Leer documentación",
+          "app": "Probar en sign.nexgn.cloud"
+        }
+      },
+      "v1-3-0": {
+        "date": "25 de septiembre de 2026",
+        "title": "Lanzamiento de la beta pública de Nexgn",
+        "items": {
+          "beta": {
+            "desc": "Lanzamiento de la beta pública de Nexgn con colocación de firmas en PDF, certificados de auditoría SHA-256 a prueba de alteraciones y envío por correo a múltiples firmantes."
+          }
+        },
+        "links": {
+          "docs": "Leer documentación"
+        }
+      },
+      "v1-2-0": {
+        "date": "14 de agosto de 2026",
+        "title": "Sincronización BYOS con Google Drive, TOTP 2FA y RBAC para subadministradores",
+        "items": {
+          "byosSync": {
+            "title": "Enrutamiento automático a Google Drive:",
+            "desc": "Los espacios conectados depositan automáticamente los PDF completados y certificados SHA-256 en las carpetas del equipo sin dependencia de proveedor."
+          },
+          "totp": {
+            "title": "RBAC del espacio de trabajo y verificación TOTP:",
+            "desc": "Se lanzaron permisos granulares de subadministrador, rotación de tokens de sesión y autenticación 2FA mediante aplicación TOTP."
+          }
+        },
+        "links": {
+          "docs": "Leer documentación de seguridad"
+        }
+      },
+      "v1-1-0": {
+        "date": "2 de julio de 2026",
+        "title": "Sandbox de API REST v2, firma embebida y motor de sellado SHA-256",
+        "items": {
+          "rest": {
+            "title": "API REST JSON y SDKs para Node/React:",
+            "desc": "Lanzamiento del entorno sandbox con claves de prueba (`sk_test_`) junto con sesiones embebidas de un solo uso para integraciones SaaS."
+          },
+          "sha256": {
+            "title": "Sellado criptográfico de auditoría:",
+            "desc": "Se añadió cálculo determinista SHA-256 sobre PDFs finalizados junto con marcas de tiempo UTC y telemetría IPv4/IPv6."
+          }
+        },
+        "links": {
+          "docs": "Explorar referencia de API"
+        }
+      }
+    },
+    "callout": {
+      "leftPrompt": "¿Tienes curiosidad por lo que viene?",
+      "leftCta": "Explorar la hoja de ruta",
+      "rightPrompt": "¿Construyendo flujos automatizados?",
+      "rightCta": "Explorar API y Webhooks"
+    }
   }
 }
