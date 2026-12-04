@@ -533,7 +533,7 @@ const Changelog = () => {
             <p className={styles.heroLead} data-c="hr">
               {tr(
                 'hero.lead',
-                'Every platform release, VaultLink integration, API upgrade, and performance improvement — shipped transparently.'
+                'Every platform release, VaultLink integration, API upgrade, and performance improvement shipped transparently.'
               )}
             </p>
 

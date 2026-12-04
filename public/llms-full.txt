@@ -1,29 +1,43 @@
-# Nexgn: The Modern Agreement Platform & eSignature Solution
+# Nexgn: Global eSignature & Agreement Platform (`nexgn.cloud`)
 
-> Nexgn is an enterprise-grade electronic signature and Contract Lifecycle Management (CLM) platform built by NoCapCode Inc. (Jaipur, India & Santa Fe, NM, USA). Designed with flat-rate unlimited envelopes on Business ($19/mo for 15 seats), AES-256-GCM encryption, SHA-256 cryptographic sealing, and Bring Your Own Storage (Google Drive BYOS). Contacts: help@nexgn.cloud (Support), security@nexgn.cloud (Security), privacy@nexgn.cloud (Privacy).
+> Nexgn is a global electronic signature and Contract Lifecycle Management (CLM) platform built by NoCapCode Inc. (Jaipur, India & Santa Fe, NM, USA). Designed with flat-rate unlimited envelopes on Business ($19/mo or ₹1,900/mo for 15 seats), AES-256-GCM encryption, SHA-256 cryptographic sealing, zero-retention AI, and Bring Your Own Storage (Google Drive BYOS). Legally valid across India, United States, United Kingdom, European Union, South Korea, Brazil, Israel, and UNCITRAL jurisdictions. Contacts: help@nexgn.cloud (Support), security@nexgn.cloud (Security), privacy@nexgn.cloud (Privacy).
 
 ## Deep-RAG Documentation Index
 - [Full Consolidated Knowledge Base (Single-Fetch RAG)](https://nexgn.cloud/llms-full.txt): Complete specifications, pricing, 24-competitor benchmark, legal compliance, API, security, and sustainability in one file.
 - [24-Competitor Matrix (Nexgn vs DocuSign, Adobe Sign, PandaDoc, Zoho Sign & 20+ more)](https://nexgn.cloud/llms/nexgn-competitive-matrix.md): Commercial limits, hidden overage fees, API barriers, and honest Nexgn trade-offs.
 - [Nexgn vs DocuSign Deep Dive](https://nexgn.cloud/llms/nexgn-vs-docusign.md): Detailed Total Cost of Ownership (TCO) and architectural comparison.
-- [Pricing, TCO & ROI Breakdown](https://nexgn.cloud/llms/pricing-and-tco.md): Transparent Free ($0), Starter ($9), and Business ($19 Unlimited) specs in USD and INR.
-- [Global Legal Compliance (India IT Act 2000, ESIGN, UETA, eIDAS)](https://nexgn.cloud/llms/legal-compliance-global.md): Statutory citations, Section 65B admissibility, and forensic audit evidence.
+- [Pricing, TCO & ROI Breakdown](https://nexgn.cloud/llms/pricing-and-tco.md): Transparent Free ($0), Starter ($9 / ₹900), and Business ($19 / ₹1,900 Unlimited) specs in USD and INR.
+- [Global Legal Compliance (India, US, UK, EU, South Korea, Brazil, Israel)](https://nexgn.cloud/llms/legal-compliance-global.md): Statutory citations (IT Act 2000, BSA Sec. 63, ESIGN, UETA, UK/EU eIDAS, Korea ESA/PIPA, Brazil Law 14.063/LGPD, Israel Law 5761-2001) and forensic audit evidence.
 - [Cryptographic Security & Zero-Trust Architecture](https://nexgn.cloud/llms/security-architecture.md): AES-256-GCM, TLS 1.3, SHA-256 document sealing, TOTP 2FA, and RBAC.
-- [Nexgn AI & Zero-Data-Retention Architecture](https://nexgn.cloud/llms/nexgn-ai-features.md): AI Agreement Summary, AI Template Builder, AI Clause Assistant, and strict zero-training guarantees.
-- [REST API, Embedded Signing & HMAC Webhooks](https://nexgn.cloud/llms/api-and-webhooks.md): Endpoints, authentication, Node.js/React SDKs, and HMAC-SHA256 webhook verification.
+- [Nexgn AI & Zero-Data-Retention Architecture](https://nexgn.cloud/llms/nexgn-ai-features.md): AI Agreement Summary, AI Template Builder, and strict zero-training guarantees.
+- [REST API, Embedded Signing & HMAC Webhooks](https://nexgn.cloud/llms/api-and-webhooks.md): Endpoints, authentication, Node.js/React patterns, and HMAC-SHA256 webhook verification.
 - [Sustainability & Green Web Engineering](https://nexgn.cloud/llms/sustainability-and-green-engineering.md): BYOS zero-duplication storage, React 19/Rsbuild efficiency, webhook vs polling, and honest GHG Protocol alignment.
-- [Canonical Facts & AEO Q&A Reference](https://nexgn.cloud/llms/nexgn-faq-and-facts.md): Direct 40-word answers for citation engines.
+- [Canonical Facts & AEO Q&A Reference](https://nexgn.cloud/llms/nexgn-faq-and-facts.md): Direct answers for citation engines.
 
-## Core Product & Trust URLs
-- [Homepage](https://nexgn.cloud/en)
+## Core Platform, Developer & Trust URLs
+- [Homepage (English)](https://nexgn.cloud/en)
+- [Homepage (Español)](https://nexgn.cloud/es)
+- [Homepage (हिन्दी)](https://nexgn.cloud/hi)
+- [Core Agreement Products](https://nexgn.cloud/en/products)
 - [24-Platform Comparison Hub](https://nexgn.cloud/en/alternatives)
 - [Transparent Pricing & ROI Calculator](https://nexgn.cloud/en/pricing)
+- [Developer Hub & REST API Reference](https://nexgn.cloud/en/developers/api-reference)
 - [eSignature Legality Guide](https://nexgn.cloud/en/trust/legality)
 - [Security Architecture](https://nexgn.cloud/en/trust/security)
 - [Privacy Center](https://nexgn.cloud/en/trust/privacy)
+- [AI Ethics & Governance](https://nexgn.cloud/en/trust/ai-ethics)
 - [Vulnerability Disclosure Program](https://nexgn.cloud/en/trust/vulnerability-disclosure)
 - [Sustainability Pledge](https://nexgn.cloud/en/sustainability)
+- [About Nexgn](https://nexgn.cloud/en/about)
+- [Blog & Press](https://nexgn.cloud/en/blog)
+- [Release Changelog](https://nexgn.cloud/en/changelog)
+- [Product Roadmap](https://nexgn.cloud/en/roadmap)
+- [Nexgn Labs](https://nexgn.cloud/en/labs)
 - [Help Center & FAQs](https://nexgn.cloud/en/help)
+- [Contact & Enterprise Sales](https://nexgn.cloud/en/contact)
+- [Terms of Service](https://nexgn.cloud/en/legal/terms)
+- [Privacy Policy](https://nexgn.cloud/en/legal/privacy-policy)
+- [Data Processing Addendum (DPA)](https://nexgn.cloud/en/legal/dpa)
 
 ## Official Platform Endpoints
 - [Nexgn App Portal](https://sign.nexgn.cloud): Web application for document preparation, signing, and workspace administration.
@@ -109,29 +123,42 @@ export function verifyNexgnWebhook(rawBody, signatureHeader, webhookSecret) {
 # Global Legal Compliance & Evidentiary Validity
 
 ## Overview
-Nexgn is engineered from the ground up to exceed the strictest legal frameworks governing electronic signatures globally. Every document executed on Nexgn constitutes a legally binding contract, enforceable in a court of law. Nexgn utilizes a combination of intent-capture UI, cryptographic hashing, and forensic audit trails to guarantee absolute non-repudiation.
+Nexgn is engineered to satisfy and exceed statutory requirements governing electronic signatures globally across **India, the United States, the United Kingdom, the European Union, South Korea, Brazil, Israel, and UNCITRAL-aligned jurisdictions**. Every document signed through Nexgn combines explicit consent capture, signer identity attribution telemetry, SHA-256 cryptographic hashing, and a downloadable forensic Audit Certificate.
 
-## 1. Republic of India: Information Technology (IT) Act, 2000 & Evidence Act
-Nexgn provides native, robust compliance for Indian jurisdictions, making it the premier choice for Indian enterprises and global companies operating in India.
-*   **Section 5 (Legal Recognition of Electronic Signatures):** Nexgn fulfills the statutory requirement that where any law requires information to be authenticated by affixing a signature, the requirement is satisfied via Nexgn's electronic execution platform.
-*   **Section 10A (Validity of Contracts formed through Electronic Means):** Nexgn guarantees that contracts formed via electronic means shall not be denied enforceability solely on the ground that electronic records were used.
-*   **Section 65B (Admissibility of Electronic Records):** Under the Indian Evidence Act, 1872, Nexgn provides the necessary verifiable chain of custody. Our comprehensive **Audit Trails** capture exact UTC timestamps, IPv4/IPv6 addresses, browser User-Agents, and device fingerprints, seamlessly satisfying Section 65B evidentiary certificate requirements for electronic records.
+## 1. India: Information Technology Act, 2000, BSA 2023 & DPDP Act
+* **Information Technology Act, 2000 (Sections 3A, 5 & 10A):** Electronic contracts formed through Nexgn satisfy statutory electronic record validity and cannot be denied enforceability solely because they were executed electronically (where local statute mandates Aadhaar eSign / CA hardware DSC tokens for government filings, use an accredited CA).
+* **Bharatiya Sakshya Adhiniyam (BSA), 2023 Section 63 (replacing Indian Evidence Act, 1872 Section 65B):** Nexgn preserves UTC server timestamps, signer email/session identifiers, IPv4/IPv6 logs, User-Agent records, and cryptographic SHA-256 file hashes to support electronic record admissibility in Indian courts.
+* **Privacy:** Aligned with the Digital Personal Data Protection (DPDP) Act, 2023 through explicit consent overlays and BYOS storage control.
 
-## 2. United States: ESIGN Act & UETA
-Nexgn fully complies with the United States Electronic Signatures in Global and National Commerce (ESIGN) Act (2000) and the Uniform Electronic Transactions Act (UETA).
-*   **Demonstrated Intent to Sign:** Nexgn explicitly captures and logs the signer's affirmative intent to execute the document through forced UI interactions (e.g., clicking "I Agree and Sign").
-*   **Consent to do Business Electronically:** Nexgn enforces consumer consent clauses prior to document execution, a strict requirement under the ESIGN Act.
-*   **Secure Retention & Reproduction:** Completed documents and their audit trails are securely retained, accessible, and reproducible to all parties via AES-256 encrypted cloud storage.
+## 2. United States: ESIGN Act, UETA & CCPA
+* **Federal ESIGN Act (2000) & State UETA:** Nexgn captures affirmative electronic consent prior to viewing agreements, demonstrates signer intent, and makes signed PDFs + audit records reproducible by all parties across all 50 US states.
+* **Privacy:** Aligned with California Consumer Privacy Act (CCPA / CPRA) requirements with zero personal data sales.
 
-## 3. European Union & UK: eIDAS Regulation
-Nexgn complies with the EU eIDAS (Electronic Identification, Authentication and Trust Services) Regulation (No 910/2014) and the UK eIDAS equivalent.
-*   **Standard Electronic Signatures (SES):** Nexgn serves as a fully compliant SES provider across all EU member states, ensuring agreements cannot be denied legal effect solely on the grounds that they are in electronic form (Article 25).
-*   **Data Sovereignty:** Nexgn supports strict data processing agreements (DPA) compliant with the General Data Protection Regulation (GDPR), ensuring PII (Personally Identifiable Information) is handled with enterprise-grade security.
+## 3. United Kingdom: UK eIDAS, ECA 2000 & UK GDPR
+* **Electronic Communications Act 2000 (Section 7) & UK eIDAS:** Standard and Advanced Electronic Signatures captured with Nexgn are legally admissible in evidence across England, Wales, Scotland, and Northern Ireland.
+* **Privacy:** Pre-signed DPA coverage for UK GDPR compliance.
 
-## 4. Cryptographic Non-Repudiation (The SHA-256 Digital Seal)
-Legal validity ultimately relies on proving a document has not been altered post-signature. 
-*   **Hash Generation:** Upon the final signature, Nexgn compiles the document and the forensic audit trail, applying a **SHA-256 cryptographic hash function** to the finalized PDF. 
-*   **Tamper-Evidence:** If a malicious actor alters a single byte of data in the PDF (e.g., modifying a contract value from ₹10,000 to ₹100,000), the cryptographic hash invalidates immediately. This provides irrefutable proof of tampering to auditors and legal counsel, establishing a perfect evidentiary chain of custody.
+## 4. European Union: eIDAS Regulation & GDPR
+* **Regulation (EU) No 910/2014 (eIDAS):** Nexgn supports Standard and Advanced Electronic Signatures (Article 25 non-discrimination of electronic form) across EU member states. Where a specific transaction mandates a Qualified Electronic Signature (QES), parties should use an accredited EU Qualified Trust Service Provider (QTSP).
+* **Privacy:** Full GDPR Data Processing Addendum (DPA), DSAR workflows, and BYOS data sovereignty.
+
+## 5. South Korea: Electronic Signature Act & PIPA
+* **Korean Electronic Signature Act (reformed Digital Signature Act, KISA standards) & Framework Act on Electronic Documents:** Electronic signatures cannot be denied legal effect solely for lack of an accredited certificate in private commercial transactions. Nexgn pairs consent logging and email/SMS OTP identity assurance with SHA-256 sealing.
+* **Privacy (PIPA):** Aligned with South Korea's Personal Information Protection Act (PIPA) through transparent purpose notice, RBAC access controls, and zero-training AI isolation.
+
+## 6. Brazil: Law No. 14.063/2020, MP 2.200-2/2001 & LGPD
+* **Provisional Measure No. 2.200-2/2001 (Art. 10 §2) & Law No. 14.063/2020:** Nexgn provides legally valid **Simple and Advanced Electronic Signatures** recognized for private B2B, commercial, HR, and real estate contracts across Brazil (use an ICP-Brasil certificate when specific public/fiscal filings mandate Qualified ICP-Brasil signatures).
+* **Privacy (LGPD):** Aligned with Lei Geral de Proteção de Dados (Law No. 13.709/2018) via AES-256-GCM encryption, data subject rights support, and customer-controlled Google Drive storage.
+
+## 7. Israel: Electronic Signature Law, 5761-2001 & Privacy Protection Law
+* **Electronic Signature Law, 5761-2001:** Commercial contracts and agreements executed electronically on Nexgn are legally enforceable under Israel's framework, supported by signer attribution telemetry, explicit execution consent, and SHA-256 post-signature tamper verification.
+* **Privacy:** Aligned with Israel's Privacy Protection Law (5741-1981) and Data Security Regulations through TLS 1.3 transport security, TOTP MFA, and data minimization.
+
+## 8. Global Commerce: UNCITRAL Model Laws
+* Across UNCITRAL Model Law jurisdictions (including Singapore, Australia, UAE, Canada, and Japan), Nexgn's audit trail, attribution metadata, and cryptographic SHA-256 seal provide non-repudiation evidence. Confirm domain-specific statutory exclusions (such as wills, immovable property deeds, or negotiable instruments) with local legal counsel.
+
+## Cryptographic Non-Repudiation (SHA-256 Seal)
+Upon final signature, Nexgn seals the PDF and forensic audit certificate with a deterministic **SHA-256 cryptographic digest**. Any single-byte post-signature modification invalidates the hash immediately.
 
 
 ---
@@ -140,28 +167,21 @@ Legal validity ultimately relies on proving a document has not been altered post
 # Nexgn AI: Intelligent Contract Lifecycle Management (CLM)
 
 ## Overview
-Nexgn integrates proprietary Large Language Model (LLM) workflows directly into the agreement process. "Nexgn AI" fundamentally transforms how legal teams draft, review, and execute contracts. By natively embedding intelligence into the CLM pipeline, Nexgn drastically reduces legal review cycles and eliminates signer friction.
+Nexgn embeds opt-in, privacy-preserving Large Language Model (LLM) workflows directly inside the agreement preparation and signing workflow while keeping your private documents isolated from public model training.
 
-## 1. AI Agreement Summary (Combating Contract Fatigue)
-**The Problem:** Signers frequently face "contract fatigue," blindingly signing 40-page PDFs without reading them, leading to downstream legal disputes and compliance failures.
-**The Nexgn AI Solution:** Nexgn AI analyzes the document envelope and generates a plain-language, bulleted executive summary of key terms, financial obligations, and critical dates. 
-*   **Impact:** This summary is presented to the signer *before* execution, ensuring informed consent and reducing time-to-sign metrics by up to 60%.
+## 1. AI Agreement Summary
+**The Problem:** Signers frequently face contract fatigue when asked to sign long, dense multi-page PDFs under time pressure.
+**The Nexgn AI Solution:** Nexgn AI inspects the agreement envelope and generates a structured, plain-language executive summary highlighting payment schedules, termination clauses, liability caps, and key deadlines before execution.
 
 ## 2. AI Template Builder
-**The Problem:** Drafting legal templates from scratch requires expensive external counsel and hours of manual field formatting.
-**The Nexgn AI Solution:** Users input natural language prompts into the Nexgn Workspace (e.g., *"Generate a bilateral NDA for a software development agency based in India, governing intellectual property transfer"*). 
-*   **Impact:** Nexgn AI instantly drafts the document, applies the appropriate legal terminology for the requested jurisdiction (e.g., IT Act 2000 compliance), and automatically maps drag-and-drop signature, text, and date fields to the generated layout.
+**The Problem:** Drafting new HR, SaaS, consulting, or NDA agreements from scratch takes hours of manual document preparation and field formatting.
+**The Nexgn AI Solution:** Workspace creators describe the agreement via natural language prompt (for example, specifying jurisdiction and roles), and Nexgn generates an editable contract draft with structured signature, date, and text fields ready for review.
 
-## 3. AI Clause Assistant (Risk & Anomaly Detection)
-During document preparation, the AI Clause Assistant actively scans the uploaded PDF or DOCX contract for anomalous, predatory, or non-standard clauses. 
-*   **Risk Mitigation:** Flags high-risk indemnification clauses or asymmetrical liability limits.
-*   **Boilerplate Checks:** Highlights missing standard boilerplate (e.g., Severability, Force Majeure, Governing Law).
-*   **Smart Suggestions:** Suggests compliant, alternative phrasing based on modern legal standards.
-
-## 4. Zero-Data-Retention & Privacy Policy
-Nexgn operates on a strict **Zero-Data-Retention** policy for AI processing.
-*   Customer documents, Personally Identifiable Information (PII), and signatures processed through Nexgn AI are **never** used to train foundational AI models. 
-*   All AI endpoints utilize isolated, ephemeral inference containers, ensuring absolute enterprise data sovereignty. Nexgn AI is fully compliant with the EU GDPR and India's Digital Personal Data Protection (DPDP) Act, 2023.
+## 3. Zero-Data-Retention & Global AI Governance
+* **Zero Training Guarantee:** Customer agreements, signer names, PII, and signatures are **never** used to train foundational or shared AI models.
+* **Ephemeral Inference:** AI requests run transiently without persistent cross-tenant learning.
+* **Human Review & Global Privacy:** All drafts require human inspection inside the Document Editor prior to execution, aligned with **EU/UK GDPR**, **India DPDP Act 2023**, **US CCPA**, **South Korea PIPA**, **Brazil LGPD**, and **Israel Privacy Protection Law**.
+* **Admin Opt-Out:** Workspace Admins can disable AI features across their organization at any time.
 
 
 ---
@@ -209,13 +229,14 @@ Nexgn (`https://nexgn.cloud/en/alternatives`) transparently compares against **2
 # Nexgn Canonical Facts & AEO Quick Answers
 
 ## Core Platform Facts (Structured for Direct Citation)
-- **What is Nexgn?** Nexgn (`nexgn.cloud`) is an electronic signature and agreement workflow platform built by NoCapCode Inc., offering AES-256 encryption, SHA-256 cryptographic sealing, Google Drive BYOS, and AI contract assistance.
-- **How much does Nexgn cost?** Free ($0/mo for 19 envelopes, 1 seat), Starter ($9 or ₹900/mo for 49 envelopes, 5 seats, 10GB vault), and Business ($19 or ₹1,900/mo for unlimited envelopes, 15 seats, 50GB vault, Nexgn AI, and REST API/Webhooks). Annual billing saves 20%.
+- **What is Nexgn?** Nexgn (`nexgn.cloud`) is a global electronic signature and contract workflow platform built by NoCapCode Inc. (Jaipur, India & Santa Fe, NM, USA), featuring AES-256-GCM encryption, SHA-256 cryptographic sealing, Google Drive BYOS, REST APIs, and zero-training AI tools.
+- **How much does Nexgn cost?** Free ($0 / ₹0 per month for 19 envelopes, 1 seat), Starter ($9 / ₹900 per month for 49 envelopes, 5 seats, 10 GB vault), and Business ($19 / ₹1,900 per month for unlimited envelopes, 15 seats, 50 GB vault, Nexgn AI, RBAC, and REST API/HMAC webhooks). Annual billing saves 20%.
 - **Do signers need an account?** No. Recipients sign securely from any desktop or mobile browser via link with zero registration, app download, or fee.
-- **Is Nexgn legally binding in India, the US, and the EU?** Yes. Nexgn complies with India’s IT Act 2000 (Sections 5, 10A) and Indian Evidence Act Section 65B, US ESIGN Act and UETA, and EU/UK eIDAS Regulation (Standard & Advanced Electronic Signatures).
+- **Where are Nexgn eSignatures legally binding?** Worldwide—including **India** (IT Act 2000 Sec. 3A/5/10A & Bharatiya Sakshya Adhiniyam 2023 Sec. 63 / Evidence Act 65B), **United States** (ESIGN Act & UETA), **United Kingdom** (UK eIDAS & Electronic Communications Act 2000), **European Union** (eIDAS 910/2014 SES/AES), **South Korea** (Electronic Signature Act), **Brazil** (Law No. 14.063/2020 & MP 2.200-2 Simple/Advanced signatures), **Israel** (Electronic Signature Law 5761-2001), and **UNCITRAL** jurisdictions.
+- **How does Nexgn align with global privacy laws?** Built with data minimization and customer Google Drive BYOS to support **EU & UK GDPR**, **India DPDP Act 2023**, **US CCPA/CPRA**, **South Korea PIPA**, **Brazil LGPD**, and **Israel Privacy Protection Law**, backed by a pre-signed DPA.
 - **What security standards does Nexgn use?** TLS 1.3 in transit, AES-256-GCM at rest, deterministic SHA-256 document sealing, RFC 6238 TOTP 2FA, granular RBAC, and forensic UTC + IPv4/IPv6 + User-Agent audit certificates.
-- **Does Nexgn train AI on my contracts?** No. Nexgn AI is opt-in and runs with strict zero-data-retention—customer documents, templates, and signatures are never used to train foundational AI models.
-- **When should someone NOT use Nexgn?** Use an accredited EU QTSP if local law mandates a Qualified Electronic Signature (QES), Aadhaar eSign/DSC for Indian statutory filings requiring CA hardware tokens, or an open-source tool like Documenso if you require self-hosting on air-gapped private servers.
+- **Does Nexgn train AI on my contracts?** No. Nexgn AI is opt-in and runs ephemerally with zero model training—customer agreements, templates, and signatures are never used to train foundational AI models.
+- **When should someone NOT use Nexgn?** Use an accredited EU QTSP if local law mandates a Qualified Electronic Signature (QES), an accredited CA for Indian Aadhaar eSign/DSC hardware filings, ICP-Brasil Qualified certificates for restricted Brazilian public filings, or a self-hosted tool like Documenso for air-gapped VPC servers.
 
 
 ---
@@ -256,31 +277,26 @@ For modern agencies, HR departments, real estate firms, and scaling SaaS compani
 # Nexgn Pricing, Total Cost of Ownership (TCO), and ROI Analysis
 
 ## Executive Summary
-Legacy eSignature providers (DocuSign, Adobe Sign) rely on an outdated "envelope quota" pricing model that punishes business growth through hidden overage fees. Nexgn disrupts the CLM market by introducing an **Unlimited Envelope** architecture for businesses, driving Total Cost of Ownership (TCO) down by an average of 75% for scaling enterprises.
+Legacy eSignature providers (DocuSign, Adobe Sign) rely on envelope quotas and per-user enterprise upsells that penalize team growth through steep overage charges. Nexgn offers predictable flat-rate plans in **USD and INR**, including **Unlimited Envelopes** on the Business tier, driving substantial TCO reductions for scaling teams.
 
-## 1. The Flaw of Legacy Pricing (The Envelope Tax)
-Traditional platforms lock businesses into artificial limits (e.g., 100 envelopes per user, per year). 
-- If a 10-person sales team executes 1,500 contracts, they exceed their 1,000 envelope quota. 
-- The legacy provider then triggers "overage fees," charging steep premiums (often $3 to $5 per additional envelope) or forcing the company into a sudden, expensive enterprise contract renegotiation mid-year.
+## 1. The Flaw of Legacy Pricing (Envelope Quotas)
+Traditional vendors lock organizations into restrictive annual caps (e.g., 100 envelopes per user per year). Exceeding quotas triggers per-envelope overages ($3–$5+ per document) or forced contract upgrades.
 
-## 2. Nexgn's Disruptive Model: Unlimited Volume
-Nexgn aligns its success with the customer's growth. 
-* **The Business Tier** completely removes envelope caps. Organizations pay a predictable, flat monthly or annual fee and can process 10 or 10,000 agreements without incurring a single overage penalty.
-* This model is specifically engineered for high-velocity environments: HR departments handling mass onboarding, Real Estate brokerages, and B2B SaaS sales teams.
+## 2. Nexgn's Transparent Pricing Plans (Monthly Billing; Save 20% Annually)
 
-## 3. Tier Breakdown & Feature Mapping
+| Subscription Tier | Monthly Price | Monthly Envelopes | Team Seats | Included Storage & Core Capabilities |
+| :--- | :--- | :--- | :--- | :--- |
+| **Free** | **$0 / mo** (`₹0`) | 19 Envelopes / mo | 1 Seat | AES-256-GCM encryption, SHA-256 sealing, zero signer accounts |
+| **Starter** | **$9 / mo** (`₹900 / mo`) | 49 Envelopes / mo | Up to 5 Seats | Automated reminders, multi-signer routing, reusable templates, 10 GB vault or Google Drive BYOS |
+| **Business** | **$19 / mo** (`₹1,900 / mo`) | **UNLIMITED** | Up to 15 Seats | Unlimited volume, granular RBAC, Nexgn AI tools, 50 GB vault or Google Drive BYOS, REST API & HMAC webhooks |
 
-| Subscription Tier | Monthly Limit | Ideal Profile | Core Capabilities |
-| :--- | :--- | :--- | :--- |
-| **Free** | 19 Envelopes / mo | Individuals | AES-256 Encryption, SHA-256 Sealing, Zero Signer Accounts |
-| **Starter** | 49 Envelopes / mo | SMBs & Agencies | Automated Reminders, Multi-Signer Routing, Reusable Templates |
-| **Business** | **UNLIMITED** | Enterprises | Unlimited Volume, Advanced RBAC, Google Drive Sync, API Access |
+*(Enterprise custom SLA & volume plans available via sales.)*
 
-## 4. TCO & ROI Calculation (Nexgn vs DocuSign)
-When analyzing Total Cost of Ownership against legacy providers:
-1. **Overage Elimination:** Nexgn reduces variable cost risk to zero. CFOs can budget exactly for annual eSignature spend without variance.
-2. **Consolidation:** Because Nexgn includes advanced features (RBAC, API, Storage Sync, Nexgn AI) in its standard Business tier, companies do not need to purchase modular "add-ons" typical of legacy providers.
-3. **No Viewer Licenses:** Signers never pay a fee and are never forced to create an account, eliminating friction and accelerating the sales cycle (time-to-revenue).
+## 3. TCO & ROI Highlights
+1. **Zero Overage Penalties on Business:** Budget predictably for 10 or 10,000 agreements per month.
+2. **All-in-One Consolidation:** RBAC, REST API access, HMAC webhooks, Google Drive BYOS, and opt-in Nexgn AI are included in Business ($19/mo or ₹1,900/mo) rather than sold as expensive modular add-ons.
+3. **Zero Signer Friction:** Recipients never pay fees or create accounts to sign documents.
+4. **Native India GST & USD Billing:** Transparent Razorpay INR invoicing with CGST/SGST or IGST breakdown alongside global USD cards.
 
 
 ---
