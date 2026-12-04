@@ -141,7 +141,10 @@ const normalizeHead = (html, pathname) => {
   const meta = {};
   for (const [key, list] of groups) {
     const keep = pickKeeper(list);
-    for (const m of list) if (m !== keep) head = head.replace(m, '');
+    const keepIdx = list.indexOf(keep);
+    list.forEach((m, idx) => {
+      if (idx !== keepIdx) head = head.replace(m, '');
+    });
     meta[key] = attr(keep, 'content') ?? '';
   }
 
@@ -151,22 +154,30 @@ const normalizeHead = (html, pathname) => {
   const canonical = `${SITE}${pathname}`;
   const rest2 = pathname.split('/').slice(2).join('/');
   const alt = (lng) => `${SITE}/${lng}${rest2 ? `/${rest2}` : ''}`;
-  let links = `  <link rel="canonical" href="${canonical}" />\n`;
+  let links = `  <link rel="canonical" href="${esc(canonical)}" />\n`;
   if (LOCALES.includes(pathname.split('/')[1])) {
-    for (const lng of LOCALES) links += `  <link rel="alternate" hreflang="${lng}" href="${alt(lng)}" />\n`;
-    links += `  <link rel="alternate" hreflang="x-default" href="${alt('en')}" />\n`;
+    for (const lng of LOCALES) links += `  <link rel="alternate" hreflang="${lng}" href="${esc(alt(lng))}" />\n`;
+    links += `  <link rel="alternate" hreflang="x-default" href="${esc(alt('en'))}" />\n`;
   }
 
-  // --- Open Graph / X: fill what the page didn't set, force og:url & dynamic og:image to the page's own URL
+  // --- Open Graph / X: fill what the page didn't set, force page-scoped metadata & dynamic og:image
   const description = meta.description || '';
   const ogImage = getOgImageUrl(pathname);
+  const langCode = pathname.split('/')[1];
+  const ogLocale = langCode === 'es' ? 'es_ES' : langCode === 'hi' ? 'hi_IN' : 'en_US';
   const forceKeys = new Set([
     'og:url',
+    'og:title',
+    'og:description',
+    'og:locale',
     'og:image',
     'og:image:width',
     'og:image:height',
     'og:image:type',
     'og:image:alt',
+    'twitter:url',
+    'twitter:title',
+    'twitter:description',
     'twitter:image',
     'twitter:image:alt',
   ]);
@@ -180,9 +191,11 @@ const normalizeHead = (html, pathname) => {
     return `  <meta ${kind}="${key}" content="${esc(value)}" />\n`;
   };
   let social = '';
+  social += setMeta('name', 'title', title);
   social += setMeta('property', 'og:title', title);
   social += setMeta('property', 'og:description', description);
   social += setMeta('property', 'og:url', canonical);
+  social += setMeta('property', 'og:locale', ogLocale);
   social += setMeta('property', 'og:type', 'website');
   social += setMeta('property', 'og:site_name', 'Nexgn');
   social += setMeta('property', 'og:image', ogImage);
@@ -191,6 +204,7 @@ const normalizeHead = (html, pathname) => {
   social += setMeta('property', 'og:image:type', 'image/png');
   social += setMeta('property', 'og:image:alt', title);
   social += setMeta('name', 'twitter:card', 'summary_large_image');
+  social += setMeta('name', 'twitter:url', canonical);
   social += setMeta('name', 'twitter:title', title);
   social += setMeta('name', 'twitter:description', description);
   social += setMeta('name', 'twitter:image', ogImage);
@@ -205,7 +219,7 @@ const normalizeHead = (html, pathname) => {
  * no Product JSON-LD), derive them from the rendered page itself so crawlers never get an empty head.
  * Every use is logged ("prerender: head fallback used on ...") so a real Helmet problem stays visible.
  * ------------------------------------------------------------------------------------------- */
-const DEFAULT_TITLE = /^Nexgn \| The Modern Agreement Platform/i;
+const DEFAULT_TITLE = /^Nexgn \| (?:The Modern Agreement|Global eSignature & Agreement) Platform/i;
 let productSchemaMod = null;
 const loadProductSchema = async () => {
   if (productSchemaMod) return productSchemaMod;
@@ -230,6 +244,10 @@ const applyHeadFallbacks = async (html, pathname, info) => {
     head += `  ${tag.trim()}\n`;
     return '';
   });
+  // Deduplicate static fallback Organization JSON-LD from public/index.html once Helmet's @graph is present
+  if (head.includes('https://nexgn.cloud/#organization') && head.includes('"@graph"')) {
+    head = head.replace(/<script\b[^>]*data-static-org=["']true["'][^>]*>[\s\S]*?<\/script>\s*/gi, '');
+  }
 
   // Hub URLs (/products/<slug>, /solutions/<slug>) share one hub component; only fall back to the section's
   // heading/subtitle if ProductLayout's Helmet did not already emit a section-specific title + description.
@@ -509,7 +527,7 @@ const main = async () => {
     const canonical = `${SITE}${pathname}`;
 
     let html = shell;
-    if (/^(en|es|hi)$/.test(lng)) html = html.replace(/<html lang="[^"]*"/, `<html lang="${lng}"`);
+    if (/^(en|es|hi)$/.test(lng)) html = html.replace(/<html(?:\s+lang="[^"]*")?/, `<html lang="${lng}"`);
     html = html.replace('</head>', `  <link rel="canonical" href="${canonical}" />\n</head>`);
 
     // /en/pricing -> dist/en/pricing.html ; /en -> dist/en.html
@@ -524,7 +542,7 @@ const main = async () => {
   // 404 responses must carry noindex so crawlers never index missing URLs.
   const shell404 = /content=["']noindex/i.test(shell)
     ? shell
-    : shell.replace('</head>', '  <meta name="robots" content="noindex, nofollow" />\n</head>');
+    : shell.replace('</head>', '  <meta name="robots" content="noindex, follow" />\n</head>');
   await fs.writeFile(path.join(DIST, '404.html'), shell404);
 
   const snap = await snapshotPages(pathnames, shell);

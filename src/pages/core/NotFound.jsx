@@ -21,9 +21,10 @@ const NotFound = () => {
 
   return (
     <div className={styles.page} ref={rootRef}>
-      <SEOHead 
-        title="Page Not Found | Nexgn" 
-        description="The page you are looking for does not exist or has been moved." 
+      <SEOHead
+        title="Page Not Found | Nexgn"
+        description="The page you requested does not exist or has been moved on Nexgn."
+        url="/404"
         noindex
       />
       
@@ -42,14 +43,14 @@ const NotFound = () => {
         </h1>
         
         <p className={styles.desc} data-nf="text">
-          {t('notfound.desc1', 'Sorry we are having some technical issue.')}
+          {t('notfound.desc1', 'The page you are looking for could not be found.')}
           <br />
-          {t('notfound.desc2', 'Try to refresh the page, after a while.')}
+          {t('notfound.desc2', 'It may have moved, or the URL may contain a typo.')}
         </p>
-        
+
         {/* Navigates back to the current language's homepage root */}
         <Link to={`/${currentLng}`} className={styles.btn} data-nf="text">
-          {t('notfound.button', 'Try again')}
+          {t('notfound.button', 'Return to Home')}
         </Link>
       </div>
     </div>

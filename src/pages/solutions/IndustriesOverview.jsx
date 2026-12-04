@@ -35,6 +35,11 @@ const IndustriesOverview = () => {
         navLabel: t(`${k}.startups.navLabel`, 'Startups & Technology (SaaS)'),
         title: t(`${k}.startups.title`, 'Startups & Technology (SaaS)'),
         subtitle: t(`${k}.startups.subtitle`, 'Enterprise-grade agreements. Startup-friendly pricing.'),
+        seoTitle: t(`${k}.startups.seoTitle`, 'eSignature Platform for SaaS Startups | Nexgn'),
+        seoDescription: t(
+          `${k}.startups.seoDescription`,
+          'Scale startup customer MSAs, investor safes, and REST API workflows at transparent flat pricing ($0 / $9 / $19) without per-envelope gouging.'
+        ),
         body: (
           <>
             <ProductSubSection title={t(`${k}.startups.pricing.title`, 'The Pricing Differentiator')}>
@@ -63,6 +68,11 @@ const IndustriesOverview = () => {
         navLabel: t(`${k}.realEstate.navLabel`, 'Real Estate & Property Management'),
         title: t(`${k}.realEstate.title`, 'Real Estate & Property Management'),
         subtitle: t(`${k}.realEstate.subtitle`, 'Close leases from the property, not the printer.'),
+        seoTitle: t(`${k}.realEstate.seoTitle`, 'Real Estate & Lease eSignature Software | Nexgn'),
+        seoDescription: t(
+          `${k}.realEstate.seoDescription`,
+          'Route residential leases, broker disclosures, and multi-party property contracts on mobile devices with instant SHA-256 audit certificates.'
+        ),
         body: (
           <>
             <ProductSubSection title={t(`${k}.realEstate.multi.title`, 'Multi-Signer Workflows')}>
@@ -98,6 +108,11 @@ const IndustriesOverview = () => {
         navLabel: t(`${k}.agencies.navLabel`, 'Agencies & Consulting'),
         title: t(`${k}.agencies.title`, 'Agencies & Consulting'),
         subtitle: t(`${k}.agencies.subtitle`, 'Professional agreements for professional services.'),
+        seoTitle: t(`${k}.agencies.seoTitle`, 'eSignatures for Agencies & Consulting Firms | Nexgn'),
+        seoDescription: t(
+          `${k}.agencies.seoDescription`,
+          'Send branded SOWs, retainers, and client NDAs cleanly from one multi-seat workspace without per-envelope fees holding your agency back.'
+        ),
         body: (
           <>
             <ProductSubSection title={t(`${k}.agencies.use.title`, 'Use Cases')}>
@@ -135,7 +150,10 @@ const IndustriesOverview = () => {
       eyebrow={tr('hero.eyebrow', 'SOLUTIONS')}
       title={tr('hero.title', 'By Industry')}
       titleAccent={tr('hero.accent', '(Vertical Markets)')}
-      lead={tr('hero.lead', 'Tailoring the language to match the specific regulatory and operational reality of different verticals.')}
+      lead={tr(
+        'hero.lead',
+        'Vertical-ready eSignature and contract workflows tailored for high-growth SaaS startups, real estate teams, and client service agencies.'
+      )}
       align="center"
       navHeader={tr('nav.header', 'CATEGORIES')}
       sections={sections}

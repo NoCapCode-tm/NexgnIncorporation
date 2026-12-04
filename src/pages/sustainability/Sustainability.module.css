@@ -296,7 +296,7 @@
   aspect-ratio: 4 / 4.4;
   background-color: #e3e7ea;
   background-image: var(--img);
-  background-size: inherit;
+  background-size: cover;
   background-position: center;
   border-radius: max(0.75rem, 1.1vw);
 }

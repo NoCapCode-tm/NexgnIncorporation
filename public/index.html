@@ -7,9 +7,8 @@
   <!-- Preconnect to Google Fonts for speed -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <!-- FIX #1: All 4 font families in ONE request (was 4 separate round-trips) -->
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=MuseoModerno:wght@300;400&family=Allison&family=Alex+Brush&family=Herr+Von+Muellerhoff&family=Sacramento&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Mono:wght@500&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=MuseoModerno:wght@100..900&family=Allison&family=Alex+Brush&family=Herr+Von+Muellerhoff&family=Sacramento&display=swap"
     rel="stylesheet"
   />
 
@@ -17,10 +16,11 @@
   <base href="/" />
 
   <!-- Primary Meta Tags (Fallback for bots that don't run JS) -->
-  <title>Nexgn | The Modern Agreement Platform</title>
-  <meta name="title" content="Nexgn | The Modern Agreement Platform" />
-  <meta name="description" content="Create, sign, automate, and trust agreements. Nexgn brings document preparation, electronic signatures, and workflow automation into one secure workspace." />
-  <meta name="keywords" content="esignature, electronic signature, contract management, digital signature, nexgn, document workflows" />
+  <title>Nexgn | Global eSignature & Agreement Platform</title>
+  <meta name="title" content="Nexgn | Global eSignature & Agreement Platform" />
+  <meta name="description" content="Legally binding eSignatures, AI contract workflows, and Bring Your Own Storage (BYOS). Compliant across India, US, UK, EU, South Korea, Brazil, and Israel." />
+  <meta name="keywords" content="esignature, electronic signature, digital signature, contract management, document workflows, BYOS Google Drive, IT Act 2000, ESIGN Act, UETA, eIDAS, UK GDPR, South Korea Electronic Signature Act, Brazil Law 14.063 ICP-Brasil, Israel Electronic Signature Law 5761-2001, nexgn" />
+  <link rel="author" href="/humans.txt" />
   <meta name="author" content="Nexgn" />
 
   <!-- Open Graph / Facebook / LinkedIn -->
@@ -31,11 +31,13 @@
   <meta property="og:image" content="https://nexgn.cloud/brand/og-image.png" />
 
   <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image" />
-  <meta property="twitter:url" content="https://nexgn.cloud/" />
-  <meta property="twitter:title" content="Nexgn | The Modern Agreement Platform" />
-  <meta property="twitter:description" content="Create, sign, automate, and trust agreements securely." />
-  <meta property="twitter:image" content="https://nexgn.cloud/brand/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@nexgncloud" />
+  <meta name="twitter:url" content="https://nexgn.cloud/" />
+  <meta name="twitter:title" content="Nexgn | Global eSignature & Agreement Platform" />
+  <meta name="twitter:description" content="Legally binding electronic signatures, AI contract workflows, and BYOS storage across India, US, UK, EU, South Korea, Brazil, and Israel." />
+  <meta name="twitter:image" content="https://nexgn.cloud/brand/og-image.png" />
+  <meta name="twitter:image:alt" content="Nexgn — Global eSignature and Agreement Platform" />
 
   <!-- Device Specific Icons & PWA Manifest -->
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -55,7 +57,7 @@
     style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
     font-src 'self' https://fonts.gstatic.com;
     img-src 'self' data: https://*;
-    connect-src 'self' https://api.nexgn.cloud https://lumberjack.razorpay.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.ahrefs.com;
+    connect-src 'self' https://api.nexgn.cloud https://formspree.io https://lumberjack.razorpay.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.ahrefs.com;
   ">
 
   <!-- FIX #5: Removed the broken preload that pointed to /assets/hero-image.webp
@@ -65,24 +67,56 @@
        Then un-comment the line below: -->
   <link rel="preload" as="image" href="/hero-image.webp" type="image/webp" fetchpriority="high" />
 
-  <!-- JSON-LD Structured Data for AEO/GEO Indexing -->
-  <script type="application/ld+json">
+  <!-- JSON-LD Structured Data for AEO/GEO Indexing (deduplicated after hydration by prerender-shells) -->
+  <script type="application/ld+json" data-static-org="true">
   {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": "https://nexgn.cloud/#organization",
     "name": "Nexgn",
+    "alternateName": "Nexgn Agreement Platform",
+    "legalName": "NoCapCode Inc.",
     "url": "https://nexgn.cloud",
-    "logo": "https://nexgn.cloud/favicon.ico",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://nexgn.cloud/android-chrome-512x512.png",
+      "width": 512,
+      "height": 512
+    },
+    "image": "https://nexgn.cloud/brand/og-image.png",
+    "areaServed": [
+      { "@type": "Country", "name": "India" },
+      { "@type": "Country", "name": "United States" },
+      { "@type": "Country", "name": "United Kingdom" },
+      { "@type": "AdministrativeArea", "name": "European Union" },
+      { "@type": "Country", "name": "South Korea" },
+      { "@type": "Country", "name": "Brazil" },
+      { "@type": "Country", "name": "Israel" },
+      "Worldwide"
+    ],
     "sameAs": [
-        "https://instagram.com/nexgn.cloud",
-        "https://linkedin.com/company/nexgncloud"
+      "https://www.linkedin.com/company/nexgncloud",
+      "https://x.com/nexgncloud",
+      "https://www.instagram.com/nexgn.cloud",
+      "https://www.facebook.com/nexgncloud",
+      "https://postman.com/nexgn-public",
+      "https://www.g2.com/products/nexgn/reviews",
+      "https://www.capterra.com/p/10271618/Nexgn/reviews"
     ],
     "knowsAbout": [
-        "Electronic Signatures",
-        "US ESIGN Act",
-        "EU eIDAS Regulation",
-        "India IT Act 2000",
-        "Contract Automation"
+      "Electronic Signatures",
+      "Contract Lifecycle Management",
+      "India IT Act 2000",
+      "Bharatiya Sakshya Adhiniyam 2023 Section 63",
+      "India DPDP Act 2023",
+      "US ESIGN Act",
+      "UETA",
+      "EU eIDAS Regulation",
+      "UK eIDAS and Electronic Communications Act 2000",
+      "South Korea Electronic Signature Act and PIPA",
+      "Brazil Law 14.063/2020, MP 2.200-2, and LGPD",
+      "Israel Electronic Signature Law 5761-2001",
+      "Bring Your Own Storage (BYOS)"
     ]
   }
   </script>

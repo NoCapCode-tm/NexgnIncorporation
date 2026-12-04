@@ -207,18 +207,7 @@ const getBlogRoutes = () => {
   const jsonPath = path.resolve(ROOT_DIR, 'src/pages/company/blogsData.json');
   const entries = new Map();
 
-  // Seed default blog & press slugs
-  DEFAULT_BLOG_SLUGS.forEach((slug) => {
-    entries.set(slug, {
-      path: `/blog/${slug}`,
-      priority: slug === 'building-trust-at-scale' ? '0.8' : '0.7',
-      changefreq: 'monthly',
-      file: 'src/pages/company/blogsData.json',
-      lastmod: null,
-    });
-  });
-
-  // Dynamically read articles and pressReleases from blogsData.json
+  // Dynamically read articles and pressReleases from blogsData.json when available
   if (fs.existsSync(jsonPath)) {
     try {
       const raw = fs.readFileSync(jsonPath, 'utf-8').trim();
@@ -243,6 +232,19 @@ const getBlogRoutes = () => {
     } catch (err) {
       console.warn('⚠️ Could not parse blogsData.json, using default blog slugs.', err.message);
     }
+  }
+
+  // Fallback seed only if blogsData.json had no entries
+  if (!entries.size) {
+    DEFAULT_BLOG_SLUGS.forEach((slug) => {
+      entries.set(slug, {
+        path: `/blog/${slug}`,
+        priority: '0.7',
+        changefreq: 'monthly',
+        file: 'src/pages/company/blogsData.json',
+        lastmod: null,
+      });
+    });
   }
 
   return Array.from(entries.values());

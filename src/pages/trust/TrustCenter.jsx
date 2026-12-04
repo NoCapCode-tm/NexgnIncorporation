@@ -90,7 +90,7 @@ const PILLAR_GROUPS = [
       {
         key: 'legality',
         title: 'eSignature Legality Guide',
-        desc: 'Compliance mappings for US ESIGN & UETA, EU/UK eIDAS, India IT Act 2000 (Sec. 65B), and UNCITRAL.',
+        desc: 'Compliance mappings for India IT Act & BSA Sec. 63, US ESIGN & UETA, UK/EU eIDAS, South Korea ESA, Brazil Law 14.063, Israel Electronic Signature Law, and UNCITRAL.',
         to: '/trust/legality',
         cta: 'View Legal Frameworks',
       },
@@ -198,7 +198,7 @@ const DEFENSES = [
 const VRA_CHECKS = [
   'Hosted on tier-1 cloud infrastructure certified for ISO 27001, SOC 2 Type II, and PCI-DSS.',
   'Court-admissible Audit Certificates capturing UTC timestamps, IPv4/IPv6, User-Agent, and explicit consent.',
-  'Pre-signed Data Processing Addendum (DPA) coverage for GDPR, UK GDPR, and India DPDP Act requirements.',
+  'Pre-signed Data Processing Addendum (DPA) coverage for GDPR, UK GDPR, India DPDP Act, Brazil LGPD, Korea PIPA, and Israel Privacy Law.',
   'Transparent 30-day advance notification policy before authorizing any new third-party subprocessor.',
 ];
 
@@ -316,28 +316,29 @@ const TrustCenter = () => {
         about: { '@id': ORGANIZATION_ID },
       },
       buildBreadcrumbs(currentLng, [
-        { name: 'Home', url: '/' },
-        { name: 'Trust Center', url: '/trust' },
+        { name: t('nav.home', 'Home'), url: '/' },
+        { name: t('nav.trust', 'Trust Center'), url: '/trust' },
       ]),
       {
         '@type': 'ItemList',
         name: 'Nexgn Trust Center Documentation Pillars',
-        numberOfItems: 6,
+        numberOfItems: 7,
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Security Architecture', url: `https://nexgn.cloud/${currentLng}/trust/security` },
-          { '@type': 'ListItem', position: 2, name: 'eSignature Legality Guide', url: `https://nexgn.cloud/${currentLng}/trust/legality` },
-          { '@type': 'ListItem', position: 3, name: 'Privacy Center', url: `https://nexgn.cloud/${currentLng}/trust/privacy` },
-          { '@type': 'ListItem', position: 4, name: 'Subprocessor Registry', url: `https://nexgn.cloud/${currentLng}/trust/subprocessors` },
-          { '@type': 'ListItem', position: 5, name: 'Vulnerability Disclosure', url: `https://nexgn.cloud/${currentLng}/trust/vulnerability-disclosure` },
-          { '@type': 'ListItem', position: 6, name: 'Sustainability Pledge', url: `https://nexgn.cloud/${currentLng}/sustainability` },
+          { '@type': 'ListItem', position: 1, name: tr('cards.security.title', 'Security Architecture'), url: `https://nexgn.cloud/${currentLng}/trust/security` },
+          { '@type': 'ListItem', position: 2, name: tr('cards.legality.title', 'eSignature Legality Guide'), url: `https://nexgn.cloud/${currentLng}/trust/legality` },
+          { '@type': 'ListItem', position: 3, name: tr('cards.privacy.title', 'Privacy Center'), url: `https://nexgn.cloud/${currentLng}/trust/privacy` },
+          { '@type': 'ListItem', position: 4, name: tr('cards.subprocessors.title', 'Subprocessor Registry'), url: `https://nexgn.cloud/${currentLng}/trust/subprocessors` },
+          { '@type': 'ListItem', position: 5, name: tr('cards.vuln.title', 'Vulnerability Disclosure'), url: `https://nexgn.cloud/${currentLng}/trust/vulnerability-disclosure` },
+          { '@type': 'ListItem', position: 6, name: tr('cards.aiEthics.title', 'AI Ethics & Governance'), url: `https://nexgn.cloud/${currentLng}/trust/ai-ethics` },
+          { '@type': 'ListItem', position: 7, name: tr('cards.sustainability.title', 'Sustainability Pledge'), url: `https://nexgn.cloud/${currentLng}/sustainability` },
         ],
       },
       {
         '@type': 'FAQPage',
-        mainEntity: TRUST_FAQS.map((item) => ({
+        mainEntity: TRUST_FAQS.map((item, idx) => ({
           '@type': 'Question',
-          name: item.q,
-          acceptedAnswer: { '@type': 'Answer', text: item.a },
+          name: tr(`faq.q${idx + 1}`, item.q),
+          acceptedAnswer: { '@type': 'Answer', text: tr(`faq.a${idx + 1}`, item.a) },
         })),
       },
     ],

@@ -13,7 +13,7 @@ const DPA = () => {
   const seoTitle = tr('seo.title', 'Data Processing Addendum (DPA) | Nexgn Legal Hub');
   const seoDescription = tr(
     'seo.description',
-    'Review and download the Nexgn Data Processing Addendum (DPA). Outlining our GDPR, UK GDPR, and India DPDP Act commitments to data security and privacy.'
+    'Download the Nexgn Data Processing Addendum (DPA) covering EU GDPR, UK GDPR, India DPDP Act, Brazil LGPD, South Korea PIPA, and Israel Privacy Law commitments.'
   );
 
   return (
@@ -31,7 +31,7 @@ const DPA = () => {
           <div className={styles.grid}>
             <div className={styles.leftCol}>
               <Reveal delay={0}>
-                <h2 className={styles.headline}>{tr('content.headline', 'EU and Indian Enterprise Clients.')}</h2>
+                <h2 className={styles.headline}>{tr('content.headline', 'Global, EU, UK & Indian Enterprise Clients.')}</h2>
               </Reveal>
             </div>
 
@@ -40,7 +40,7 @@ const DPA = () => {
                 <p className={styles.paragraph}>
                   {tr(
                     'content.p1',
-                    'For customers subject to the General Data Protection Regulation (GDPR), the UK GDPR, or the India Digital Personal Data Protection (DPDP) Act, Nexgn provides a comprehensive Data Processing Addendum. This document outlines our commitments to data security, breach notification timelines, and our lawful basis for international data transfers.'
+                    'For organizations governed by the EU GDPR, UK GDPR, India’s Digital Personal Data Protection (DPDP) Act, South Korea’s PIPA, Brazil’s LGPD, California’s CCPA/CPRA, or Israel’s Privacy Protection Law, Nexgn provides a pre-signed Data Processing Addendum detailing security controls, breach notice obligations, and cross-border transfer safeguards.'
                   )}
                 </p>
               </Reveal>

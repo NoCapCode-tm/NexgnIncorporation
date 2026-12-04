@@ -40,6 +40,11 @@ const TrustOverview = () => {
           'products.trustEvidence.audit.subtitle',
           'Every agreement leaves an irrefutable trail.'
         ),
+        seoTitle: t('products.trustEvidence.audit.seoTitle', 'SHA-256 Tamper-Evident eSignature Audit Trail | Nexgn'),
+        seoDescription: t(
+          'products.trustEvidence.audit.seoDescription',
+          'Capture UTC timestamps, IPv4/IPv6 logs, User-Agent history, and SHA-256 document hashes in court-ready electronic signature audit certificates.'
+        ),
         body: (
           <>
             <ProductSubSection
@@ -103,6 +108,15 @@ const TrustOverview = () => {
         aliases: ['identity', 'signer-identity'],
         navLabel: t('products.trustEvidence.identity.navLabel', 'Signer Identity Assurance'),
         title: t('products.trustEvidence.identity.title', 'Signer Identity Assurance'),
+        subtitle: t(
+          'products.trustEvidence.identity.subtitle',
+          'Match signer verification strength to contract risk.'
+        ),
+        seoTitle: t('products.trustEvidence.identity.seoTitle', 'Signer Identity & OTP Verification Tiers | Nexgn'),
+        seoDescription: t(
+          'products.trustEvidence.identity.seoDescription',
+          'Verify contract signers with email links, SMS/OTP verification, and enterprise identity controls aligned with global electronic signature laws.'
+        ),
         body: (
           <>
             <ProductSubSection
@@ -164,7 +178,7 @@ const TrustOverview = () => {
       title={tr('hero.title', 'Trust & Evidence')}
       lead={tr(
         'hero.lead',
-        'This is for the Enterprise IT buyers, Legal Ops, and Compliance Officers.'
+        'Cryptographic SHA-256 audit trails and tiered signer verification engineered for enterprise IT, legal ops, and compliance teams.'
       )}
       align="center"
       navHeader={tr('nav.header', 'CATEGORIES')}

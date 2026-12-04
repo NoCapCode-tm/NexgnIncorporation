@@ -74,7 +74,7 @@ jobs:
           done
 
           # 2. Key localized shells must exist with real <h1> and NEVER have noindex
-          for page in dist/index.html dist/en.html dist/en/pricing.html dist/en/alternatives.html dist/en/alternatives/docusign.html dist/en/alternatives/signnow.html dist/en/legal/terms.html dist/en/sustainability.html dist/es/legal/terms.html; do
+          for page in dist/index.html dist/en.html dist/en/pricing.html dist/en/alternatives.html dist/en/alternatives/docusign.html dist/en/alternatives/signnow.html dist/en/legal/terms.html dist/en/sustainability.html dist/en/developers.html dist/en/developers/api-reference.html dist/en/trust/legality.html dist/es/pricing.html dist/es/legal/terms.html dist/hi/pricing.html dist/hi/legal/terms.html; do
             test -f "$page" || { echo "MISSING PAGE SHELL: $page"; exit 1; }
             grep -q "<h1" "$page" || { echo "NO <h1 FOUND IN: $page"; exit 1; }
             if grep -qi 'content="noindex' "$page"; then

@@ -84,24 +84,45 @@ const AI_PRACTICES = [
 const FRAMEWORKS = [
   {
     key: 'gdpr',
-    region: 'Europe',
+    region: 'Europe & UK',
     flagCode: 'eu',
-    name: 'GDPR',
-    text: 'Nexgn is designed to support General Data Protection Regulation compliance. We facilitate Data Subject Access Requests (DSARs), support the “Right to be Forgotten,” and provide a standard Data Processing Addendum (DPA) for our EU customers.',
+    name: 'GDPR & UK GDPR',
+    text: 'Nexgn supports EU GDPR and UK GDPR compliance with Data Subject Access Requests (DSARs), erasure workflows, international transfer safeguards, and a pre-signed Data Processing Addendum (DPA).',
   },
   {
     key: 'dpdp',
     region: 'India',
     flagCode: 'in',
     name: 'DPDP Act',
-    text: 'We are aligning our infrastructure with the phased rollout of India’s Digital Personal Data Protection Rules 2025. We prioritize explicit consent mechanisms (like our Signer Consent Overlays) and strict purpose limitation for all collected telemetry.',
+    text: 'Engineered for India’s Digital Personal Data Protection (DPDP) Act and Rules, prioritizing explicit Signer Consent Overlays, strict purpose limitation, and minimal retention telemetry.',
   },
   {
     key: 'ccpa',
-    region: 'California',
+    region: 'United States',
     flagCode: 'us',
-    name: 'CCPA',
-    text: 'We comply with the California Consumer Privacy Act. Nexgn does not sell personal information. California residents can easily exercise their data rights by contacting our privacy team.',
+    name: 'CCPA / CPRA',
+    text: 'Compliant with the California Consumer Privacy Act and state privacy laws. Nexgn never sells or brokers personal data and enables fast deletion and disclosure requests.',
+  },
+  {
+    key: 'pipa',
+    region: 'South Korea',
+    flagCode: 'kr',
+    name: 'PIPA',
+    text: 'Aligned with South Korea’s Personal Information Protection Act (PIPA) through transparent purpose consent, strict access segregation (RBAC), and non-retention AI boundaries.',
+  },
+  {
+    key: 'lgpd',
+    region: 'Brazil',
+    flagCode: 'br',
+    name: 'LGPD',
+    text: 'Supports Brazil’s Lei Geral de Proteção de Dados (Law No. 13.709/2018) by honoring data subject access/correction rights, AES-256-GCM encryption, and customer BYOS ownership.',
+  },
+  {
+    key: 'ppl',
+    region: 'Israel',
+    flagCode: 'il',
+    name: 'Privacy Protection Law',
+    text: 'Structured for Israel’s Privacy Protection Law (5741-1981) and Data Security Regulations through TLS 1.3 transport security, TOTP MFA, and strict minimal telemetry logging.',
   },
 ];
 
@@ -133,6 +154,11 @@ const Privacy = () => {
     'Your agreements are your business. Learn how Nexgn minimizes data collection, never sells your data, never trains AI on your contracts, and supports GDPR, DPDP and CCPA compliance.'
   );
 
+  const seoKeywords = tr(
+    'seo.keywords',
+    'eSignature data privacy, BYOS GDPR UK GDPR, India DPDP Act 2023, US CCPA, South Korea PIPA, Brazil LGPD, Israel Privacy Protection Law, zero training contract AI'
+  );
+
   const pageUrl = `https://nexgn.cloud/${currentLng}/trust/privacy`;
   const schema = {
     '@context': 'https://schema.org',
@@ -149,9 +175,9 @@ const Privacy = () => {
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: `https://nexgn.cloud/${currentLng}` },
-          { '@type': 'ListItem', position: 2, name: 'Trust Center', item: `https://nexgn.cloud/${currentLng}/trust` },
-          { '@type': 'ListItem', position: 3, name: 'Privacy Center', item: pageUrl },
+          { '@type': 'ListItem', position: 1, name: t('nav.home', 'Home'), item: `https://nexgn.cloud/${currentLng}` },
+          { '@type': 'ListItem', position: 2, name: t('nav.trust', 'Trust Center'), item: `https://nexgn.cloud/${currentLng}/trust` },
+          { '@type': 'ListItem', position: 3, name: tr('seo.breadcrumb', 'Privacy Center'), item: pageUrl },
         ],
       },
     ],
@@ -159,7 +185,7 @@ const Privacy = () => {
 
   return (
     <div className={styles.page} ref={rootRef}>
-      <SEOHead title={seoTitle} description={seoDescription} url="/trust/privacy" schema={schema} />
+      <SEOHead title={seoTitle} description={seoDescription} keywords={seoKeywords} url="/trust/privacy" schema={schema} />
 
       {/* ============ 1. HERO ============ */}
       <section className={styles.hero} data-p="hero">
@@ -319,7 +345,7 @@ const Privacy = () => {
             <p className={`${styles.lead} ${styles.leadLight}`} data-p="r">
               {tr(
                 'ai.text',
-                'As Nexgn introduces intelligent features like the AI Agreement Summary and AI Clause Assistant, we understand the hesitation businesses have regarding proprietary data. Our AI principles are non-negotiable:'
+                'As Nexgn provides intelligent features like AI Agreement Summary and AI Template Builder, we uphold strict privacy boundaries for proprietary contracts. Our AI principles are non-negotiable:'
               )}
             </p>
           </header>

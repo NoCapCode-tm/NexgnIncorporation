@@ -2,7 +2,7 @@ import React, { useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FiArrowRight } from 'react-icons/fi';
-import { SEOHead } from '../../components/seo/SEOHead';
+import { SEOHead, buildBreadcrumbs } from '../../components/seo/SEOHead';
 import CtaBanner from '../../components/common/CtaBanner';
 import BlogPostTemplate from '../../components/blog/BlogPostTemplate';
 import useBlogAnimations from '../../hooks/useBlogAnimations';
@@ -71,10 +71,35 @@ const Blog = () => {
     'Insights from our engineering and legal teams on cryptographic document sealing, global eSignature laws, green web architecture, and product releases.'
   );
 
+  const blogUrl = `https://nexgn.cloud/${currentLng}/blog`;
+  const blogSchema = {
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${blogUrl}#webpage`,
+        url: blogUrl,
+        name: `${seoTitle} | Nexgn`,
+        description: seoDescription,
+        inLanguage: currentLng,
+        isPartOf: { '@id': 'https://nexgn.cloud/#website' },
+      },
+      buildBreadcrumbs(currentLng, [
+        { name: t('nav.home', 'Home'), url: '/' },
+        { name: t('nav.blog', 'Blog & Press'), url: '/blog' },
+      ]),
+    ],
+  };
+
   return (
     <div className={styles.page} ref={rootRef}>
       <div className={styles.progress} data-b="progress" aria-hidden="true" />
-      <SEOHead title={seoTitle} description={seoDescription} url="/blog" />
+      <SEOHead
+        title={seoTitle}
+        description={seoDescription}
+        keywords={t('blog.seo.keywords', 'Nexgn engineering blog, eSignature legality insights, AES-256 cryptography, sustainable green web, Google Drive BYOS press')}
+        url="/blog"
+        schema={blogSchema}
+      />
 
       {/* ============ 1. HERO ============ */}
       <section className={styles.hero} data-b="hero">
@@ -221,15 +246,16 @@ const Blog = () => {
             ))}
           </div>
 
-          {filteredPosts.length > 0 && featuredPost && (
+          {activeCategory !== 'View All' && (
             <div className={styles.loadMoreWrapper} data-b="head">
-              <Link
-                to={withLng(`/blog/${featuredPost.slug}`)}
+              <button
+                type="button"
+                onClick={() => setActiveCategory('View All')}
                 className={styles.loadMoreBtn}
                 data-hv="btn"
               >
-                {t('blog.loadMore', 'Load more')}
-              </Link>
+                {t('blog.categories.View All', 'View All Articles')}
+              </button>
             </div>
           )}
         </div>
@@ -286,7 +312,7 @@ const Blog = () => {
       </section>
 
       {/* ============ 6. PRESS RELEASE ============ */}
-      <section className={styles.pressSection}>
+      <section id="press" className={styles.pressSection}>
         <div className={styles.container}>
           <h2 className={styles.subSectionTitle} data-b="head">
             {t('blog.press.title', 'Press Release')}

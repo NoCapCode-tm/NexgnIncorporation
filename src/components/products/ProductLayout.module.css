@@ -1,5 +1,4 @@
-/* Load signature fonts for the Signature Styles preview cards */
-@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allison&family=Herr+Von+Muellerhoff&family=Sacramento&display=swap');
+/* Signature fonts loaded via non-blocking <link> in public/index.html */
 
 /* Shared Product & Solution Hub Layout: responsive from mobile (320px) to 4K (3840px+). */
 

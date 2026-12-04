@@ -1,25 +1,18 @@
 # Nexgn AI: Intelligent Contract Lifecycle Management (CLM)
 
 ## Overview
-Nexgn integrates proprietary Large Language Model (LLM) workflows directly into the agreement process. "Nexgn AI" fundamentally transforms how legal teams draft, review, and execute contracts. By natively embedding intelligence into the CLM pipeline, Nexgn drastically reduces legal review cycles and eliminates signer friction.
+Nexgn embeds opt-in, privacy-preserving Large Language Model (LLM) workflows directly inside the agreement preparation and signing workflow while keeping your private documents isolated from public model training.
 
-## 1. AI Agreement Summary (Combating Contract Fatigue)
-**The Problem:** Signers frequently face "contract fatigue," blindingly signing 40-page PDFs without reading them, leading to downstream legal disputes and compliance failures.
-**The Nexgn AI Solution:** Nexgn AI analyzes the document envelope and generates a plain-language, bulleted executive summary of key terms, financial obligations, and critical dates. 
-*   **Impact:** This summary is presented to the signer *before* execution, ensuring informed consent and reducing time-to-sign metrics by up to 60%.
+## 1. AI Agreement Summary
+**The Problem:** Signers frequently face contract fatigue when asked to sign long, dense multi-page PDFs under time pressure.
+**The Nexgn AI Solution:** Nexgn AI inspects the agreement envelope and generates a structured, plain-language executive summary highlighting payment schedules, termination clauses, liability caps, and key deadlines before execution.
 
 ## 2. AI Template Builder
-**The Problem:** Drafting legal templates from scratch requires expensive external counsel and hours of manual field formatting.
-**The Nexgn AI Solution:** Users input natural language prompts into the Nexgn Workspace (e.g., *"Generate a bilateral NDA for a software development agency based in India, governing intellectual property transfer"*). 
-*   **Impact:** Nexgn AI instantly drafts the document, applies the appropriate legal terminology for the requested jurisdiction (e.g., IT Act 2000 compliance), and automatically maps drag-and-drop signature, text, and date fields to the generated layout.
+**The Problem:** Drafting new HR, SaaS, consulting, or NDA agreements from scratch takes hours of manual document preparation and field formatting.
+**The Nexgn AI Solution:** Workspace creators describe the agreement via natural language prompt (for example, specifying jurisdiction and roles), and Nexgn generates an editable contract draft with structured signature, date, and text fields ready for review.
 
-## 3. AI Clause Assistant (Risk & Anomaly Detection)
-During document preparation, the AI Clause Assistant actively scans the uploaded PDF or DOCX contract for anomalous, predatory, or non-standard clauses. 
-*   **Risk Mitigation:** Flags high-risk indemnification clauses or asymmetrical liability limits.
-*   **Boilerplate Checks:** Highlights missing standard boilerplate (e.g., Severability, Force Majeure, Governing Law).
-*   **Smart Suggestions:** Suggests compliant, alternative phrasing based on modern legal standards.
-
-## 4. Zero-Data-Retention & Privacy Policy
-Nexgn operates on a strict **Zero-Data-Retention** policy for AI processing.
-*   Customer documents, Personally Identifiable Information (PII), and signatures processed through Nexgn AI are **never** used to train foundational AI models. 
-*   All AI endpoints utilize isolated, ephemeral inference containers, ensuring absolute enterprise data sovereignty. Nexgn AI is fully compliant with the EU GDPR and India's Digital Personal Data Protection (DPDP) Act, 2023.
+## 3. Zero-Data-Retention & Global AI Governance
+* **Zero Training Guarantee:** Customer agreements, signer names, PII, and signatures are **never** used to train foundational or shared AI models.
+* **Ephemeral Inference:** AI requests run transiently without persistent cross-tenant learning.
+* **Human Review & Global Privacy:** All drafts require human inspection inside the Document Editor prior to execution, aligned with **EU/UK GDPR**, **India DPDP Act 2023**, **US CCPA**, **South Korea PIPA**, **Brazil LGPD**, and **Israel Privacy Protection Law**.
+* **Admin Opt-Out:** Workspace Admins can disable AI features across their organization at any time.

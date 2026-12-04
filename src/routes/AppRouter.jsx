@@ -94,7 +94,6 @@ const PRODUCT_HUBS = [
     paths: [
       '/products/ai-summary',
       '/products/ai-builder',
-      '/products/ai-clause-assistant', // retired page -> Nexgn AI hub
     ],
   },
   {
@@ -102,7 +101,6 @@ const PRODUCT_HUBS = [
     paths: [
       '/products/audit-trail',
       '/products/identity-assurance',
-      '/products/agreement-verification', // retired page -> Trust & Evidence hub
     ],
   },
   {
@@ -110,8 +108,6 @@ const PRODUCT_HUBS = [
     paths: [
       '/products/workspace',
       '/products/cloud-storage',
-      '/products/roles-permissions', // retired page -> Workspace hub
-      '/products/activity-logs', // retired page -> Workspace hub
     ],
   },
 ];
@@ -179,6 +175,10 @@ const LanguageWrapper = () => {
               <Route path="/products/reminders" element={<Navigate to={`/${lng}/products/workflows`} replace />} />
               <Route path="/products/scheduler" element={<Navigate to={`/${lng}/products/workflows`} replace />} />
               <Route path="/products/storage" element={<Navigate to={`/${lng}/products/cloud-storage`} replace />} />
+              <Route path="/products/ai-clause-assistant" element={<Navigate to={`/${lng}/products/ai-builder`} replace />} />
+              <Route path="/products/agreement-verification" element={<Navigate to={`/${lng}/products/audit-trail`} replace />} />
+              <Route path="/products/roles-permissions" element={<Navigate to={`/${lng}/products/workspace`} replace />} />
+              <Route path="/products/activity-logs" element={<Navigate to={`/${lng}/products/workspace`} replace />} />
 
               {/* Solutions Routes: one hub per group, each serving 3 section URLs */}
               {['hr', 'sales', 'legal'].map((slug) => (

@@ -1,10 +1,16 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
+import { useLocation, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 const BASE_URL = 'https://nexgn.cloud';
 const DEFAULT_IMAGE = `${BASE_URL}/brand/og-image.png`;
 const SUPPORTED_LANGS = ['en', 'es', 'hi'];
+const OG_LOCALES = {
+  en: 'en_US',
+  es: 'es_ES',
+  hi: 'hi_IN',
+};
 
 const getDynamicOgImageUrl = (pathname = '/') => {
   const clean = String(pathname || '/').replace(/\/+$/, '') || '/';
@@ -30,13 +36,16 @@ export const buildOrganizationNode = () => ({
   },
   image: DEFAULT_IMAGE,
   description:
-    'Enterprise-grade electronic signature and Contract Lifecycle Management (CLM) platform engineered with AES-256 encryption, SHA-256 tamper-evident sealing, and Bring Your Own Storage (BYOS).',
+    'Global electronic signature and Contract Lifecycle Management (CLM) platform engineered with AES-256 encryption, SHA-256 tamper-evident sealing, and Bring Your Own Storage (BYOS) for teams in India, the US, UK, EU, South Korea, Brazil, Israel, and worldwide.',
   foundingDate: '2026',
   areaServed: [
     { '@type': 'Country', name: 'India' },
     { '@type': 'Country', name: 'United States' },
-    { '@type': 'AdministrativeArea', name: 'European Union' },
     { '@type': 'Country', name: 'United Kingdom' },
+    { '@type': 'AdministrativeArea', name: 'European Union' },
+    { '@type': 'Country', name: 'South Korea' },
+    { '@type': 'Country', name: 'Brazil' },
+    { '@type': 'Country', name: 'Israel' },
     'Worldwide',
   ],
   address: [
@@ -81,6 +90,11 @@ export const buildOrganizationNode = () => ({
     'https://www.instagram.com/nexgn.cloud',
     'https://www.facebook.com/nexgncloud',
     'https://postman.com/nexgn-public',
+    'https://www.g2.com/products/nexgn/reviews',
+    'https://www.capterra.com/p/10271618/Nexgn/reviews',
+    'https://www.saashub.com/nexgn-alternatives',
+    'https://www.f6s.com/software/nexgn',
+    'https://devhunt.org/tool/nexgn',
     'https://fazier.com/launches/nexgn.cloud',
     'https://startupfa.me/s/nexgn',
   ],
@@ -89,9 +103,20 @@ export const buildOrganizationNode = () => ({
     'Contract Lifecycle Management',
     'Information Technology Act 2000',
     'Indian Evidence Act Section 65B',
+    'Bharatiya Sakshya Adhiniyam 2023 Section 63',
+    'India DPDP Act 2023',
     'US ESIGN Act',
     'UETA',
+    'CCPA Privacy Framework',
     'EU eIDAS Regulation',
+    'UK eIDAS and Electronic Communications Act 2000',
+    'UK GDPR',
+    'South Korea Electronic Signature Act',
+    'South Korea PIPA',
+    'Brazil Law 14.063/2020 and MP 2.200-2',
+    'ICP-Brasil and LGPD',
+    'Israel Electronic Signature Law 5761-2001',
+    'Israel Privacy Protection Law',
     'AES-256 Encryption',
     'SHA-256 Cryptographic Hashing',
     'Bring Your Own Storage (BYOS)',
@@ -130,6 +155,7 @@ export const buildBreadcrumbs = (lng = 'en', items = []) => ({
 export const SEOHead = ({
   title,
   description = '',
+  keywords = '',
   url = '/',
   image = null,
   preloadImage = null,
@@ -139,17 +165,19 @@ export const SEOHead = ({
   schema = null,
 }) => {
   const { i18n } = useTranslation();
-  const rawLang = i18n.resolvedLanguage || i18n.language || 'en';
+  const params = useParams();
+  const location = useLocation();
+  const rawLang = params?.lng || i18n.resolvedLanguage || i18n.language || 'en';
   const currentLang = SUPPORTED_LANGS.includes(rawLang) ? rawLang : 'en';
 
   const cleanUrl = !url || url === '/' ? '' : url.startsWith('/') ? url : `/${url}`;
-  const routePath = `/${currentLang}${cleanUrl}`;
+  const routePath = noindex ? location.pathname || `/${currentLang}` : `/${currentLang}${cleanUrl}`;
   const canonicalUrl = `${BASE_URL}${routePath}`;
-  const resolvedImage = image || getDynamicOgImageUrl(routePath);
+  const resolvedImage = image || (noindex ? DEFAULT_IMAGE : getDynamicOgImageUrl(routePath));
 
   const SITE_NAME = 'Nexgn';
   const fullTitle = !title
-    ? 'Nexgn | The Modern Agreement Platform'
+    ? 'Nexgn | Global eSignature & Agreement Platform'
     : title.trim().toLowerCase().includes(SITE_NAME.toLowerCase())
       ? title.trim()
       : `${title.trim()} | ${SITE_NAME}`;
@@ -199,21 +227,28 @@ export const SEOHead = ({
     <Helmet>
       <html lang={currentLang} />
       <title>{fullTitle}</title>
+      <meta name="title" content={fullTitle} />
       <meta name="description" content={description} />
+      {keywords && <meta name="keywords" content={keywords} />}
       <meta name="robots" content={robotsContent} />
-      <link rel="canonical" href={canonicalUrl} />
+      {!noindex && <link rel="canonical" href={canonicalUrl} />}
       {preloadImage && (
         <link rel="preload" as="image" href={preloadImage} type="image/webp" fetchpriority="high" />
       )}
 
-      <link rel="alternate" hrefLang="en" href={`${BASE_URL}/en${cleanUrl}`} />
-      <link rel="alternate" hrefLang="es" href={`${BASE_URL}/es${cleanUrl}`} />
-      <link rel="alternate" hrefLang="hi" href={`${BASE_URL}/hi${cleanUrl}`} />
-      <link rel="alternate" hrefLang="x-default" href={`${BASE_URL}/en${cleanUrl}`} />
+      {!noindex && <link rel="alternate" hrefLang="en" href={`${BASE_URL}/en${cleanUrl}`} />}
+      {!noindex && <link rel="alternate" hrefLang="es" href={`${BASE_URL}/es${cleanUrl}`} />}
+      {!noindex && <link rel="alternate" hrefLang="hi" href={`${BASE_URL}/hi${cleanUrl}`} />}
+      {!noindex && <link rel="alternate" hrefLang="x-default" href={`${BASE_URL}/en${cleanUrl}`} />}
 
       <meta property="og:type" content={type} />
       <meta property="og:site_name" content="Nexgn" />
-      <meta property="og:locale" content={currentLang === 'hi' ? 'hi_IN' : currentLang === 'es' ? 'es_ES' : 'en_US'} />
+      <meta property="og:locale" content={OG_LOCALES[currentLang] || 'en_US'} />
+      {Object.entries(OG_LOCALES)
+        .filter(([code]) => code !== currentLang)
+        .map(([, loc]) => (
+          <meta key={loc} property="og:locale:alternate" content={loc} />
+        ))}
       <meta property="og:url" content={canonicalUrl} />
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />

@@ -1,28 +1,23 @@
 # Nexgn Pricing, Total Cost of Ownership (TCO), and ROI Analysis
 
 ## Executive Summary
-Legacy eSignature providers (DocuSign, Adobe Sign) rely on an outdated "envelope quota" pricing model that punishes business growth through hidden overage fees. Nexgn disrupts the CLM market by introducing an **Unlimited Envelope** architecture for businesses, driving Total Cost of Ownership (TCO) down by an average of 75% for scaling enterprises.
+Legacy eSignature providers (DocuSign, Adobe Sign) rely on envelope quotas and per-user enterprise upsells that penalize team growth through steep overage charges. Nexgn offers predictable flat-rate plans in **USD and INR**, including **Unlimited Envelopes** on the Business tier, driving substantial TCO reductions for scaling teams.
 
-## 1. The Flaw of Legacy Pricing (The Envelope Tax)
-Traditional platforms lock businesses into artificial limits (e.g., 100 envelopes per user, per year). 
-- If a 10-person sales team executes 1,500 contracts, they exceed their 1,000 envelope quota. 
-- The legacy provider then triggers "overage fees," charging steep premiums (often $3 to $5 per additional envelope) or forcing the company into a sudden, expensive enterprise contract renegotiation mid-year.
+## 1. The Flaw of Legacy Pricing (Envelope Quotas)
+Traditional vendors lock organizations into restrictive annual caps (e.g., 100 envelopes per user per year). Exceeding quotas triggers per-envelope overages ($3–$5+ per document) or forced contract upgrades.
 
-## 2. Nexgn's Disruptive Model: Unlimited Volume
-Nexgn aligns its success with the customer's growth. 
-* **The Business Tier** completely removes envelope caps. Organizations pay a predictable, flat monthly or annual fee and can process 10 or 10,000 agreements without incurring a single overage penalty.
-* This model is specifically engineered for high-velocity environments: HR departments handling mass onboarding, Real Estate brokerages, and B2B SaaS sales teams.
+## 2. Nexgn's Transparent Pricing Plans (Monthly Billing; Save 20% Annually)
 
-## 3. Tier Breakdown & Feature Mapping
+| Subscription Tier | Monthly Price | Monthly Envelopes | Team Seats | Included Storage & Core Capabilities |
+| :--- | :--- | :--- | :--- | :--- |
+| **Free** | **$0 / mo** (`₹0`) | 19 Envelopes / mo | 1 Seat | AES-256-GCM encryption, SHA-256 sealing, zero signer accounts |
+| **Starter** | **$9 / mo** (`₹900 / mo`) | 49 Envelopes / mo | Up to 5 Seats | Automated reminders, multi-signer routing, reusable templates, 10 GB vault or Google Drive BYOS |
+| **Business** | **$19 / mo** (`₹1,900 / mo`) | **UNLIMITED** | Up to 15 Seats | Unlimited volume, granular RBAC, Nexgn AI tools, 50 GB vault or Google Drive BYOS, REST API & HMAC webhooks |
 
-| Subscription Tier | Monthly Limit | Ideal Profile | Core Capabilities |
-| :--- | :--- | :--- | :--- |
-| **Free** | 19 Envelopes / mo | Individuals | AES-256 Encryption, SHA-256 Sealing, Zero Signer Accounts |
-| **Starter** | 49 Envelopes / mo | SMBs & Agencies | Automated Reminders, Multi-Signer Routing, Reusable Templates |
-| **Business** | **UNLIMITED** | Enterprises | Unlimited Volume, Advanced RBAC, Google Drive Sync, API Access |
+*(Enterprise custom SLA & volume plans available via sales.)*
 
-## 4. TCO & ROI Calculation (Nexgn vs DocuSign)
-When analyzing Total Cost of Ownership against legacy providers:
-1. **Overage Elimination:** Nexgn reduces variable cost risk to zero. CFOs can budget exactly for annual eSignature spend without variance.
-2. **Consolidation:** Because Nexgn includes advanced features (RBAC, API, Storage Sync, Nexgn AI) in its standard Business tier, companies do not need to purchase modular "add-ons" typical of legacy providers.
-3. **No Viewer Licenses:** Signers never pay a fee and are never forced to create an account, eliminating friction and accelerating the sales cycle (time-to-revenue).
+## 3. TCO & ROI Highlights
+1. **Zero Overage Penalties on Business:** Budget predictably for 10 or 10,000 agreements per month.
+2. **All-in-One Consolidation:** RBAC, REST API access, HMAC webhooks, Google Drive BYOS, and opt-in Nexgn AI are included in Business ($19/mo or ₹1,900/mo) rather than sold as expensive modular add-ons.
+3. **Zero Signer Friction:** Recipients never pay fees or create accounts to sign documents.
+4. **Native India GST & USD Billing:** Transparent Razorpay INR invoicing with CGST/SGST or IGST breakdown alongside global USD cards.

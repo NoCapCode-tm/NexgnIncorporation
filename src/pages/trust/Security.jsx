@@ -199,7 +199,7 @@ const Security = () => {
   const seoTitle = tr('seo.title', 'Security & Data Protection');
   const seoDescription = tr(
     'seo.description',
-    'Enterprise-grade eSignature security: bring-your-own-storage privacy, AES-256 and TLS 1.2 encryption, zero-trust access, SHA-256 tamper-evident hashing and court-admissible audit certificates.'
+    'Enterprise-grade eSignature security: bring-your-own-storage privacy, AES-256-GCM and TLS 1.3 encryption, zero-trust access, SHA-256 tamper-evident hashing, and court-admissible audit certificates.'
   );
 
   // Structured data: page + breadcrumb trail (url must match the SEOHead `url` prop)
@@ -218,9 +218,9 @@ const Security = () => {
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: `https://nexgn.cloud/${currentLng}` },
-          { '@type': 'ListItem', position: 2, name: 'Trust Center', item: `https://nexgn.cloud/${currentLng}/trust` },
-          { '@type': 'ListItem', position: 3, name: 'Security', item: `https://nexgn.cloud/${currentLng}/trust/security` },
+          { '@type': 'ListItem', position: 1, name: t('nav.home', 'Home'), item: `https://nexgn.cloud/${currentLng}` },
+          { '@type': 'ListItem', position: 2, name: t('nav.trust', 'Trust Center'), item: `https://nexgn.cloud/${currentLng}/trust` },
+          { '@type': 'ListItem', position: 3, name: tr('seo.breadcrumb', 'Security'), item: `https://nexgn.cloud/${currentLng}/trust/security` },
         ],
       },
     ],

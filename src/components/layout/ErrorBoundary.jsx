@@ -87,21 +87,23 @@ const ErrorFallback = ({ stale, reference, timestamp, onRetry }) => {
 
   const handlePrimary = stale ? () => window.location.reload() : onRetry;
 
+  const errT = (key, fallback) => t(`errorBoundary.${key}`, t(`errorBoundary.errorBoundary.${key}`, fallback));
+
   return (
     <section className={styles.wrap} role="alert" aria-labelledby="nx-error-title">
       <div className={styles.inner}>
         <div className={styles.content}>
           <h1 id="nx-error-title" ref={headingRef} tabIndex={-1} className={styles.title}>
-            {t(`errorBoundary.${kind}.title`, copy.title)}
+            {errT(`${kind}.title`, copy.title)}
           </h1>
-          <p className={styles.body}>{t(`errorBoundary.${kind}.body`, copy.body)}</p>
+          <p className={styles.body}>{errT(`${kind}.body`, copy.body)}</p>
 
           <div className={styles.actions}>
             <button type="button" className={styles.primary} onClick={handlePrimary}>
-              {t(`errorBoundary.${kind}.primary`, copy.primary)}
+              {errT(`${kind}.primary`, copy.primary)}
             </button>
             <a className={styles.secondary} href={prefix}>
-              {t('errorBoundary.home', COPY.home)}
+              {errT('home', COPY.home)}
             </a>
           </div>
 
@@ -109,13 +111,13 @@ const ErrorFallback = ({ stale, reference, timestamp, onRetry }) => {
             <>
               <dl className={styles.meta}>
                 <div>
-                  <dt>{t('errorBoundary.reference', COPY.reference)}</dt>
+                  <dt>{errT('reference', COPY.reference)}</dt>
                   <dd>
                     <code>{reference}</code>
                   </dd>
                 </div>
                 <div>
-                  <dt>{t('errorBoundary.time', COPY.time)}</dt>
+                  <dt>{errT('time', COPY.time)}</dt>
                   <dd>
                     <time dateTime={timestamp}>{formatUtc(timestamp)}</time>
                   </dd>
@@ -123,11 +125,11 @@ const ErrorFallback = ({ stale, reference, timestamp, onRetry }) => {
               </dl>
 
               <p className={styles.support}>
-                <span>{t('errorBoundary.support', COPY.support)}</span>
-                <a href={`mailto:${SUPPORT_EMAIL}`}>{t('errorBoundary.contact', COPY.contact)}</a>
-                <a href={`${prefix}/help`}>{t('errorBoundary.helpCenter', COPY.helpCenter)}</a>
+                <span>{errT('support', COPY.support)}</span>
+                <a href={`mailto:${SUPPORT_EMAIL}`}>{errT('contact', COPY.contact)}</a>
+                <a href={`${prefix}/help`}>{errT('helpCenter', COPY.helpCenter)}</a>
                 <a href={STATUS_URL} target="_blank" rel="noopener noreferrer">
-                  {t('errorBoundary.status', COPY.status)}
+                  {errT('status', COPY.status)}
                 </a>
               </p>
             </>

@@ -52,6 +52,11 @@ const TeamsOverview = () => {
         navLabel: t(`${k}.hr.navLabel`, 'HR'),
         title: t(`${k}.hr.title`, 'HR'),
         subtitle: t(`${k}.hr.subtitle`, 'Onboard people, not paperwork.'),
+        seoTitle: t(`${k}.hr.seoTitle`, 'eSignature Software for HR Onboarding Teams | Nexgn'),
+        seoDescription: t(
+          `${k}.hr.seoDescription`,
+          'Accelerate employee onboarding with reusable HR offer letter, NDA, and policy templates stored directly in your Drive folder.'
+        ),
         body: (
           <>
             <ProductSubSection title={t(`${k}.hr.problem.title`, 'The Problem & Solution')}>
@@ -81,6 +86,11 @@ const TeamsOverview = () => {
         navLabel: t(`${k}.sales.navLabel`, 'Sales'),
         title: t(`${k}.sales.title`, 'Sales'),
         subtitle: t(`${k}.sales.subtitle`, 'Close deals while the customer is still excited.'),
+        seoTitle: t(`${k}.sales.seoTitle`, 'eSignature Software for Sales & Deal Closing | Nexgn'),
+        seoDescription: t(
+          `${k}.sales.seoDescription`,
+          'Send mobile-ready quotes, MSAs, and enterprise order forms in seconds with real-time signing notifications and automated reminders.'
+        ),
         body: (
           <>
             <ProductSubSection title={t(`${k}.sales.problem.title`, 'The Problem & Solution')}>
@@ -114,6 +124,11 @@ const TeamsOverview = () => {
         navLabel: t(`${k}.legal.navLabel`, 'Legal'),
         title: t(`${k}.legal.title`, 'Legal'),
         subtitle: t(`${k}.legal.subtitle`, 'Contracts you can defend.'),
+        seoTitle: t(`${k}.legal.seoTitle`, 'Defensible eSignatures for Legal Compliance Teams | Nexgn'),
+        seoDescription: t(
+          `${k}.legal.seoDescription`,
+          'Equip legal ops teams with SHA-256 sealed PDFs, tamper-evident audit logs, RBAC roles, and global eSignature enforceability.'
+        ),
         body: (
           <>
             <ProductSubSection title={t(`${k}.legal.evidence.title`, 'Evidence Deep Dive')}>

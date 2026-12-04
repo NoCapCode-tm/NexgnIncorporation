@@ -7,7 +7,6 @@ import useVulnDisclosureAnimations from '../../hooks/useVulnDisclosureAnimations
 import styles from './VulnDisclosure.module.css';
 
 const SECURITY_EMAIL = 'security@nexgn.cloud';
-const PGP_KEY_URL = '/pgp.txt'; // already in public/
 const LANGS = ['en', 'es', 'hi'];
 
 const imageContext = require.context('../../assets/trust', false, /\.(png|jpe?g|webp|avif|svg)$/i);
@@ -124,9 +123,9 @@ const VulnDisclosure = () => {
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: `https://nexgn.cloud/${currentLng}` },
-          { '@type': 'ListItem', position: 2, name: 'Trust Center', item: `https://nexgn.cloud/${currentLng}/trust` },
-          { '@type': 'ListItem', position: 3, name: 'Vulnerability Disclosure', item: pageUrl },
+          { '@type': 'ListItem', position: 1, name: t('nav.home', 'Home'), item: `https://nexgn.cloud/${currentLng}` },
+          { '@type': 'ListItem', position: 2, name: t('nav.trust', 'Trust Center'), item: `https://nexgn.cloud/${currentLng}/trust` },
+          { '@type': 'ListItem', position: 3, name: tr('seo.breadcrumb', 'Vulnerability Disclosure'), item: pageUrl },
         ],
       },
     ],
@@ -171,8 +170,12 @@ const VulnDisclosure = () => {
               >
                 {tr('hero.report', 'Report a Vulnerability')}
               </a>
-              <a href={PGP_KEY_URL} className={styles.btnGlass} download data-hv="outline">
-                {tr('hero.pgp', 'Download PGP Key')}
+              <a
+                href={`mailto:${SECURITY_EMAIL}?subject=${encodeURIComponent('Encrypted disclosure key request')}`}
+                className={styles.btnGlass}
+                data-hv="outline"
+              >
+                {tr('hero.requestPgp', 'Contact Security Team')}
               </a>
             </div>
           </div>
@@ -314,7 +317,7 @@ const VulnDisclosure = () => {
               {'. '}
               {tr(
                 'submit.text2',
-                'If you are sharing sensitive Proof of Concept (PoC) code, please encrypt your email using our public PGP key.'
+                'If you are sharing sensitive Proof of Concept (PoC) code, email us first to coordinate an encrypted transfer channel before sending exploit payloads.'
               )}
             </p>
           </header>

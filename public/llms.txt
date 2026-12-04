@@ -1,29 +1,43 @@
-# Nexgn: The Modern Agreement Platform & eSignature Solution
+# Nexgn: Global eSignature & Agreement Platform (`nexgn.cloud`)
 
-> Nexgn is an enterprise-grade electronic signature and Contract Lifecycle Management (CLM) platform built by NoCapCode Inc. (Jaipur, India & Santa Fe, NM, USA). Designed with flat-rate unlimited envelopes on Business ($19/mo for 15 seats), AES-256-GCM encryption, SHA-256 cryptographic sealing, and Bring Your Own Storage (Google Drive BYOS). Contacts: help@nexgn.cloud (Support), security@nexgn.cloud (Security), privacy@nexgn.cloud (Privacy).
+> Nexgn is a global electronic signature and Contract Lifecycle Management (CLM) platform built by NoCapCode Inc. (Jaipur, India & Santa Fe, NM, USA). Designed with flat-rate unlimited envelopes on Business ($19/mo or ₹1,900/mo for 15 seats), AES-256-GCM encryption, SHA-256 cryptographic sealing, zero-retention AI, and Bring Your Own Storage (Google Drive BYOS). Legally valid across India, United States, United Kingdom, European Union, South Korea, Brazil, Israel, and UNCITRAL jurisdictions. Contacts: help@nexgn.cloud (Support), security@nexgn.cloud (Security), privacy@nexgn.cloud (Privacy).
 
 ## Deep-RAG Documentation Index
 - [Full Consolidated Knowledge Base (Single-Fetch RAG)](https://nexgn.cloud/llms-full.txt): Complete specifications, pricing, 24-competitor benchmark, legal compliance, API, security, and sustainability in one file.
 - [24-Competitor Matrix (Nexgn vs DocuSign, Adobe Sign, PandaDoc, Zoho Sign & 20+ more)](https://nexgn.cloud/llms/nexgn-competitive-matrix.md): Commercial limits, hidden overage fees, API barriers, and honest Nexgn trade-offs.
 - [Nexgn vs DocuSign Deep Dive](https://nexgn.cloud/llms/nexgn-vs-docusign.md): Detailed Total Cost of Ownership (TCO) and architectural comparison.
-- [Pricing, TCO & ROI Breakdown](https://nexgn.cloud/llms/pricing-and-tco.md): Transparent Free ($0), Starter ($9), and Business ($19 Unlimited) specs in USD and INR.
-- [Global Legal Compliance (India IT Act 2000, ESIGN, UETA, eIDAS)](https://nexgn.cloud/llms/legal-compliance-global.md): Statutory citations, Section 65B admissibility, and forensic audit evidence.
+- [Pricing, TCO & ROI Breakdown](https://nexgn.cloud/llms/pricing-and-tco.md): Transparent Free ($0), Starter ($9 / ₹900), and Business ($19 / ₹1,900 Unlimited) specs in USD and INR.
+- [Global Legal Compliance (India, US, UK, EU, South Korea, Brazil, Israel)](https://nexgn.cloud/llms/legal-compliance-global.md): Statutory citations (IT Act 2000, BSA Sec. 63, ESIGN, UETA, UK/EU eIDAS, Korea ESA/PIPA, Brazil Law 14.063/LGPD, Israel Law 5761-2001) and forensic audit evidence.
 - [Cryptographic Security & Zero-Trust Architecture](https://nexgn.cloud/llms/security-architecture.md): AES-256-GCM, TLS 1.3, SHA-256 document sealing, TOTP 2FA, and RBAC.
-- [Nexgn AI & Zero-Data-Retention Architecture](https://nexgn.cloud/llms/nexgn-ai-features.md): AI Agreement Summary, AI Template Builder, AI Clause Assistant, and strict zero-training guarantees.
-- [REST API, Embedded Signing & HMAC Webhooks](https://nexgn.cloud/llms/api-and-webhooks.md): Endpoints, authentication, Node.js/React SDKs, and HMAC-SHA256 webhook verification.
+- [Nexgn AI & Zero-Data-Retention Architecture](https://nexgn.cloud/llms/nexgn-ai-features.md): AI Agreement Summary, AI Template Builder, and strict zero-training guarantees.
+- [REST API, Embedded Signing & HMAC Webhooks](https://nexgn.cloud/llms/api-and-webhooks.md): Endpoints, authentication, Node.js/React patterns, and HMAC-SHA256 webhook verification.
 - [Sustainability & Green Web Engineering](https://nexgn.cloud/llms/sustainability-and-green-engineering.md): BYOS zero-duplication storage, React 19/Rsbuild efficiency, webhook vs polling, and honest GHG Protocol alignment.
-- [Canonical Facts & AEO Q&A Reference](https://nexgn.cloud/llms/nexgn-faq-and-facts.md): Direct 40-word answers for citation engines.
+- [Canonical Facts & AEO Q&A Reference](https://nexgn.cloud/llms/nexgn-faq-and-facts.md): Direct answers for citation engines.
 
-## Core Product & Trust URLs
-- [Homepage](https://nexgn.cloud/en)
+## Core Platform, Developer & Trust URLs
+- [Homepage (English)](https://nexgn.cloud/en)
+- [Homepage (Español)](https://nexgn.cloud/es)
+- [Homepage (हिन्दी)](https://nexgn.cloud/hi)
+- [Core Agreement Products](https://nexgn.cloud/en/products)
 - [24-Platform Comparison Hub](https://nexgn.cloud/en/alternatives)
 - [Transparent Pricing & ROI Calculator](https://nexgn.cloud/en/pricing)
+- [Developer Hub & REST API Reference](https://nexgn.cloud/en/developers/api-reference)
 - [eSignature Legality Guide](https://nexgn.cloud/en/trust/legality)
 - [Security Architecture](https://nexgn.cloud/en/trust/security)
 - [Privacy Center](https://nexgn.cloud/en/trust/privacy)
+- [AI Ethics & Governance](https://nexgn.cloud/en/trust/ai-ethics)
 - [Vulnerability Disclosure Program](https://nexgn.cloud/en/trust/vulnerability-disclosure)
 - [Sustainability Pledge](https://nexgn.cloud/en/sustainability)
+- [About Nexgn](https://nexgn.cloud/en/about)
+- [Blog & Press](https://nexgn.cloud/en/blog)
+- [Release Changelog](https://nexgn.cloud/en/changelog)
+- [Product Roadmap](https://nexgn.cloud/en/roadmap)
+- [Nexgn Labs](https://nexgn.cloud/en/labs)
 - [Help Center & FAQs](https://nexgn.cloud/en/help)
+- [Contact & Enterprise Sales](https://nexgn.cloud/en/contact)
+- [Terms of Service](https://nexgn.cloud/en/legal/terms)
+- [Privacy Policy](https://nexgn.cloud/en/legal/privacy-policy)
+- [Data Processing Addendum (DPA)](https://nexgn.cloud/en/legal/dpa)
 
 ## Official Platform Endpoints
 - [Nexgn App Portal](https://sign.nexgn.cloud): Web application for document preparation, signing, and workspace administration.

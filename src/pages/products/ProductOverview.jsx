@@ -55,6 +55,11 @@ const ProductOverview = () => {
           'products.core.esignature.subtitle',
           'Sign agreements in minutes, not days.'
         ),
+        seoTitle: t('products.core.esignature.seoTitle', 'Online eSignature Platform | Legally Binding | Nexgn'),
+        seoDescription: t(
+          'products.core.esignature.seoDescription',
+          'Execute legally binding electronic signatures compliant across India, US, UK, EU, South Korea, Brazil, and Israel with SHA-256 audit seals.'
+        ),
         body: (
           <>
             <ProductText>
@@ -166,6 +171,11 @@ const ProductOverview = () => {
           'products.core.editor.subtitle',
           'Turn any PDF into an interactive agreement.'
         ),
+        seoTitle: t('products.core.editor.seoTitle', 'Interactive PDF Document Editor & Field Grid | Nexgn'),
+        seoDescription: t(
+          'products.core.editor.seoDescription',
+          'Prepare interactive PDF contracts with drag-and-drop signatures, dates, initials, checkboxes, and multi-signer assignments at precision scale.'
+        ),
         body: (
           <>
             <ProductSubSection title={t('products.core.editor.widgets.title', 'Widget Grid')}>
@@ -221,6 +231,11 @@ const ProductOverview = () => {
         navLabel: t('products.core.templates.navLabel', 'Templates'),
         title: t('products.core.templates.title', 'Templates'),
         subtitle: t('products.core.templates.subtitle', 'Build once. Send a thousand times.'),
+        seoTitle: t('products.core.templates.seoTitle', 'Reusable Contract & Agreement Templates | Nexgn'),
+        seoDescription: t(
+          'products.core.templates.seoDescription',
+          'Standardize NDAs, MSAs, offer letters, and client agreements with reusable contract templates, preset signer roles, and instant duplication.'
+        ),
         body: (
           <>
             <ProductSubSection
@@ -305,6 +320,11 @@ const ProductOverview = () => {
         subtitle: t(
           'products.core.workflows.subtitle',
           'Put your contract lifecycle on autopilot.'
+        ),
+        seoTitle: t('products.core.workflows.seoTitle', 'Agreement Workflows, Routing & Scheduler | Nexgn'),
+        seoDescription: t(
+          'products.core.workflows.seoDescription',
+          'Automate multi-signer sequential routing, timezone-aware send scheduling, smart follow-up reminders, and expiration controls in Nexgn.'
         ),
         body: (
           <>

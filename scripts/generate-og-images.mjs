@@ -14,7 +14,7 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 
-const SITE = 'https://nexgn.cloud';
+const SITE = (process.env.SITE_URL || 'https://nexgn.cloud').replace(/\/+$/, '');
 const WIDTH = 1200;
 const HEIGHT = 630;
 const COMBINING_MARKS = /[\u0300-\u036f\u0900-\u0903\u093a-\u094f\u0951-\u0957\u0962-\u0963]/g;
@@ -83,6 +83,11 @@ const ROUTE_EYEBROWS = {
   help: { en: 'Help Center', es: 'Centro de Ayuda', hi: 'सहायता केंद्र' },
   contact: { en: 'Contact & Sales', es: 'Contacto y Ventas', hi: 'संपर्क और बिक्री' },
   about: { en: 'About Nexgn', es: 'Sobre Nexgn', hi: 'Nexgn के बारे में' },
+  changelog: { en: 'Changelog', es: 'Historial de Cambios', hi: 'चेंजलॉग' },
+  roadmap: { en: 'Product Roadmap', es: 'Hoja de Ruta', hi: 'उत्पाद रोडमैप' },
+  labs: { en: 'Nexgn Labs', es: 'Nexgn Labs', hi: 'Nexgn लैब्स' },
+  careers: { en: 'Careers', es: 'Carreras', hi: 'करियर' },
+  partners: { en: 'Partner Program', es: 'Programa de Socios', hi: 'पार्टनर प्रोग्राम' },
 };
 
 export const getRouteEyebrow = (pathname) => {

@@ -1,9 +1,9 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FiSearch, FiChevronDown, FiPlus, FiMinus, FiX } from 'react-icons/fi';
 import { HiOutlineSparkles } from 'react-icons/hi2';
-import { SEOHead } from '../../components/seo/SEOHead';
+import { SEOHead, buildBreadcrumbs } from '../../components/seo/SEOHead';
 import useHelpCenterAnimations from '../../hooks/useHelpCenterAnimations';
 import styles from './HelpCenter.module.css';
 
@@ -162,7 +162,7 @@ const HELP_CATEGORIES = [
       {
         id: 'sc-r4',
         q: 'How do I report a security vulnerability?',
-        a: 'Nexgn maintains a Vulnerability Disclosure Program. Ethical hackers can report issues to our security team (with PGP encryption support) to help us continually secure the platform.',
+        a: 'Nexgn maintains a Vulnerability Disclosure Program. Ethical hackers can report issues directly to our security team at security@nexgn.cloud with Safe Harbor protection.',
       },
     ],
   },
@@ -175,7 +175,7 @@ const HELP_CATEGORIES = [
       {
         id: 'ab-f1',
         q: 'What are the envelope limits on the Free and Starter plans?',
-        a: 'The Free tier allows for up to 19 envelopes per month. The Starter tier (₹900/month billed annually) allows for up to 49 envelopes per month.',
+        a: 'The Free tier ($0/₹0) includes up to 19 envelopes per month. The Starter tier ($9 or ₹900/month billed monthly; save 20% with annual billing) allows up to 49 envelopes per month.',
       },
       {
         id: 'ab-f2',
@@ -398,11 +398,19 @@ const LANGS = ['en', 'es', 'hi'];
 const HelpCenter = () => {
   const { t } = useTranslation();
   const { lng } = useParams();
+  const [searchParams] = useSearchParams();
   const currentLng = LANGS.includes(lng) ? lng : 'en';
   const withLng = (p) => `/${currentLng}${p.startsWith('/') ? p : `/${p}`}`;
   const tr = (key, fallback) => t(`helpCenter.${key}`, fallback);
 
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(() => searchParams.get('q') || '');
+
+  useEffect(() => {
+    const qParam = searchParams.get('q');
+    if (typeof qParam === 'string' && qParam !== searchQuery) {
+      setSearchQuery(qParam);
+    }
+  }, [searchParams]);
   const [activeCategory, setActiveCategory] = useState(HELP_CATEGORIES[0].id);
   const [openCategories, setOpenCategories] = useState(() => ({
     [HELP_CATEGORIES[0].id]: true,
@@ -541,24 +549,48 @@ const HelpCenter = () => {
     'Search the Nexgn Help Center for answers on document preparation, frictionless e-signatures, ESIGN/eIDAS/IT Act compliance, API webhooks, AI summaries, and BYOS cloud storage.'
   );
 
+  const helpUrl = `https://nexgn.cloud/${currentLng}/help`;
   const faqSchema = {
     '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: HELP_CATEGORIES.flatMap((cat) =>
-      [...cat.frequent, ...cat.rare].map((item) => ({
-        '@type': 'Question',
-        name: tr(`questions.${item.id}.q`, item.q),
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: tr(`questions.${item.id}.a`, item.a),
-        },
-      }))
-    ),
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${helpUrl}#webpage`,
+        url: helpUrl,
+        name: `${seoTitle} | Nexgn`,
+        description: seoDescription,
+        inLanguage: currentLng,
+        isPartOf: { '@id': 'https://nexgn.cloud/#website' },
+      },
+      buildBreadcrumbs(currentLng, [
+        { name: t('nav.home', 'Home'), url: '/' },
+        { name: tr('hero.title', 'Help Center'), url: '/help' },
+      ]),
+      {
+        '@type': 'FAQPage',
+        mainEntity: HELP_CATEGORIES.flatMap((cat) =>
+          [...cat.frequent, ...cat.rare].map((item) => ({
+            '@type': 'Question',
+            name: tr(`questions.${item.id}.q`, item.q),
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: tr(`questions.${item.id}.a`, item.a),
+            },
+          }))
+        ),
+      },
+    ],
   };
 
   return (
     <div className={styles.page} ref={rootRef}>
-      <SEOHead title={seoTitle} description={seoDescription} url="/help" schema={faqSchema} />
+      <SEOHead
+        title={seoTitle}
+        description={seoDescription}
+        keywords={tr('seo.keywords', 'Nexgn help center, eSignature FAQ, REST API documentation, BYOS Google Drive setup, India IT Act ESIGN eIDAS')}
+        url="/help"
+        schema={faqSchema}
+      />
 
       {/* ---------- 1. HERO ---------- */}
       <section className={styles.hero}>
@@ -668,10 +700,10 @@ const HelpCenter = () => {
                     {tr('search.noResultsTitle', 'No matching articles found')}
                   </h2>
                   <p className={styles.emptyDesc}>
-                    {tr(
-                      'search.noResultsDesc',
-                      `We couldn't find any questions matching "${searchQuery}". Try another keyword or contact our support team.`
-                    )}
+                    {t('helpCenter.search.noResultsDesc', {
+                      query: searchQuery,
+                      defaultValue: `We couldn't find any questions matching "{{query}}". Try another keyword or contact our support team.`,
+                    })}
                   </p>
                   <button
                     type="button"
@@ -697,32 +729,34 @@ const HelpCenter = () => {
                       data-h="article"
                     >
                       <div className={styles.categoryBlock} data-h="block" data-cat={cat.id}>
-                          {/* Category Header Row */}
-                          <button
-                            type="button"
-                            onClick={() => toggleCategory(cat.id)}
-                            className={styles.categoryHeaderBtn}
-                            data-hv="catbtn"
-                            aria-expanded={isCatOpen}
-                          >
-                            <span className={styles.categoryNum}>{cat.number}</span>
-                            <div className={styles.categoryHeadingGroup}>
-                              <h2 className={styles.categoryTitle}>
-                                {tr(`categories.${cat.id}.title`, cat.title)}
-                              </h2>
-                              <p className={styles.categoryFocus}>
-                                {tr(`categories.${cat.id}.focus`, cat.focus)}
-                              </p>
-                            </div>
-                            <span
-                              className={styles.chevronBadge}
-                              data-h="chev"
-                              data-open={isCatOpen}
-                              aria-hidden="true"
+                          {/* Category Header Row (h2 wraps button so heading is never nested inside interactive control) */}
+                          <h2 style={{ margin: 0, font: 'inherit' }}>
+                            <button
+                              type="button"
+                              onClick={() => toggleCategory(cat.id)}
+                              className={styles.categoryHeaderBtn}
+                              data-hv="catbtn"
+                              aria-expanded={isCatOpen}
                             >
-                              <FiChevronDown />
-                            </span>
-                          </button>
+                              <span className={styles.categoryNum}>{cat.number}</span>
+                              <span className={styles.categoryHeadingGroup}>
+                                <span className={styles.categoryTitle} style={{ display: 'block' }}>
+                                  {tr(`categories.${cat.id}.title`, cat.title)}
+                                </span>
+                                <span className={styles.categoryFocus} style={{ display: 'block' }}>
+                                  {tr(`categories.${cat.id}.focus`, cat.focus)}
+                                </span>
+                              </span>
+                              <span
+                                className={styles.chevronBadge}
+                                data-h="chev"
+                                data-open={isCatOpen}
+                                aria-hidden="true"
+                              >
+                                <FiChevronDown />
+                              </span>
+                            </button>
+                          </h2>
 
                           {/* Expandable Category Body */}
                           <div

@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { FiArrowRight } from 'react-icons/fi';
-import { SEOHead } from '../seo/SEOHead';
+import { SEOHead, buildBreadcrumbs } from '../seo/SEOHead';
 import useProductAnimations from '../../hooks/useProductAnimations';
 import { buildProductSchema } from '../../utils/productSchema';
 import styles from './ProductLayout.module.css';
@@ -296,8 +297,8 @@ const resolveTargetSectionId = (pathname, hash, sectionsList) => {
   const parts = (pathname || '').split('/').filter(Boolean);
   const lastSlug = (parts[parts.length - 1] || '').toLowerCase();
 
-  // Bare hub path (/en/products or /en/solutions) -> stay at top of page
-  if (!lastSlug || lastSlug === 'products' || lastSlug === 'solutions') {
+  // Bare hub path (/en/products, /en/solutions, or /en/developers) -> stay at top of page
+  if (!lastSlug || lastSlug === 'products' || lastSlug === 'solutions' || lastSlug === 'developers') {
     return null;
   }
 
@@ -325,8 +326,11 @@ const ProductLayout = ({
   sections = [],
   seoTitle,
   seoDescription,
+  seoKeywords = '',
   seoUrl,
+  breadcrumbs = null,
 }) => {
+  const { t } = useTranslation();
   const location = useLocation();
   const { lng } = useParams();
   const rootRef = useRef(null);
@@ -507,23 +511,31 @@ const ProductLayout = ({
   const heroLead = targetSection ? targetSection.subtitle || lead : lead;
 
   const resolvedSeoTitle = (() => {
+    if (targetSection?.seoTitle) return targetSection.seoTitle;
     if (!seoTitle) return '';
     if (!targetSection) return seoTitle;
     const cleanHub = seoTitle.replace(/\s*\|\s*Nexgn\s*$/i, '').trim();
     const secTitle = String(targetSection.title || '').trim();
-    const combined = secTitle.length >= 22 ? secTitle : `${secTitle} — ${cleanHub}`;
-    return clipMetaText(combined, combined.toLowerCase().includes('nexgn') ? 59 : 51);
+    const combined =
+      secTitle.length >= 22 || secTitle.toLowerCase() === cleanHub.toLowerCase()
+        ? secTitle
+        : `${secTitle} — ${cleanHub}`;
+    return clipMetaText(combined, combined.toLowerCase().includes('nexgn') ? 60 : 52);
   })();
 
   const resolvedSeoDescription = (() => {
+    if (targetSection?.seoDescription) return targetSection.seoDescription;
     if (!seoDescription) return '';
     if (!targetSection?.subtitle) return seoDescription;
     const sub = String(targetSection.subtitle || '').replace(/\.+$/, '').trim();
     const base = String(seoDescription || '').trim();
-    return clipMetaText(`${sub}. ${base}`, 155);
+    if (base.toLowerCase().includes(sub.toLowerCase())) return clipMetaText(base, 158);
+    return clipMetaText(`${sub}. ${base}`, 158);
   })();
 
-  // /products/<slug> URLs get Product structured data merged into ONE @graph with WebPage
+  const resolvedSeoKeywords = targetSection?.seoKeywords || seoKeywords;
+
+  // /products/<slug> URLs get Product structured data merged into ONE @graph with WebPage & BreadcrumbList
   const productSchema = buildProductSchema({
     pathname: location.pathname,
     lng: currentLng,
@@ -532,13 +544,39 @@ const ProductLayout = ({
     hubLead: lead,
   });
 
-  const canonicalUrl = seoUrl ? `https://nexgn.cloud/${currentLng}${seoUrl === '/' ? '' : seoUrl}` : '';
+  const cleanPageUrl = seoUrl ? (seoUrl === '/' ? '/' : seoUrl.startsWith('/') ? seoUrl : `/${seoUrl}`) : '';
+  const canonicalUrl = cleanPageUrl
+    ? `https://nexgn.cloud/${currentLng}${cleanPageUrl === '/' ? '' : cleanPageUrl}`
+    : '';
   const fullRenderedTitle =
     resolvedSeoTitle &&
     (resolvedSeoTitle.toLowerCase().includes('nexgn')
       ? resolvedSeoTitle
       : `${resolvedSeoTitle} | Nexgn`);
-  const combinedSchema = seoUrl
+
+  const autoBreadcrumbs = (() => {
+    if (Array.isArray(breadcrumbs) && breadcrumbs.length) return breadcrumbs;
+    if (!cleanPageUrl || cleanPageUrl === '/') return null;
+    const parts = cleanPageUrl.split('/').filter(Boolean);
+    const items = [{ name: t('nav.home', 'Home'), url: '/' }];
+    if (parts[0] === 'products') {
+      items.push({ name: t('nav.products', 'Products'), url: '/products' });
+      if (parts.length > 1) items.push({ name: heroTitle || title, url: cleanPageUrl });
+    } else if (parts[0] === 'solutions') {
+      items.push({ name: heroTitle || title, url: cleanPageUrl });
+    } else if (parts[0] === 'developers') {
+      items.push({ name: t('nav.developers', 'Developers'), url: '/developers' });
+      if (parts.length > 1) items.push({ name: heroTitle || title, url: cleanPageUrl });
+    } else if (parts[0] === 'trust') {
+      items.push({ name: t('nav.trust', 'Trust Center'), url: '/trust' });
+      if (parts.length > 1) items.push({ name: heroTitle || title, url: cleanPageUrl });
+    } else {
+      items.push({ name: heroTitle || title, url: cleanPageUrl });
+    }
+    return items;
+  })();
+
+  const combinedSchema = cleanPageUrl
     ? {
         '@graph': [
           {
@@ -549,7 +587,11 @@ const ProductLayout = ({
             description: resolvedSeoDescription,
             inLanguage: currentLng,
             isPartOf: { '@id': 'https://nexgn.cloud/#website' },
+            ...(autoBreadcrumbs ? { breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` } } : {}),
           },
+          ...(autoBreadcrumbs
+            ? [{ ...buildBreadcrumbs(currentLng, autoBreadcrumbs), '@id': `${canonicalUrl}#breadcrumb` }]
+            : []),
           ...(productSchema ? [productSchema] : []),
         ],
       }
@@ -561,6 +603,7 @@ const ProductLayout = ({
         <SEOHead
           title={resolvedSeoTitle}
           description={resolvedSeoDescription}
+          keywords={resolvedSeoKeywords}
           url={seoUrl}
           schema={combinedSchema}
         />

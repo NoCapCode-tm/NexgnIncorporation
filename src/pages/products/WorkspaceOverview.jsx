@@ -37,6 +37,11 @@ const WorkspaceOverview = () => {
         navLabel: t(`${k}.team.navLabel`, 'Team Workspace & RBAC'),
         title: t(`${k}.team.title`, 'Team Workspace & RBAC'),
         subtitle: t(`${k}.team.subtitle`, 'One workspace. Granular control.'),
+        seoTitle: t(`${k}.team.seoTitle`, 'Team Workspace, RBAC & Activity Audit Logs | Nexgn'),
+        seoDescription: t(
+          `${k}.team.seoDescription`,
+          'Control who views agreements, manages templates, or updates billing with granular RBAC roles and organization activity logs in Nexgn.'
+        ),
         body: (
           <>
             <ProductSubSection title={t(`${k}.team.matrix.title`, 'Permissions Matrix')}>
@@ -77,6 +82,11 @@ const WorkspaceOverview = () => {
         subtitle: t(
           `${k}.storage.subtitle`,
           'Your data, your drive. We don’t hold your contracts hostage.'
+        ),
+        seoTitle: t(`${k}.storage.seoTitle`, 'Google Drive BYOS Agreement Storage | Nexgn'),
+        seoDescription: t(
+          `${k}.storage.seoDescription`,
+          'Keep signed contracts in your own Google Drive with Nexgn Bring Your Own Storage (BYOS) for data sovereignty and zero vendor storage lock-in.'
         ),
         body: (
           <>

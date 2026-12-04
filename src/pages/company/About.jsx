@@ -77,15 +77,25 @@ const About = () => {
   );
   const pageUrl = `https://nexgn.cloud/${currentLng}/about`;
   const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'AboutPage',
-    '@id': `${pageUrl}#webpage`,
-    url: pageUrl,
-    name: seoTitle,
-    description: seoDescription,
-    inLanguage: currentLng,
-    isPartOf: { '@type': 'WebSite', name: 'Nexgn', url: 'https://nexgn.cloud' },
-    about: { '@type': 'Organization', name: 'Nexgn', url: 'https://nexgn.cloud' },
+    '@graph': [
+      {
+        '@type': 'AboutPage',
+        '@id': `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: seoTitle,
+        description: seoDescription,
+        inLanguage: currentLng,
+        isPartOf: { '@id': 'https://nexgn.cloud/#website' },
+        about: { '@id': 'https://nexgn.cloud/#organization' },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: t('nav.home', 'Home'), item: `https://nexgn.cloud/${currentLng}` },
+          { '@type': 'ListItem', position: 2, name: tr('hero.eyebrow', 'About Us'), item: pageUrl },
+        ],
+      },
+    ],
   };
 
   const values = [
@@ -111,7 +121,13 @@ const About = () => {
 
   return (
     <>
-      <SEOHead title={seoTitle} description={seoDescription} url="/about" schema={schema} />
+      <SEOHead
+        title={seoTitle}
+        description={seoDescription}
+        keywords={tr('seo.keywords', 'about Nexgn, NoCapCode Inc, modern agreement platform, global eSignature company India US UK Korea Brazil Israel')}
+        url="/about"
+        schema={schema}
+      />
       <div className={styles.page} ref={rootRef}>
         {/* ---------- Hero ---------- */}
         <section className={styles.hero} data-ab="hero">

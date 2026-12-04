@@ -53,6 +53,11 @@ const CompanySizeOverview = () => {
           `${k}.individuals.subtitle`,
           'Look professional, stay legally protected, and never pay a dime until you scale.'
         ),
+        seoTitle: t(`${k}.individuals.seoTitle`, 'Free eSignatures for Individuals & Freelancers | Nexgn'),
+        seoDescription: t(
+          `${k}.individuals.seoDescription`,
+          'Send up to 19 monthly agreements free on Nexgn—compliant client NDAs, freelance contracts, and Google Drive storage at zero cost.'
+        ),
         body: (
           <ProductSubSection title={t(`${k}.individuals.free.title`, 'Free Tier')}>
             <ProductText>
@@ -73,6 +78,11 @@ const CompanySizeOverview = () => {
         subtitle: t(
           `${k}.smb.subtitle`,
           'Get your entire team off local hard drives and into one unified, secure agreement workspace.'
+        ),
+        seoTitle: t(`${k}.smb.seoTitle`, 'eSignature Platform for Small Businesses (SMBs) | Nexgn'),
+        seoDescription: t(
+          `${k}.smb.seoDescription`,
+          'Give growing SMB teams shared templates, 5 to 15 seats, scheduled sends, and Google Drive BYOS starting at $9/mo (₹900/mo).'
         ),
         body: (
           <ProductSubSection title={t(`${k}.smb.starter.title`, 'Starter Plan')}>
@@ -98,7 +108,15 @@ const CompanySizeOverview = () => {
         aliases: [],
         navLabel: t(`${k}.enterprise.navLabel`, 'Enterprise'),
         title: t(`${k}.enterprise.title`, 'Enterprise'),
-        subtitle: '',
+        subtitle: t(
+          `${k}.enterprise.subtitle`,
+          'Dedicated RBAC governance, API webhooks, and unlimited envelopes built for high-trust teams.'
+        ),
+        seoTitle: t(`${k}.enterprise.seoTitle`, 'Enterprise eSignature Governance & Security | Nexgn'),
+        seoDescription: t(
+          `${k}.enterprise.seoDescription`,
+          'Scale enterprise eSignatures globally with unlimited envelopes, 15 seats, RBAC roles, HMAC webhooks, custom S3/Drive storage, and SLA options.'
+        ),
         body: (
           <>
             <ProductSubSection title={t(`${k}.enterprise.security.title`, 'Security, Identity, and Control')}>
@@ -140,7 +158,10 @@ const CompanySizeOverview = () => {
     <ProductLayout
       eyebrow={tr('hero.eyebrow', 'SOLUTIONS')}
       title={tr('hero.title', 'By Company Size')}
-      lead={tr('hero.lead', 'Segmenting users to push them to the correct pricing tier.')}
+      lead={tr(
+        'hero.lead',
+        'Scalable eSignature and contract automation plans built for solo freelancers, fast-moving SMBs, and global enterprises.'
+      )}
       align="center"
       navHeader={tr('nav.header', 'CATEGORIES')}
       sections={sections}

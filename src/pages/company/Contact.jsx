@@ -447,15 +447,21 @@ const Contact = () => {
         about: { '@id': ORGANIZATION_ID },
       },
       buildBreadcrumbs(currentLng, [
-        { name: 'Home', url: '/' },
-        { name: 'Contact Us', url: '/contact' },
+        { name: t('nav.home', 'Home'), url: '/' },
+        { name: t('nav.contact', 'Contact Us'), url: '/contact' },
       ]),
     ],
   };
 
   return (
     <div className={styles.page} ref={rootRef}>
-      <SEOHead title={seoTitle} description={seoDescription} url="/contact" schema={schema} />
+      <SEOHead
+        title={seoTitle}
+        description={seoDescription}
+        keywords={tr('seo.keywords', 'contact Nexgn, enterprise eSignature sales, support help@nexgn.cloud, Jaipur India eSignature office, Santa Fe US eSignature')}
+        url="/contact"
+        schema={schema}
+      />
 
       {/* ============ 1. HERO ============ */}
       <section className={styles.hero}>

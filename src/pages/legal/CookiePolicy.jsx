@@ -150,21 +150,21 @@ const CookiePolicy = () => {
           <LegalCards
             cards={[
               {
-                icon: <FiUserCheck />, // the one who decides
-                eyebrow: tr('how.card1.eyebrow', 'THE USER (YOU)'),
-                title: tr('how.card1.title', 'Data Controller'),
+                icon: <FiLock />,
+                eyebrow: tr('how.card1.eyebrow', 'ESSENTIAL SESSIONS'),
+                title: tr('how.card1.title', 'Authentication & Signing Integrity'),
                 text: tr(
                   'how.card1.desc',
-                  'You decide what documents to upload and who to send them to.'
+                  'Strictly necessary tokens keep signer verification links secure, preserve session continuity, and prevent unauthorized forgery.'
                 ),
               },
               {
-                icon: <FiCpu />, // the one who processes
-                eyebrow: tr('how.card2.eyebrow', 'NEXGN'),
-                title: tr('how.card2.title', 'Data Processor'),
+                icon: <FiSliders />,
+                eyebrow: tr('how.card2.eyebrow', 'CONTROLS & TELEMETRY'),
+                title: tr('how.card2.title', 'Preferences & Minimal Analytics'),
                 text: tr(
                   'how.card2.desc',
-                  'We process the documents and signer telemetry strictly on your instructions to facilitate the signature workflow.'
+                  'Language preferences and aggregated analytics remain privacy-preserving and can be managed in your browser settings.'
                 ),
               },
             ]}

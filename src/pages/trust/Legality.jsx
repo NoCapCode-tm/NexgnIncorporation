@@ -50,43 +50,79 @@ const PILLARS = [
   },
 ];
 
-/* Percentages mapped exactly to the high-res dotted-map grid (US, EU, IN, AUS) */
+/* Percentages mapped to the high-res dotted-map grid covering key global corridors */
 const REGIONS = [
   {
     key: 'us',
     label: 'United States',
     flagCode: 'us',
-    x: 21.5, 
-    y: 36,
+    x: 20.4,
+    y: 34.7,
     laws: 'ESIGN Act (Electronic Signatures in Global and National Commerce Act) & UETA (Uniform Electronic Transactions Act).',
-    stance: 'Nexgn fully complies with the ESIGN Act and UETA. Signatures collected via Nexgn carry the same legal weight as traditional paper signatures in all 50 states for broad commercial, B2B, and B2C transactions.',
+    stance: 'Nexgn fully complies with the federal ESIGN Act and state-level UETA. Electronic signatures captured on Nexgn carry equal legal weight to wet-ink paper signatures across all 50 states for B2B and commercial transactions.',
+  },
+  {
+    key: 'uk',
+    label: 'United Kingdom',
+    flagCode: 'gb',
+    x: 46.2,
+    y: 21.8,
+    laws: 'UK eIDAS Regulation & Electronic Communications Act 2000 (Section 7 admissibility of electronic signatures).',
+    stance: 'Electronic contracts and signatures executed via Nexgn satisfy statutory writing and signature admissibility rules across England, Wales, Scotland, and Northern Ireland alongside full UK GDPR data protections.',
   },
   {
     key: 'eu',
-    label: 'EU & UK',
-    flagCode: 'gb', // Changed from 'eu' to 'gb' to show the Union Jack
-    x: 50.5, 
-    y: 28,
-    laws: 'eIDAS Regulation (EU No. 910/2014) and the UK Electronic Communications Act 2000 / UK eIDAS.',
-    stance: 'Nexgn supports Simple and Advanced Electronic Signatures, backed by a full audit trail, which are admissible as evidence and cannot be denied legal effect solely because they are electronic.',
+    label: 'European Union',
+    flagCode: 'eu',
+    x: 54.5,
+    y: 29.8,
+    laws: 'eIDAS Regulation (EU No. 910/2014 — Standard & Advanced Electronic Signatures, Article 25 non-discrimination).',
+    stance: 'Nexgn enforces explicit signer consent, IPv4/IPv6 identity telemetry, and SHA-256 tamper-evident sealing so agreements remain admissible across all EU member states unless sector law explicitly mandates a Qualified Trust Service Provider (QTSP).',
+  },
+  {
+    key: 'il',
+    label: 'Israel',
+    flagCode: 'il',
+    x: 60.5,
+    y: 42.2,
+    laws: 'Israel Electronic Signature Law, 5761-2001 (Electronic & Secure Electronic Signature evidentiary standards).',
+    stance: 'Nexgn satisfies electronic signature intent, signer association telemetry, and cryptographic SHA-256 post-execution integrity under Israel’s Electronic Signature Law, 5761-2001 for commercial agreements and NDAs.',
   },
   {
     key: 'in',
     label: 'India',
     flagCode: 'in',
-    x: 77, 
-    y: 45,
-    laws: 'Information Technology Act, 2000 (including Sections 3A and 10A) and the Indian Evidence Act framework.',
-    stance: 'Contracts concluded through electronic means are valid and enforceable in India. Nexgn’s signer identity, timestamp and integrity evidence is designed to support admissibility of electronic records.',
+    x: 73.3,
+    y: 48.0,
+    laws: 'Information Technology Act, 2000 (Sections 3A, 5 & 10A) & Bharatiya Sakshya Adhiniyam (BSA), 2023 Sec. 63 (formerly Indian Evidence Act Sec. 65B).',
+    stance: 'Electronic contracts executed on Nexgn are legally valid and enforceable across India. Detailed UTC audit certificates, IP logs, and SHA-256 hashes establish admissibility of electronic records (for statutory filings mandating Aadhaar eSign/DSC tokens, use an accredited CA).',
+  },
+  {
+    key: 'kr',
+    label: 'South Korea',
+    flagCode: 'kr',
+    x: 87.7,
+    y: 36.8,
+    laws: 'Korean Electronic Signature Act (Digital Signature Act, KISA-aligned multi-technology recognition) & Framework Act on Electronic Documents.',
+    stance: 'Under South Korea’s reformed Electronic Signature Act, commercial electronic contracts have full legal effect regardless of certificate issuer. Nexgn preserves consent records, OTP identity assurance, and verifiable audit trails.',
+  },
+  {
+    key: 'br',
+    label: 'Brazil',
+    flagCode: 'br',
+    x: 34.3,
+    y: 68.6,
+    laws: 'Law No. 14.063/2020 & Provisional Measure No. 2.200-2/2001 (Simple & Advanced Electronic Signatures; Art. 10 §2 private agreement validity).',
+    stance: 'Nexgn supports legally binding Simple and Advanced Electronic Signatures accepted for commercial contracts between private parties under MP 2.200-2/2001 Art. 10 §2 and Law 14.063/2020 (use an ICP-Brasil certificate only where public filings strictly require Qualified signatures).',
   },
   {
     key: 'row',
-    label: 'Rest of the World',
+    label: 'Global (UNCITRAL)',
     flagCode: 'globe',
-    x: 84.5, 
-    y: 70,
-    laws: 'UNCITRAL Model Law on Electronic Commerce and Electronic Signatures, and national laws based on it.',
-    stance: 'Most jurisdictions recognize electronic signatures under laws modelled on UNCITRAL. Because rules vary by country and document type, we recommend confirming requirements with local counsel.',
+    x: 83.0,
+    y: 73.0,
+    laws: 'UNCITRAL Model Law on Electronic Signatures & UNCITRAL Model Law on Electronic Commerce.',
+    stance: 'Adopted across dozens of jurisdictions worldwide—including Singapore, Australia, UAE, Canada, and Japan—these principles recognize electronic contracts backed by demonstrable signer intent and tamper-evident records.',
   },
 ];
 
@@ -159,6 +195,11 @@ const Legality = () => {
     'Nexgn electronic signatures are valid, binding and court-admissible worldwide. See how we meet ESIGN, UETA, eIDAS and the India IT Act, and why a digital audit trail is stronger evidence than paper.'
   );
 
+  const seoKeywords = tr(
+    'seo.keywords',
+    'eSignature legality, India IT Act 2000 BSA Section 63, US ESIGN Act UETA, UK eIDAS ECA 2000, EU eIDAS, South Korea Electronic Signature Act, Brazil Law 14.063 ICP-Brasil, Israel Electronic Signature Law 5761-2001'
+  );
+
   const pageUrl = `https://nexgn.cloud/${currentLng}/trust/legality`;
   const schema = {
     '@context': 'https://schema.org',
@@ -175,9 +216,9 @@ const Legality = () => {
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: `https://nexgn.cloud/${currentLng}` },
-          { '@type': 'ListItem', position: 2, name: 'Trust Center', item: `https://nexgn.cloud/${currentLng}/trust` },
-          { '@type': 'ListItem', position: 3, name: 'Legality', item: pageUrl },
+          { '@type': 'ListItem', position: 1, name: t('nav.home', 'Home'), item: `https://nexgn.cloud/${currentLng}` },
+          { '@type': 'ListItem', position: 2, name: t('nav.trust', 'Trust Center'), item: `https://nexgn.cloud/${currentLng}/trust` },
+          { '@type': 'ListItem', position: 3, name: tr('seo.breadcrumb', 'eSignature Legality'), item: pageUrl },
         ],
       },
     ],
@@ -185,7 +226,7 @@ const Legality = () => {
 
   return (
     <div className={styles.page} ref={rootRef}>
-      <SEOHead title={seoTitle} description={seoDescription} url="/trust/legality" schema={schema} />
+      <SEOHead title={seoTitle} description={seoDescription} keywords={seoKeywords} url="/trust/legality" schema={schema} />
 
       {/* ============ 1. HERO ============ */}
       <section className={styles.hero} data-l="hero">
@@ -351,6 +392,36 @@ const Legality = () => {
               </div>
             </div>
           </div>
+
+          <ul className={styles.fourCol} style={{ marginTop: 'clamp(1.5rem, 2.5vw, 3.5rem)' }}>
+            {REGIONS.map((r) => (
+              <li
+                key={`card-${r.key}`}
+                className={`${styles.card} ${styles.lift}`}
+                data-l="item spot"
+                data-hv="spot"
+              >
+                <button
+                  type="button"
+                  onClick={() => setActiveRegion(r.key)}
+                  style={{
+                    all: 'unset',
+                    display: 'block',
+                    width: '100%',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <p className={styles.tagSmall}>
+                    {tr(`map.${r.key}.label`, r.label)}
+                  </p>
+                  <h3 className={styles.regionLaws} style={{ marginBottom: '0.65rem' }}>
+                    {tr(`map.${r.key}.laws`, r.laws)}
+                  </h3>
+                  <p className={styles.body}>{tr(`map.${r.key}.stance`, r.stance)}</p>
+                </button>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

@@ -4,7 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { FiArrowRight, FiCheck, FiChevronLeft, FiLink2 } from 'react-icons/fi';
 import { FaFacebookF, FaLinkedinIn } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
-import { SEOHead } from '../seo/SEOHead';
+import { SEOHead, buildBreadcrumbs } from '../seo/SEOHead';
+import NotFound from '../../pages/core/NotFound';
 import CtaBanner from '../common/CtaBanner';
 import useBlogAnimations from '../../hooks/useBlogAnimations';
 import blogsData from '../../pages/company/blogsData.json';
@@ -74,9 +75,13 @@ const BlogPostTemplate = ({
     const matchedPress = allPress.find((item) => item.slug === slug);
     if (matchedPress) return matchedPress;
 
-    // Fallback to featured article so any unknown slug still renders cleanly
-    return allArticles.find((item) => item.featured) || allArticles[0] || null;
+    return null;
   }, [propPost, slug]);
+
+  const isPressRelease = useMemo(
+    () => Boolean(post && (blogsData.pressReleases || []).some((item) => item.slug === post.slug)),
+    [post]
+  );
 
   // 2. Dynamically resolve Related Blogs (excluding the currently open post)
   const relatedPosts = useMemo(() => {
@@ -231,33 +236,45 @@ const BlogPostTemplate = ({
       : encodeURIComponent(`https://nexgn.cloud/${currentLng}/blog/${post.slug}`);
   const shareTitle = encodeURIComponent(localizedTitle);
 
+  if (!post) {
+    return <NotFound />;
+  }
+
   const seoTitle = clipSeoText(localizedTitle, localizedTitle.toLowerCase().includes('nexgn') ? 59 : 51);
   const seoDescription = clipSeoText(localizedExcerpt, 155);
   const canonicalPostUrl = `https://nexgn.cloud/${currentLng}/blog/${post.slug}`;
 
   const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    '@id': `${canonicalPostUrl}#article`,
-    mainEntityOfPage: {
-      '@type': 'WebPage',
-      '@id': canonicalPostUrl,
-    },
-    headline: localizedTitle,
-    description: localizedExcerpt,
-    image: post.image,
-    datePublished: post.isoDate || '2026-10-24',
-    dateModified: post.isoDate || '2026-10-24',
-    inLanguage: currentLng,
-    author: {
-      '@type': 'Person',
-      name: post.author,
-      jobTitle: localizedAuthorRole,
-      url: `https://nexgn.cloud/${currentLng}/about`,
-    },
-    publisher: {
-      '@id': 'https://nexgn.cloud/#organization',
-    },
+    '@graph': [
+      buildBreadcrumbs(currentLng, [
+        { name: t('nav.home', 'Home'), url: '/' },
+        { name: t('nav.blog', 'Blog & Press'), url: '/blog' },
+        { name: localizedTitle, url: `/blog/${post.slug}` },
+      ]),
+      {
+        '@type': isPressRelease ? 'NewsArticle' : 'BlogPosting',
+        '@id': `${canonicalPostUrl}#article`,
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': canonicalPostUrl,
+        },
+        headline: localizedTitle,
+        description: localizedExcerpt,
+        image: post.image,
+        datePublished: post.isoDate || '2026-10-24',
+        dateModified: post.isoDate || '2026-10-24',
+        inLanguage: currentLng,
+        author: {
+          '@type': isPressRelease ? 'Organization' : 'Person',
+          name: isPressRelease ? 'Nexgn' : post.author,
+          ...(isPressRelease ? {} : { jobTitle: localizedAuthorRole }),
+          url: `https://nexgn.cloud/${currentLng}/about`,
+        },
+        publisher: {
+          '@id': 'https://nexgn.cloud/#organization',
+        },
+      },
+    ],
   };
 
   return (

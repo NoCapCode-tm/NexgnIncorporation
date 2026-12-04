@@ -43,7 +43,7 @@ body {
   background-color: var(--bg-white);
   color: var(--nexgn-slate);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 a {

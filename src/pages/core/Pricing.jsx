@@ -257,20 +257,21 @@ const Pricing = () => {
         about: { '@id': ORGANIZATION_ID },
       },
       buildBreadcrumbs(currentLng, [
-        { name: 'Home', url: '/' },
-        { name: 'Pricing', url: '/pricing' },
+        { name: t('nav.home', 'Home'), url: '/' },
+        { name: t('nav.pricing', 'Pricing'), url: '/pricing' },
       ]),
       {
         '@type': 'SoftwareApplication',
         name: 'Nexgn eSignature Platform',
         applicationCategory: 'BusinessApplication',
         operatingSystem: 'Web, iOS, Android',
+        areaServed: ['India', 'United States', 'United Kingdom', 'European Union', 'South Korea', 'Brazil', 'Israel', 'Worldwide'],
         offers: PLANS.map((plan) => {
           const { perMonth } = priceInfo(plan.price[currency], billing);
           return {
             '@type': 'Offer',
-            name: `Nexgn ${plan.name} Plan`,
-            description: plan.desc,
+            name: `Nexgn ${tr(`plans.${plan.key}.name`, plan.name)}`,
+            description: tr(`plans.${plan.key}.desc`, plan.desc),
             price: String(perMonth),
             priceCurrency: currency,
             availability: 'https://schema.org/OnlineOnly',
@@ -296,7 +297,13 @@ const Pricing = () => {
   return (
     <div className={styles.page} ref={rootRef}>
       <div className={styles.progress} data-p="progress" aria-hidden="true" />
-      <SEOHead title={seoTitle} description={seoDescription} url="/pricing" schema={pricingSchema} />
+      <SEOHead
+        title={seoTitle}
+        description={seoDescription}
+        keywords={tr('seo.keywords', 'Nexgn pricing, free eSignature plan, $9 starter $19 unlimited business plan, INR GST eSignature India, no per-envelope fees')}
+        url="/pricing"
+        schema={pricingSchema}
+      />
 
       {/* ============ 1. TOP DARK HERO BANNER ("Pricing Details") ============ */}
       <section

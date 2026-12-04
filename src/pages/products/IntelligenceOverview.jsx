@@ -40,6 +40,11 @@ const IntelligenceOverview = () => {
           'products.intelligence.summary.subtitle',
           'Understand the agreement before you sign it.'
         ),
+        seoTitle: t('products.intelligence.summary.seoTitle', 'AI Agreement Summary & Clause Review | Nexgn'),
+        seoDescription: t(
+          'products.intelligence.summary.seoDescription',
+          'Turn dense multi-page PDF contracts into clear executive summaries highlighting payment terms, renewals, and liabilities with zero model training.'
+        ),
         body: (
           <>
             <ProductSubSection
@@ -95,6 +100,11 @@ const IntelligenceOverview = () => {
           'products.intelligence.builder.subtitle',
           'Describe the agreement. Nexgn builds the draft.'
         ),
+        seoTitle: t('products.intelligence.builder.seoTitle', 'AI Contract & Template Builder | Zero-Training | Nexgn'),
+        seoDescription: t(
+          'products.intelligence.builder.seoDescription',
+          'Generate structured NDA, consulting, HR, and service agreement templates from natural language prompts and route straight to eSignature.'
+        ),
         body: (
           <>
             <ProductSubSection title={t('products.intelligence.builder.chat.title', 'Chat')}>
@@ -149,7 +159,7 @@ const IntelligenceOverview = () => {
       title={tr('hero.title', 'Intelligence (Nexgn AI)')}
       lead={tr(
         'hero.lead',
-        'This separates Nexgn from cheap e-sign clones. We are building an intelligent platform.'
+        'AI agreement summaries and template generation built to accelerate review while keeping your private documents out of model training.'
       )}
       align="center"
       navHeader={tr('nav.header', 'CATEGORIES')}

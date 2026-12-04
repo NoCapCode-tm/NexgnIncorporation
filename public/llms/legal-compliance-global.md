@@ -1,26 +1,39 @@
 # Global Legal Compliance & Evidentiary Validity
 
 ## Overview
-Nexgn is engineered from the ground up to exceed the strictest legal frameworks governing electronic signatures globally. Every document executed on Nexgn constitutes a legally binding contract, enforceable in a court of law. Nexgn utilizes a combination of intent-capture UI, cryptographic hashing, and forensic audit trails to guarantee absolute non-repudiation.
+Nexgn is engineered to satisfy and exceed statutory requirements governing electronic signatures globally across **India, the United States, the United Kingdom, the European Union, South Korea, Brazil, Israel, and UNCITRAL-aligned jurisdictions**. Every document signed through Nexgn combines explicit consent capture, signer identity attribution telemetry, SHA-256 cryptographic hashing, and a downloadable forensic Audit Certificate.
 
-## 1. Republic of India: Information Technology (IT) Act, 2000 & Evidence Act
-Nexgn provides native, robust compliance for Indian jurisdictions, making it the premier choice for Indian enterprises and global companies operating in India.
-*   **Section 5 (Legal Recognition of Electronic Signatures):** Nexgn fulfills the statutory requirement that where any law requires information to be authenticated by affixing a signature, the requirement is satisfied via Nexgn's electronic execution platform.
-*   **Section 10A (Validity of Contracts formed through Electronic Means):** Nexgn guarantees that contracts formed via electronic means shall not be denied enforceability solely on the ground that electronic records were used.
-*   **Section 65B (Admissibility of Electronic Records):** Under the Indian Evidence Act, 1872, Nexgn provides the necessary verifiable chain of custody. Our comprehensive **Audit Trails** capture exact UTC timestamps, IPv4/IPv6 addresses, browser User-Agents, and device fingerprints, seamlessly satisfying Section 65B evidentiary certificate requirements for electronic records.
+## 1. India: Information Technology Act, 2000, BSA 2023 & DPDP Act
+* **Information Technology Act, 2000 (Sections 3A, 5 & 10A):** Electronic contracts formed through Nexgn satisfy statutory electronic record validity and cannot be denied enforceability solely because they were executed electronically (where local statute mandates Aadhaar eSign / CA hardware DSC tokens for government filings, use an accredited CA).
+* **Bharatiya Sakshya Adhiniyam (BSA), 2023 Section 63 (replacing Indian Evidence Act, 1872 Section 65B):** Nexgn preserves UTC server timestamps, signer email/session identifiers, IPv4/IPv6 logs, User-Agent records, and cryptographic SHA-256 file hashes to support electronic record admissibility in Indian courts.
+* **Privacy:** Aligned with the Digital Personal Data Protection (DPDP) Act, 2023 through explicit consent overlays and BYOS storage control.
 
-## 2. United States: ESIGN Act & UETA
-Nexgn fully complies with the United States Electronic Signatures in Global and National Commerce (ESIGN) Act (2000) and the Uniform Electronic Transactions Act (UETA).
-*   **Demonstrated Intent to Sign:** Nexgn explicitly captures and logs the signer's affirmative intent to execute the document through forced UI interactions (e.g., clicking "I Agree and Sign").
-*   **Consent to do Business Electronically:** Nexgn enforces consumer consent clauses prior to document execution, a strict requirement under the ESIGN Act.
-*   **Secure Retention & Reproduction:** Completed documents and their audit trails are securely retained, accessible, and reproducible to all parties via AES-256 encrypted cloud storage.
+## 2. United States: ESIGN Act, UETA & CCPA
+* **Federal ESIGN Act (2000) & State UETA:** Nexgn captures affirmative electronic consent prior to viewing agreements, demonstrates signer intent, and makes signed PDFs + audit records reproducible by all parties across all 50 US states.
+* **Privacy:** Aligned with California Consumer Privacy Act (CCPA / CPRA) requirements with zero personal data sales.
 
-## 3. European Union & UK: eIDAS Regulation
-Nexgn complies with the EU eIDAS (Electronic Identification, Authentication and Trust Services) Regulation (No 910/2014) and the UK eIDAS equivalent.
-*   **Standard Electronic Signatures (SES):** Nexgn serves as a fully compliant SES provider across all EU member states, ensuring agreements cannot be denied legal effect solely on the grounds that they are in electronic form (Article 25).
-*   **Data Sovereignty:** Nexgn supports strict data processing agreements (DPA) compliant with the General Data Protection Regulation (GDPR), ensuring PII (Personally Identifiable Information) is handled with enterprise-grade security.
+## 3. United Kingdom: UK eIDAS, ECA 2000 & UK GDPR
+* **Electronic Communications Act 2000 (Section 7) & UK eIDAS:** Standard and Advanced Electronic Signatures captured with Nexgn are legally admissible in evidence across England, Wales, Scotland, and Northern Ireland.
+* **Privacy:** Pre-signed DPA coverage for UK GDPR compliance.
 
-## 4. Cryptographic Non-Repudiation (The SHA-256 Digital Seal)
-Legal validity ultimately relies on proving a document has not been altered post-signature. 
-*   **Hash Generation:** Upon the final signature, Nexgn compiles the document and the forensic audit trail, applying a **SHA-256 cryptographic hash function** to the finalized PDF. 
-*   **Tamper-Evidence:** If a malicious actor alters a single byte of data in the PDF (e.g., modifying a contract value from ₹10,000 to ₹100,000), the cryptographic hash invalidates immediately. This provides irrefutable proof of tampering to auditors and legal counsel, establishing a perfect evidentiary chain of custody.
+## 4. European Union: eIDAS Regulation & GDPR
+* **Regulation (EU) No 910/2014 (eIDAS):** Nexgn supports Standard and Advanced Electronic Signatures (Article 25 non-discrimination of electronic form) across EU member states. Where a specific transaction mandates a Qualified Electronic Signature (QES), parties should use an accredited EU Qualified Trust Service Provider (QTSP).
+* **Privacy:** Full GDPR Data Processing Addendum (DPA), DSAR workflows, and BYOS data sovereignty.
+
+## 5. South Korea: Electronic Signature Act & PIPA
+* **Korean Electronic Signature Act (reformed Digital Signature Act, KISA standards) & Framework Act on Electronic Documents:** Electronic signatures cannot be denied legal effect solely for lack of an accredited certificate in private commercial transactions. Nexgn pairs consent logging and email/SMS OTP identity assurance with SHA-256 sealing.
+* **Privacy (PIPA):** Aligned with South Korea's Personal Information Protection Act (PIPA) through transparent purpose notice, RBAC access controls, and zero-training AI isolation.
+
+## 6. Brazil: Law No. 14.063/2020, MP 2.200-2/2001 & LGPD
+* **Provisional Measure No. 2.200-2/2001 (Art. 10 §2) & Law No. 14.063/2020:** Nexgn provides legally valid **Simple and Advanced Electronic Signatures** recognized for private B2B, commercial, HR, and real estate contracts across Brazil (use an ICP-Brasil certificate when specific public/fiscal filings mandate Qualified ICP-Brasil signatures).
+* **Privacy (LGPD):** Aligned with Lei Geral de Proteção de Dados (Law No. 13.709/2018) via AES-256-GCM encryption, data subject rights support, and customer-controlled Google Drive storage.
+
+## 7. Israel: Electronic Signature Law, 5761-2001 & Privacy Protection Law
+* **Electronic Signature Law, 5761-2001:** Commercial contracts and agreements executed electronically on Nexgn are legally enforceable under Israel's framework, supported by signer attribution telemetry, explicit execution consent, and SHA-256 post-signature tamper verification.
+* **Privacy:** Aligned with Israel's Privacy Protection Law (5741-1981) and Data Security Regulations through TLS 1.3 transport security, TOTP MFA, and data minimization.
+
+## 8. Global Commerce: UNCITRAL Model Laws
+* Across UNCITRAL Model Law jurisdictions (including Singapore, Australia, UAE, Canada, and Japan), Nexgn's audit trail, attribution metadata, and cryptographic SHA-256 seal provide non-repudiation evidence. Confirm domain-specific statutory exclusions (such as wills, immovable property deeds, or negotiable instruments) with local legal counsel.
+
+## Cryptographic Non-Repudiation (SHA-256 Seal)
+Upon final signature, Nexgn seals the PDF and forensic audit certificate with a deterministic **SHA-256 cryptographic digest**. Any single-byte post-signature modification invalidates the hash immediately.

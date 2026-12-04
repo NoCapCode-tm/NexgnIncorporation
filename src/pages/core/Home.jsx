@@ -121,27 +121,26 @@ const SignCycle = ({ text }) => (
    Content (every string has an i18n key + English default)
    ===================================================================== */
 
-const TRUST_TAGS = ['IT Act 2000', 'ESIGN and UETA', 'eIDAS', 'AES-256 encrypted'];
+const TRUST_TAGS = [
+  { key: 't1', label: 'IT Act 2000 & BSA 2023' },
+  { key: 't2', label: 'ESIGN & UETA' },
+  { key: 't3', label: 'UK & EU eIDAS' },
+  { key: 't4', label: 'Korea ESA · Brazil 14.063 · Israel 5761' },
+  { key: 't5', label: 'AES-256-GCM Encrypted' },
+];
 
-// Verified platform compliance & security standards
-// const LOGOS = [
-//   { key: 'it-act', name: 'India IT Act 2000' },
-//   { key: 'esign', name: 'US ESIGN & UETA' },
-//   { key: 'eidas', name: 'EU eIDAS' },
-//   { key: 'aes256', name: 'AES-256-GCM' },
-//   { key: 'sha256', name: 'SHA-256 Sealing' },
-//   { key: 'byos', name: 'Google Drive BYOS' },
-//   { key: 'totp', name: 'RFC 6238 TOTP' },
-// ];
-
-// TODO: drop real logo files into src/assets/logos and set `src`. Until then the name is shown as text.
-// Only show logos of companies that have given you permission.
+// Verified global compliance, cryptographic, and storage standards
 const LOGOS = [
-  { key: 'amazon', name: 'amazon', src: null }, // Example: src/assets/logos/amazon.png
-  { key: 'cme', name: 'CME Group', src: null }, // Example: src/assets/logos/cme.png
-  { key: 'entergy', name: 'entergy', src: null }, // Example: src/assets/logos/entergy.png
-  { key: 'everest', name: 'everest', src: null }, // Example: src/assets/logos/everest.png
-  { key: 'orbit', name: 'orbit', src: null }, // Example: src/assets/logos/orbit.png
+  { key: 'it-act', name: 'India IT Act 2000 & BSA Sec. 63' },
+  { key: 'esign', name: 'US ESIGN & UETA' },
+  { key: 'uk-eidas', name: 'UK eIDAS & ECA 2000' },
+  { key: 'eu-eidas', name: 'EU eIDAS Regulation' },
+  { key: 'korea', name: 'South Korea ESA & PIPA' },
+  { key: 'brazil', name: 'Brazil Law 14.063 & LGPD' },
+  { key: 'israel', name: 'Israel Electronic Signature Law' },
+  { key: 'aes256', name: 'AES-256-GCM' },
+  { key: 'sha256', name: 'SHA-256 Sealing' },
+  { key: 'byos', name: 'Google Drive BYOS' },
 ];
 
 
@@ -332,9 +331,9 @@ const COMPLIANCE = [
   },
   {
     key: 'law',
-    title: 'eIDAS/ESIGN/IT Act alignment',
-    text: 'Explore the electronic-signature frameworks relevant to your agreements, including the US ESIGN Act, EU eIDAS and India’s IT Act.',
-    alt: 'A judge’s gavel on a desk',
+    title: 'Global eSignature Compliance',
+    text: 'Engineered for legal validity across India (IT Act & BSA), the US (ESIGN/UETA), UK & EU (eIDAS), South Korea (ESA), Brazil (Law 14.063), and Israel (Law 5761-2001).',
+    alt: 'Legal compliance across global eSignature frameworks',
   },
   {
     key: 'storage',
@@ -515,46 +514,42 @@ const Home = () => {
     tabRefs.current[next]?.focus();
   };
 
-  const seoTitle = tr('seo.title', 'Free eSignature Software for India & Worldwide');
+  const seoTitle = tr('seo.title', 'Free eSignature Software | India, US, UK & Global | Nexgn');
   const seoDescription = tr(
     'seo.description',
-    'Create, sign and automate legally binding documents from any device. Nexgn is built in India, compliant with IT Act, ESIGN, UETA and eIDAS, with AES-256 encryption. Free to start.'
+    'Legally binding electronic signatures, AI workflows, and Google Drive BYOS. Compliant across India, US, UK, EU, South Korea, Brazil, Israel, and worldwide. Free to start.'
+  );
+  const seoKeywords = tr(
+    'seo.keywords',
+    'free eSignature software, electronic signature platform, digital signature India IT Act BSA, US ESIGN UETA, UK eIDAS, South Korea Electronic Signature Act, Brazil Law 14.063 ICP-Brasil, Israel Electronic Signature Law, Google Drive BYOS contracts'
   );
 
   const schema = {
     '@graph': [
-      {
-        '@type': 'Organization',
-        '@id': 'https://nexgn.cloud/#organization',
-        name: 'Nexgn',
-        url: 'https://nexgn.cloud',
-        sameAs: [
-          'https://www.linkedin.com/company/nexgncloud',
-          'https://x.com/nexgncloud',
-          'https://www.facebook.com/nexgncloud',
-          'https://instagram.com/nexgn.cloud/',
-        ],
-      },
-      {
-        '@type': 'WebSite',
-        '@id': 'https://nexgn.cloud/#website',
-        url: 'https://nexgn.cloud',
-        name: 'Nexgn',
-        inLanguage: currentLng,
-        publisher: { '@id': 'https://nexgn.cloud/#organization' },
-      },
       {
         '@type': 'SoftwareApplication',
         name: 'Nexgn eSignature',
         applicationCategory: 'BusinessApplication',
         operatingSystem: 'Web, iOS, Android',
         description: seoDescription,
+        inLanguage: currentLng,
+        availableLanguage: ['English', 'Spanish', 'Hindi'],
+        areaServed: ['India', 'United States', 'United Kingdom', 'European Union', 'South Korea', 'Brazil', 'Israel', 'Worldwide'],
+        featureList: [
+          'Electronic Signatures (Draw, Type, Upload)',
+          'SHA-256 Tamper-Evident Audit Certificates',
+          'Google Drive Bring Your Own Storage (BYOS)',
+          'AI Agreement Summary & AI Template Builder (Zero-Training)',
+          'REST API, Embedded Signing & HMAC-SHA256 Webhooks',
+          'Granular Team RBAC & TOTP 2FA',
+        ],
         offers: {
           '@type': 'AggregateOffer',
           priceCurrency: 'USD',
           lowPrice: '0',
           highPrice: '19',
           offerCount: 3,
+          url: `https://nexgn.cloud/${currentLng}/pricing`,
         },
         publisher: { '@id': 'https://nexgn.cloud/#organization' },
       },
@@ -567,6 +562,7 @@ const Home = () => {
       <SEOHead
         title={seoTitle}
         description={seoDescription}
+        keywords={seoKeywords}
         url="/"
         preloadImage="/hero-image.webp"
         schema={schema}
@@ -613,12 +609,15 @@ const Home = () => {
 
           <div className={styles.legalStrip} data-a="hero-fade">
             <span className={styles.legalLead}>
-              {tr('hero.legal', 'Legally valid in India, the US and the EU')}
+              {tr(
+                'hero.legal',
+                'Legally valid in India, US, UK, EU, South Korea, Brazil, Israel & worldwide'
+              )}
             </span>
             <ul className={styles.tags}>
               {TRUST_TAGS.map((tag) => (
-                <li key={tag} className={styles.tag} data-a="hero-tag">
-                  {tag}
+                <li key={tag.key} className={styles.tag} data-a="hero-tag">
+                  {tr(`hero.tags.${tag.key}`, tag.label)}
                 </li>
               ))}
             </ul>
@@ -823,7 +822,7 @@ const Home = () => {
                     <img
                       className={styles.cardMedia}
                       src={IMAGES[card.key]}
-                      alt={card.alt}
+                      alt={tr(`law.${card.key}.alt`, card.alt)}
                       width="807"
                       height="615"
                       loading={cardIdx === 0 ? 'eager' : 'lazy'}
@@ -831,7 +830,12 @@ const Home = () => {
                       decoding="async"
                     />
                   ) : (
-                    <div className={styles.cardMedia} data-k={card.key} role="img" aria-label={card.alt} />
+                    <div
+                      className={styles.cardMedia}
+                      data-k={card.key}
+                      role="img"
+                      aria-label={tr(`law.${card.key}.alt`, card.alt)}
+                    />
                   )}
                 </div>
                 <h3 className={styles.cardTitle} data-a="card-text">
@@ -959,7 +963,7 @@ const Home = () => {
                       <hr className={styles.divider} />
 
                       <ul className={styles.features}>
-                        {plan.features.map((f) => (
+                        {plan.features.map((f, fIdx) => (
                           <li key={f.label} className={styles.feature}>
                             <span
                               className={`${styles.tick} ${f.on ? styles.tickOn : styles.tickOff}`}
@@ -968,8 +972,8 @@ const Home = () => {
                               {f.on ? <FiCheck /> : <FiX />}
                             </span>
                             <span>
-                              {f.label}
-                              {!f.on && <span className={styles.srOnly}> (not included)</span>}
+                              {tr(`pricing.${plan.key}.f${fIdx + 1}`, f.label)}
+                              {!f.on && <span className={styles.srOnly}> ({tr('pricing.notIncluded', 'not included')})</span>}
                             </span>
                           </li>
                         ))}

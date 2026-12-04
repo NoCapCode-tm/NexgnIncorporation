@@ -191,7 +191,7 @@ const AlternativesHub = ({ currentLng }) => {
       },
       buildBreadcrumbs(currentLng, [
         { name: t('nav.home', 'Home'), url: '/' },
-        { name: t('alternatives.hero.title2', '24 eSignature Platforms.'), url: '/alternatives' },
+        { name: t('nav.alternatives', 'Alternatives'), url: '/alternatives' },
       ]),
       {
         '@type': 'ItemList',
@@ -590,7 +590,7 @@ export const AlternativeCompare = () => {
       },
       buildBreadcrumbs(currentLang, [
         { name: t('nav.home', 'Home'), url: '/' },
-        { name: t('alternatives.hero.title2', 'Alternatives'), url: '/alternatives' },
+        { name: t('nav.alternatives', 'Alternatives'), url: '/alternatives' },
         { name: `${t('alternatives.hero.title1', 'Nexgn vs')} ${compData.name}`, url: pagePath },
       ]),
       {
