@@ -1,0 +1,17 @@
+.monoCode {
+  font-family: 'JetBrains Mono', 'DM Mono', monospace;
+  font-size: 0.88em;
+  background: #eff2f3;
+  color: #0d1017;
+  padding: 0.14rem 0.42rem;
+  border-radius: 4px;
+}
+
+.statusRow {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.65rem;
+  background: #0d1017;
+  display: inline-flex;
+  max-width: 100%;
+}

@@ -1,0 +1,33 @@
+.filterPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1.1rem;
+}
+
+.filterPill {
+  border: 1px solid #e6e8eb;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #5b6270;
+  padding: 0.36rem 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.filterPillActive {
+  background: #0d1017;
+  border-color: #0d1017;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.eventCode,
+.mono {
+  font-family: 'JetBrains Mono', 'DM Mono', monospace;
+  font-size: 0.84em;
+  background: #eff2f3;
+  color: #0d1017;
+  padding: 0.14rem 0.42rem;
+  border-radius: 4px;
+}

@@ -1,0 +1,243 @@
+/* Clean Developer documentation blocks designed strictly for <ProductLayout> */
+
+.tableCard {
+  margin-top: max(1rem, 1.4vw);
+  background: #ffffff;
+  border: 1px solid #e6e8eb;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.tableScroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 540px;
+  font-size: clamp(0.84rem, 0.25vw + 0.76rem, 1.02rem);
+}
+
+.table thead th {
+  text-align: left;
+  padding: 0.78rem 1rem;
+  background: #eff2f3;
+  border-bottom: 1px solid #e6e8eb;
+  font-size: 0.78em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #0d1017;
+}
+
+.table tbody td {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid #f1f3f5;
+  color: #4b5563;
+  line-height: 1.5;
+  vertical-align: top;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Action Strip */
+.actionRow {
+  margin-top: max(1.1rem, 1.5vw);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.btnPrimary,
+.btnSecondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  padding: 0.72em 1.25em;
+  border-radius: 0.55rem;
+  font-size: clamp(0.85rem, 0.22vw + 0.78rem, 1.02rem);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btnPrimary {
+  background: #ed040f;
+  border: 1px solid #ed040f;
+  color: #ffffff;
+}
+
+.btnPrimary:hover {
+  background: #d1030d;
+  border-color: #d1030d;
+}
+
+.btnSecondary {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  color: #0d1017;
+}
+
+.btnSecondary:hover {
+  border-color: #0d1017;
+  background: #f8f9fa;
+}
+
+@media (max-width: 480px) {
+  .actionRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btnPrimary,
+  .btnSecondary {
+    width: 100%;
+  }
+}
+
+/* Cards Grid */
+.cardsGrid {
+  margin-top: max(1rem, 1.4vw);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.85rem, 1.2vw, 1.35rem);
+}
+
+.cardsGrid[data-cols='3'] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 780px) {
+  .cardsGrid,
+  .cardsGrid[data-cols='3'] {
+    grid-template-columns: 1fr;
+  }
+}
+
+.infoCard {
+  background: #ffffff;
+  border: 1px solid #e6e8eb;
+  border-radius: 0.75rem;
+  padding: clamp(1rem, 1.4vw, 1.4rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.infoHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.badge {
+  padding: 0.16rem 0.52rem;
+  border-radius: 999px;
+  background: #eff2f3;
+  color: #0d1017;
+  font-family: 'JetBrains Mono', 'DM Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.infoTitle {
+  margin: 0;
+  font-size: clamp(1rem, 0.3vw + 0.92rem, 1.2rem);
+  font-weight: 600;
+  color: #0d1017;
+}
+
+.infoDesc {
+  margin: 0;
+  flex: 1 1 auto;
+  font-size: clamp(0.86rem, 0.22vw + 0.78rem, 1.02rem);
+  line-height: 1.55;
+  color: #5b6270;
+}
+
+.infoLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  width: fit-content;
+  margin-top: 0.2rem;
+  font-size: clamp(0.84rem, 0.2vw + 0.76rem, 0.98rem);
+  font-weight: 600;
+  color: #ed040f;
+  text-decoration: none;
+}
+
+.infoLink:hover {
+  text-decoration: underline;
+}
+
+/* Copyable Command Row */
+.copyRowCard {
+  background: #ffffff;
+  border: 1px solid #e6e8eb;
+  border-radius: 0.65rem;
+  padding: 0.75rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.copyTop {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  justify-content: space-between;
+}
+
+.copyLabel {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6b7280;
+}
+
+.copyCode {
+  flex: 1 1 12rem;
+  font-family: 'JetBrains Mono', 'DM Mono', monospace;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #0d1017;
+  word-break: break-all;
+}
+
+.copyIconBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.28rem 0.6rem;
+  border-radius: 0.42rem;
+  border: 1px solid #d1d5db;
+  background: #f8f9fa;
+  color: #0d1017;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.copyDesc {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #5b6270;
+}

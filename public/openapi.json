@@ -1,0 +1,249 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Nexgn REST API v2",
+    "version": "2.0.0",
+    "summary": "Programmable eSignatures, Embedded Signing, VaultLink BYOS, and Webhooks.",
+    "description": "Production & Sandbox JSON REST API for Nexgn. Uses normalized resolution-independent PDF coordinates (0.0 to 1.0), SHA-256 sealing, and HMAC-SHA256 webhooks.",
+    "contact": {
+      "name": "Nexgn API Engineering",
+      "url": "https://nexgn.cloud/en/developers",
+      "email": "help@nexgn.cloud"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.nexgn.cloud/v2",
+      "description": "Production & Sandbox Environment (routed by nxg_live_ vs nxg_test_ API key)"
+    }
+  ],
+  "security": [{ "bearerAuth": [] }],
+  "tags": [
+    { "name": "Agreements", "description": "Create, send, inspect, remind, revoke, and download agreements" },
+    { "name": "Embedded Signing", "description": "Short-lived tokens for in-app iframe and React signing" },
+    { "name": "Templates", "description": "Reusable templates, role mappings, and reusable links" },
+    { "name": "Directory", "description": "Workspace contacts and bulk CSV directory sync" },
+    { "name": "VaultLink", "description": "BYOS Google Drive and Dedicated Storage configuration & sync logs" },
+    { "name": "Webhooks", "description": "HMAC-SHA256 event subscriptions and test deliveries" }
+  ],
+  "paths": {
+    "/agreements": {
+      "post": {
+        "tags": ["Agreements"],
+        "operationId": "createAgreement",
+        "summary": "Create & Dispatch Agreement",
+        "description": "Creates an agreement envelope from PDFs or a saved template, places fields using normalized percentages (0.0–1.0), and dispatches via email, WhatsApp Labs, or embedded mode."
+      },
+      "get": {
+        "tags": ["Agreements"],
+        "operationId": "listAgreements",
+        "summary": "List Agreements",
+        "description": "Paginated list of workspace agreements filtered by lifecycle tab, status, search query, or folder."
+      }
+    },
+    "/agreements/upload": {
+      "post": {
+        "tags": ["Agreements"],
+        "operationId": "uploadAndMergePdfs",
+        "summary": "Upload & Merge PDFs",
+        "description": "Uploads up to 5 PDF documents via multipart/form-data and merges them sequentially into a draft agreement source."
+      }
+    },
+    "/agreements/{id}": {
+      "get": {
+        "tags": ["Agreements"],
+        "operationId": "getAgreementById",
+        "summary": "Retrieve Agreement & Audit Trail",
+        "description": "Returns signer statuses, placed widgets, SHA-256 checksum, UTC event log, and VaultLink target metadata."
+      }
+    },
+    "/agreements/{id}/remind": {
+      "post": {
+        "tags": ["Agreements"],
+        "operationId": "sendAgreementReminder",
+        "summary": "Send Reminder",
+        "description": "Triggers an immediate notification to all pending signers in the active routing step."
+      }
+    },
+    "/agreements/{id}/extend": {
+      "post": {
+        "tags": ["Agreements"],
+        "operationId": "extendAgreementExpiry",
+        "summary": "Extend Expiry",
+        "description": "Extends the agreement expiration timestamp without regenerating existing signing links."
+      }
+    },
+    "/agreements/{id}/revoke": {
+      "post": {
+        "tags": ["Agreements"],
+        "operationId": "revokeAgreement",
+        "summary": "Revoke / Cancel",
+        "description": "Voids an in-progress agreement, invalidating pending signer links and logging revocation in the audit trail."
+      }
+    },
+    "/agreements/{id}/certificate": {
+      "get": {
+        "tags": ["Agreements"],
+        "operationId": "downloadExecutedAssets",
+        "summary": "Download Executed PDF & Audit Certificate",
+        "description": "Returns pre-signed streaming URLs for the sealed PDF and forensic SHA-256 Audit Certificate."
+      }
+    },
+    "/embedded/sessions": {
+      "post": {
+        "tags": ["Embedded Signing"],
+        "operationId": "createEmbeddedSession",
+        "summary": "Generate Signer Session Token",
+        "description": "Mints a single-use, 15-minute TTL signingToken scoped to one signer and allowed frame-ancestors origins."
+      }
+    },
+    "/embedded/sessions/{token}": {
+      "get": {
+        "tags": ["Embedded Signing"],
+        "operationId": "getEmbeddedSessionStatus",
+        "summary": "Get Session Status",
+        "description": "Checks validity, remaining TTL, and signature state of an embedded signing token."
+      }
+    },
+    "/templates": {
+      "get": {
+        "tags": ["Templates"],
+        "operationId": "listTemplates",
+        "summary": "List Templates",
+        "description": "Lists workspace and library templates with configured roles and reusable link flags."
+      }
+    },
+    "/templates/{id}": {
+      "get": {
+        "tags": ["Templates"],
+        "operationId": "getTemplateById",
+        "summary": "Retrieve Template & Roles",
+        "description": "Returns full field placement coordinates, named roles, and default routing rules for a template."
+      }
+    },
+    "/templates/{id}/agreements": {
+      "post": {
+        "tags": ["Templates"],
+        "operationId": "createFromTemplate",
+        "summary": "Create Agreement from Template",
+        "description": "Instantiates and dispatches a live or sandbox agreement by mapping template roles to signer details and pre-fill values."
+      }
+    },
+    "/templates/{id}/link": {
+      "patch": {
+        "tags": ["Templates"],
+        "operationId": "updateReusableLink",
+        "summary": "Manage Reusable Link",
+        "description": "Enables, pauses, or updates access controls for a public self-serve template signing URL."
+      }
+    },
+    "/contacts": {
+      "get": {
+        "tags": ["Directory"],
+        "operationId": "listContacts",
+        "summary": "List Contacts",
+        "description": "Returns searchable workspace contacts with E.164 phone numbers and grouping tags."
+      },
+      "post": {
+        "tags": ["Directory"],
+        "operationId": "createContact",
+        "summary": "Create Contact",
+        "description": "Adds a verified contact record to the organization directory."
+      }
+    },
+    "/contacts/bulk": {
+      "post": {
+        "tags": ["Directory"],
+        "operationId": "bulkImportContacts",
+        "summary": "Bulk Import Contacts",
+        "description": "Imports up to 2,000 contact rows asynchronously with duplicate-email validation."
+      }
+    },
+    "/contacts/{id}": {
+      "delete": {
+        "tags": ["Directory"],
+        "operationId": "deleteContact",
+        "summary": "Delete Contact",
+        "description": "Removes a contact from the workspace directory while preserving historical audit logs."
+      }
+    },
+    "/vaultlink/config": {
+      "get": {
+        "tags": ["VaultLink"],
+        "operationId": "getVaultLinkConfig",
+        "summary": "Get Storage Configuration",
+        "description": "Returns active storage mode (byos_google_drive or nexgn_vault), target folder ID, and OAuth token health."
+      }
+    },
+    "/vaultlink/logs": {
+      "get": {
+        "tags": ["VaultLink"],
+        "operationId": "getVaultLinkLogs",
+        "summary": "Get Sync Activity Logs",
+        "description": "Lists archival sync jobs across executed PDFs and Audit Certificates, including 7-day buffer retry states."
+      }
+    },
+    "/vaultlink/retry/{jobId}": {
+      "post": {
+        "tags": ["VaultLink"],
+        "operationId": "retryVaultLinkSync",
+        "summary": "Retry Failed Sync",
+        "description": "Re-queues a buffered agreement archival job after OAuth refresh or storage quota recovery."
+      }
+    },
+    "/webhooks": {
+      "post": {
+        "tags": ["Webhooks"],
+        "operationId": "createWebhookEndpoint",
+        "summary": "Register Endpoint",
+        "description": "Subscribes a public HTTPS URL to selected agreement and VaultLink events and returns a whsec_ signing secret."
+      },
+      "get": {
+        "tags": ["Webhooks"],
+        "operationId": "listWebhookEndpoints",
+        "summary": "List Endpoints",
+        "description": "Lists configured webhook endpoints, subscribed events, and delivery health status."
+      }
+    },
+    "/webhooks/{id}/test": {
+      "post": {
+        "tags": ["Webhooks"],
+        "operationId": "testWebhookEndpoint",
+        "summary": "Send Test Event",
+        "description": "Sends a synthetic HMAC-SHA256 signed payload to verify endpoint reachability and signature logic."
+      }
+    },
+    "/webhooks/{id}": {
+      "delete": {
+        "tags": ["Webhooks"],
+        "operationId": "deleteWebhookEndpoint",
+        "summary": "Delete Endpoint",
+        "description": "Permanently unsubscribes a webhook URL and halts future retry attempts."
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Workspace API key prefixed with nxg_live_ or nxg_test_"
+      }
+    },
+    "schemas": {
+      "NormalizedField": {
+        "type": "object",
+        "required": ["type", "page", "signerEmail", "xPct", "yPct", "widthPct", "heightPct"],
+        "properties": {
+          "type": { "type": "string", "enum": ["signature", "initials", "date", "text", "checkbox"] },
+          "page": { "type": "integer", "minimum": 1 },
+          "signerEmail": { "type": "string", "format": "email" },
+          "xPct": { "type": "number", "minimum": 0, "maximum": 1 },
+          "yPct": { "type": "number", "minimum": 0, "maximum": 1 },
+          "widthPct": { "type": "number", "minimum": 0.01, "maximum": 1 },
+          "heightPct": { "type": "number", "minimum": 0.01, "maximum": 1 }
+        }
+      }
+    }
+  }
+}

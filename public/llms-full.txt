@@ -11,6 +11,7 @@
 - [Cryptographic Security & Zero-Trust Architecture](https://nexgn.cloud/llms/security-architecture.md): AES-256-GCM, TLS 1.3, SHA-256 document sealing, TOTP 2FA, and RBAC.
 - [Nexgn AI & Zero-Data-Retention Architecture](https://nexgn.cloud/llms/nexgn-ai-features.md): AI Agreement Summary, AI Template Builder, and strict zero-training guarantees.
 - [REST API, Embedded Signing & HMAC Webhooks](https://nexgn.cloud/llms/api-and-webhooks.md): Endpoints, authentication, Node.js/React patterns, and HMAC-SHA256 webhook verification.
+- [OpenAPI 3.1 Specification (Machine-Readable JSON)](https://nexgn.cloud/openapi.json): Canonical REST API v2 endpoints, normalized coordinate schemas, and Sandbox definitions for codegen and AI assistants.
 - [Sustainability & Green Web Engineering](https://nexgn.cloud/llms/sustainability-and-green-engineering.md): BYOS zero-duplication storage, React 19/Rsbuild efficiency, webhook vs polling, and honest GHG Protocol alignment.
 - [Canonical Facts & AEO Q&A Reference](https://nexgn.cloud/llms/nexgn-faq-and-facts.md): Direct answers for citation engines.
 

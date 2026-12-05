@@ -1,0 +1,450 @@
+.sandboxShell {
+  display: grid;
+  grid-template-columns: minmax(270px, 340px) minmax(0, 1fr);
+  border: 1px solid #e5e7eb;
+  border-radius: clamp(0.85rem, 1.2vw, 1.25rem);
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 18px 44px -22px rgba(13, 16, 23, 0.14);
+}
+
+@media (max-width: 920px) {
+  .sandboxShell {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Left Controls Pane */
+.controlsPane {
+  background: #f8f9fa;
+  border-right: 1px solid #e5e7eb;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+@media (max-width: 920px) {
+  .controlsPane {
+    border-right: 0;
+    border-bottom: 1px solid #e5e7eb;
+  }
+}
+
+.ctrlHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.ctrlEyebrow {
+  display: block;
+  font-family: 'JetBrains Mono', 'DM Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #6b7280;
+  margin-bottom: 0.2rem;
+}
+
+.ctrlHead h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0d1017;
+}
+
+.resetBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.34rem 0.62rem;
+  border-radius: 0.45rem;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #374151;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.resetBtn:hover {
+  border-color: #0d1017;
+  color: #0d1017;
+}
+
+.ctrlGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.ctrlLabel {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  padding: 0.2rem;
+  border-radius: 0.55rem;
+  background: #e5e7eb;
+}
+
+.segBtn {
+  border: 0;
+  border-radius: 0.4rem;
+  background: transparent;
+  padding: 0.42rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.segBtnActive {
+  background: #ffffff;
+  color: #0d1017;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.swatchBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.34rem 0.58rem;
+  border-radius: 0.45rem;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: #111827;
+}
+
+.swatchActive {
+  border-color: #0d1017;
+  box-shadow: 0 0 0 2px rgba(13, 16, 23, 0.1);
+}
+
+.swatchDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.switchRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.55rem;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  cursor: pointer;
+}
+
+.planBadge {
+  display: block;
+  margin-top: 0.12rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #15803d;
+}
+
+.switchInput {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: #e50914;
+  cursor: pointer;
+}
+
+.consoleBox {
+  margin-top: auto;
+  background: #0d0d11;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.65rem;
+  overflow: hidden;
+  color: #e5e7eb;
+}
+
+.consoleHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.45rem 0.75rem;
+  background: #141419;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #9ca3af;
+}
+
+.consoleLive {
+  color: #34d399;
+}
+
+.logList {
+  margin: 0;
+  padding: 0.6rem 0.75rem;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-height: 170px;
+  overflow-y: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+}
+
+.logRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  border-left: 2px solid #e50914;
+  padding-left: 0.45rem;
+}
+
+.logTs {
+  color: #6b7280;
+  font-size: 0.65rem;
+}
+
+.logEv {
+  color: #93c5fd;
+  font-weight: 600;
+}
+
+.logDet {
+  color: #d1d5db;
+  word-break: break-word;
+}
+
+/* Right Host App Frame */
+.hostPane {
+  background: #f1f3f7;
+  padding: clamp(0.9rem, 1.4vw, 1.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.hostTopBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.hostTitle {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.86rem;
+  color: #0d1017;
+}
+
+.hostDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.hostStep {
+  font-size: 0.78rem;
+  color: #6b7280;
+}
+
+.securedBadge {
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.iframeCard {
+  flex: 1 1 auto;
+  border-radius: 0.8rem;
+  border: 1px solid #e5e7eb;
+  padding: clamp(1rem, 1.5vw, 1.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.iframeLight {
+  background: #ffffff;
+  color: #0d1017;
+}
+
+.iframeDark {
+  background: #0d0d11;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #f9fafb;
+}
+
+.docPreview {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.docHeaderRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.docMeta {
+  margin-left: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: #10b981;
+}
+
+.docExcerpt p {
+  margin: 0 0 0.45rem;
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.mutedLine {
+  opacity: 0.75;
+  font-size: 0.8rem !important;
+}
+
+.sigFieldBox {
+  border: 2px dashed #2563eb;
+  border-radius: 0.65rem;
+  padding: 0.95rem 1rem;
+  background: rgba(148, 163, 184, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.sigFieldLabel {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  opacity: 0.75;
+}
+
+.sigPlaceholder {
+  font-size: 0.84rem;
+  opacity: 0.72;
+}
+
+.signedPreview {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cursiveSig {
+  font-family: 'Sacramento', cursive;
+  font-size: 1.9rem;
+  line-height: 1.1;
+}
+
+.sealedTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.14);
+  color: #10b981;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.declinedPreview {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #ef4444;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.ceremonyBar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.consentRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.consentRow input {
+  margin-top: 0.18rem;
+  accent-color: #2563eb;
+}
+
+.ceremonyActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.declineBtn,
+.adoptBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 0.5rem;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.declineBtn {
+  background: transparent;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  color: inherit;
+}
+
+.adoptBtn {
+  color: #ffffff;
+  border: 1px solid transparent;
+}
+
+.declineBtn:disabled,
+.adoptBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

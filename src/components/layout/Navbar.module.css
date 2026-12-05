@@ -542,6 +542,10 @@
     border-left: 2px solid rgba(237, 4, 15, 0.7);
     margin-left: 0.1rem;
   }
+  .mGroup {
+    min-width: 0;
+  }
+
   .mGroupTitle {
     margin: 0 0 0.35rem;
     font-size: 0.72rem;

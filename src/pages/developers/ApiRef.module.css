@@ -1,0 +1,239 @@
+.inlineCode {
+  font-family: 'JetBrains Mono', 'DM Mono', monospace;
+  font-size: 0.88em;
+  background: #eff2f3;
+  color: #0d1017;
+  padding: 0.14rem 0.4rem;
+  border-radius: 4px;
+}
+
+.filterToolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.searchWrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.58rem 0.85rem;
+  border-radius: 0.6rem;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  color: #6b7280;
+}
+
+.searchWrap input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: #0d1017;
+  outline: none;
+}
+
+.groupTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.groupBtn {
+  border: 1px solid #e6e8eb;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #5b6270;
+  padding: 0.34rem 0.78rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.groupBtnActive {
+  background: #0d1017;
+  border-color: #0d1017;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.epList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.epCard {
+  background: #ffffff;
+  border: 1px solid #e6e8eb;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  scroll-margin-top: 7.5rem;
+}
+
+.epSummaryBtn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+
+.epSummaryBtn:hover {
+  background: #f8f9fa;
+}
+
+.epLeft {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.epPath {
+  font-family: 'JetBrains Mono', 'DM Mono', monospace;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #0d1017;
+  word-break: break-all;
+}
+
+.epTitle {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #5b6270;
+}
+
+.epChevron {
+  color: #6b7280;
+  flex-shrink: 0;
+  display: inline-flex;
+}
+
+.epBody {
+  padding: 0.25rem 1rem 1.15rem;
+  border-top: 1px solid #f1f3f5;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.epDesc {
+  margin: 0.55rem 0 0;
+  font-size: clamp(0.86rem, 0.22vw + 0.78rem, 1.02rem);
+  line-height: 1.55;
+  color: #4b5563;
+}
+
+.scopeTag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  background: #f1f3f5;
+  color: #475569;
+  padding: 0.14rem 0.45rem;
+  border-radius: 4px;
+}
+
+.fieldCell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.fieldCell code {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  color: #0d1017;
+}
+
+.req {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #ed040f;
+  text-transform: uppercase;
+}
+
+.codeWrap {
+  min-width: 0;
+}
+
+.tryBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  padding: 0.65rem;
+  border-radius: 0.6rem;
+  background: #0d0d11;
+}
+
+.tryKeyWrap {
+  flex: 1 1 13rem;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.65rem;
+  border-radius: 0.42rem;
+  background: #141419;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #9ca3af;
+}
+
+.tryKeyWrap input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  color: #ffffff;
+  outline: none;
+}
+
+.tryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.48rem 0.9rem;
+  border: 0;
+  border-radius: 0.42rem;
+  background: #ed040f;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tryOut {
+  background: #0d0d11;
+  border-radius: 0.55rem;
+  padding: 0.7rem 0.85rem;
+  color: #d1d5db;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  overflow-x: auto;
+}
+
+.tryOut pre {
+  margin: 0.4rem 0 0;
+  white-space: pre;
+}
+
+.okStatus {
+  color: #34d399;
+  font-weight: 700;
+}
+
+.errStatus {
+  color: #f87171;
+  font-weight: 700;
+}
