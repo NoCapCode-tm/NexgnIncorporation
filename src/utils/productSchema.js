@@ -30,6 +30,29 @@ export const buildProductOffers = (pricingUrl) => [
 ];
 
 /**
+ * Shared schema.org Product node builder compliant with Google Product Rich Results
+ * (uses valid Offer objects with price, priceCurrency, availability, and url rather than
+ * SoftwareApplication, which requires user-submitted aggregateRating or review in Google).
+ */
+export const buildProductNode = ({
+  url,
+  name = 'Nexgn',
+  description = '',
+  offers = null,
+  pricingUrl = `${SITE}/en/pricing`,
+}) => ({
+  '@type': 'Product',
+  '@id': `${url}#product`,
+  name: /^nexgn\b/i.test(name) ? name : `Nexgn ${name}`,
+  description,
+  url,
+  image: `${SITE}/android-chrome-512x512.png`,
+  brand: { '@type': 'Brand', name: 'Nexgn' },
+  category: 'Business software > Electronic signature',
+  offers: offers || buildProductOffers(pricingUrl),
+});
+
+/**
  * schema.org Product for a single /products/<slug> URL (clears Ahrefs "Product page missing Product schema").
  * Returns null for anything that is not a product detail URL (/products itself, /solutions/..., etc.).
  *
@@ -58,14 +81,11 @@ export const buildProductSchema = ({ pathname, lng = 'en', sections = [], hubTit
 
   return {
     '@context': 'https://schema.org',
-    '@type': 'Product',
-    '@id': `${url}#product`,
-    name: `Nexgn ${name}`.replace(/^Nexgn Nexgn/i, 'Nexgn'),
-    description,
-    url,
-    image: `${SITE}/android-chrome-512x512.png`,
-    brand: { '@type': 'Brand', name: 'Nexgn' },
-    category: 'Business software > Electronic signature',
-    offers: buildProductOffers(`${SITE}/${lng}/pricing`),
+    ...buildProductNode({
+      url,
+      name: `Nexgn ${name}`.replace(/^Nexgn Nexgn/i, 'Nexgn'),
+      description,
+      pricingUrl: `${SITE}/${lng}/pricing`,
+    }),
   };
 };

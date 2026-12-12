@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { FiArrowRight, FiCheck, FiX } from 'react-icons/fi';
 import gsap from 'gsap';
 import { SEOHead, buildBreadcrumbs, ORGANIZATION_ID } from '../../components/seo/SEOHead';
+import { buildProductNode } from '../../utils/productSchema';
 import CtaBanner from '../../components/common/CtaBanner';
 import usePricingAnimations from '../../hooks/usePricingAnimations';
 import styles from './Pricing.module.css';
@@ -243,7 +244,7 @@ const Pricing = () => {
   );
   const pageUrl = `https://nexgn.cloud/${currentLng}/pricing`;
 
-  // Full Structured Data Graph (WebPage + BreadcrumbList + SoftwareApplication + FAQPage)
+  // Full Structured Data Graph (WebPage + BreadcrumbList + Product + FAQPage)
   const pricingSchema = {
     '@graph': [
       {
@@ -255,16 +256,16 @@ const Pricing = () => {
         inLanguage: currentLng,
         isPartOf: { '@id': 'https://nexgn.cloud/#website' },
         about: { '@id': ORGANIZATION_ID },
+        mainEntity: { '@id': `${pageUrl}#product` },
       },
       buildBreadcrumbs(currentLng, [
         { name: t('nav.home', 'Home'), url: '/' },
         { name: t('nav.pricing', 'Pricing'), url: '/pricing' },
       ]),
-      {
-        '@type': 'SoftwareApplication',
+      buildProductNode({
+        url: pageUrl,
         name: 'Nexgn eSignature Platform',
-        applicationCategory: 'BusinessApplication',
-        operatingSystem: 'Web, iOS, Android',
+        description: seoDescription,
         offers: PLANS.map((plan) => {
           const { perMonth } = priceInfo(plan.price[currency], billing);
           return {
@@ -277,8 +278,7 @@ const Pricing = () => {
             url: `${SIGNUP_URL}?plan=${plan.key}`,
           };
         }),
-        publisher: { '@id': ORGANIZATION_ID },
-      },
+      }),
       {
         '@type': 'FAQPage',
         mainEntity: FAQS.map((item, i) => ({

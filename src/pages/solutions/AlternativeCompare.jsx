@@ -12,8 +12,8 @@ import {
   FiSliders,
   FiX,
 } from 'react-icons/fi';
-import { SEOHead, buildBreadcrumbs, buildArticleNode, ORGANIZATION_ID } from '../../components/seo/SEOHead';
-import { buildProductOffers } from '../../utils/productSchema';
+import { SEOHead, buildBreadcrumbs, buildArticleNode } from '../../components/seo/SEOHead';
+import { buildProductNode } from '../../utils/productSchema';
 import CtaBanner from '../../components/common/CtaBanner';
 import useSecurityAnimations from '../../hooks/useSecurityAnimations';
 import {
@@ -625,20 +625,12 @@ export const AlternativeCompare = () => {
         { name: t('nav.alternatives', 'Alternatives'), url: '/alternatives' },
         { name: `${t('alternatives.hero.title1', 'Nexgn vs')} ${compData.name}`, url: pagePath },
       ]),
-      {
-        '@type': 'SoftwareApplication',
-        name: 'Nexgn',
-        applicationCategory: 'BusinessApplication',
-        operatingSystem: 'Web, iOS, Android',
-        featureList: [
-          baseline.envelopeModel,
-          baseline.storageOwnership,
-          baseline.apiAccess,
-          baseline.securityStack,
-        ],
-        offers: buildProductOffers(`https://nexgn.cloud/${currentLang}/pricing`),
-        publisher: { '@id': ORGANIZATION_ID },
-      },
+      buildProductNode({
+        url: pageUrl,
+        name: 'Nexgn eSignature',
+        description: seoDescription,
+        pricingUrl: `https://nexgn.cloud/${currentLang}/pricing`,
+      }),
       {
         '@type': 'FAQPage',
         mainEntity: visibleFaqs.map((f) => ({

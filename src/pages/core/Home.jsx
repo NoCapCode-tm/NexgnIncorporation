@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { FiArrowRight, FiCheck, FiCheckCircle, FiCommand, FiEdit2, FiFileText, FiStar, FiX } from 'react-icons/fi';
 import { PiHandFist } from 'react-icons/pi';
 import { SEOHead } from '../../components/seo/SEOHead';
-import { buildProductOffers } from '../../utils/productSchema';
+import { buildProductNode } from '../../utils/productSchema';
 import CtaBanner from '../../components/common/CtaBanner';
 import ImpactStats from '../../components/common/ImpactStats';
 import useHomeAnimations from '../../hooks/useHomeAnimations';
@@ -525,26 +525,26 @@ const Home = () => {
     'free eSignature software, electronic signature platform, digital signature India IT Act BSA, US ESIGN UETA, UK eIDAS, South Korea Electronic Signature Act, Brazil Law 14.063 ICP-Brasil, Israel Electronic Signature Law, Google Drive BYOS contracts'
   );
 
+  const homeUrl = `https://nexgn.cloud/${currentLng}`;
   const schema = {
     '@graph': [
       {
-        '@type': 'SoftwareApplication',
-        name: 'Nexgn eSignature',
-        applicationCategory: 'BusinessApplication',
-        operatingSystem: 'Web, iOS, Android',
+        '@type': 'WebPage',
+        '@id': `${homeUrl}#webpage`,
+        url: homeUrl,
+        name: seoTitle,
         description: seoDescription,
         inLanguage: currentLng,
-        featureList: [
-          'Electronic Signatures (Draw, Type, Upload)',
-          'SHA-256 Tamper-Evident Audit Certificates',
-          'Google Drive Bring Your Own Storage (BYOS)',
-          'AI Agreement Summary & AI Template Builder (Zero-Training)',
-          'REST API, Embedded Signing & HMAC-SHA256 Webhooks',
-          'Granular Team RBAC & TOTP 2FA',
-        ],
-        offers: buildProductOffers(`https://nexgn.cloud/${currentLng}/pricing`),
-        publisher: { '@id': 'https://nexgn.cloud/#organization' },
+        isPartOf: { '@id': 'https://nexgn.cloud/#website' },
+        about: { '@id': 'https://nexgn.cloud/#organization' },
+        mainEntity: { '@id': `${homeUrl}#product` },
       },
+      buildProductNode({
+        url: homeUrl,
+        name: 'Nexgn eSignature',
+        description: seoDescription,
+        pricingUrl: `https://nexgn.cloud/${currentLng}/pricing`,
+      }),
     ],
   };
 
