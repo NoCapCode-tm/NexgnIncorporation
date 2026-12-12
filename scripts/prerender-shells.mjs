@@ -21,6 +21,12 @@ const DIST = path.resolve('dist');
 const SITE = 'https://nexgn.cloud';
 const ROOT_SOURCE = '/en'; // https://nexgn.cloud/ serves a copy of /en (canonical points at /en)
 
+const disableEmailObfuscation = (html) =>
+  html.replace(/<body([^>]*)>([\s\S]*?)<\/body>/i, (_, attrs, inner) => {
+    const clean = inner.replace(/<!--\/?email_off-->/gi, '').trim();
+    return `<body${attrs}>\n<!--email_off-->\n${clean}\n<!--/email_off-->\n</body>`;
+  });
+
 const readSitemap = async () => {
   for (const file of [path.join(DIST, 'sitemap.xml'), path.resolve('public', 'sitemap.xml')]) {
     try {
@@ -209,13 +215,6 @@ const normalizeHead = (html, pathname) => {
   social += setMeta('name', 'twitter:description', description);
   social += setMeta('name', 'twitter:image', ogImage);
   social += setMeta('name', 'twitter:image:alt', title);
-
-const disableEmailObfuscation = (html) =>
-  html.replace(/<body([^>]*)>([\s\S]*?)<\/body>/i, (full, attrs, inner) =>
-    inner.includes('<!--email_off-->')
-      ? full
-      : `<body${attrs}>\n<!--email_off-->\n${inner.trim()}\n<!--/email_off-->\n</body>`
-  );
 
   head = head.replace(/\n{3,}/g, '\n\n').replace(/\s+$/, '\n');
   return { html: disableEmailObfuscation(head + links + social + rest), title, description };
