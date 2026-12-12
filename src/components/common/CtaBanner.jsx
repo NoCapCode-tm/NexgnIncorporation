@@ -28,8 +28,8 @@ const DEFAULT_IMAGE = findCommonImage('cta');
      title="Start signing documents"
      highlight="signing"                   // optional word(s) of the title shown in red
      text="Start signing documents the simpler way..."
-     primary={{ label: 'Create your free account', href: 'https://sign.nexgn.cloud/signup' }}
-     secondary={{ label: 'Login', href: 'https://sign.nexgn.cloud/login' }}
+     primary={{ label: 'Create your free account', href: 'https://sign.nexgn.cloud/signup/' }}
+     secondary={{ label: 'Login', href: 'https://sign.nexgn.cloud/login/' }}
    />
 
    primary / secondary accept either  href  (external link) or  to  (in-app route, uses <Link>).

@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FiArrowRight, FiCheck, FiClock, FiEdit3, FiGlobe, FiMonitor, FiShield } from 'react-icons/fi';
-import { SEOHead } from '../../components/seo/SEOHead';
+import { SEOHead, buildArticleSchema } from '../../components/seo/SEOHead';
 import useSecurityAnimations from '../../hooks/useSecurityAnimations';
 import styles from './Security.module.css';
 
@@ -199,36 +199,35 @@ const Security = () => {
   const seoTitle = tr('seo.title', 'Security & Data Protection');
   const seoDescription = tr(
     'seo.description',
-    'Enterprise-grade eSignature security: bring-your-own-storage privacy, AES-256-GCM and TLS 1.3 encryption, zero-trust access, SHA-256 tamper-evident hashing, and court-admissible audit certificates.'
+    'Enterprise eSignature security featuring BYOS Google Drive privacy, AES-256-GCM encryption, zero-trust access, and SHA-256 audit certificates.'
   );
 
-  // Structured data: page + breadcrumb trail (url must match the SEOHead `url` prop)
-  const schema = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'WebPage',
-        '@id': `https://nexgn.cloud/${currentLng}/trust/security#webpage`,
-        url: `https://nexgn.cloud/${currentLng}/trust/security`,
-        name: `${seoTitle} | Nexgn`,
-        description: seoDescription,
-        inLanguage: currentLng,
-        isPartOf: { '@type': 'WebSite', name: 'Nexgn', url: 'https://nexgn.cloud' },
-      },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: t('nav.home', 'Home'), item: `https://nexgn.cloud/${currentLng}` },
-          { '@type': 'ListItem', position: 2, name: t('nav.trust', 'Trust Center'), item: `https://nexgn.cloud/${currentLng}/trust` },
-          { '@type': 'ListItem', position: 3, name: tr('seo.breadcrumb', 'Security'), item: `https://nexgn.cloud/${currentLng}/trust/security` },
-        ],
-      },
+  const pageUrl = `https://nexgn.cloud/${currentLng}/trust/security`;
+  const schema = buildArticleSchema({
+    type: 'TechArticle',
+    url: pageUrl,
+    name: `${seoTitle} | Nexgn`,
+    headline: seoTitle,
+    description: seoDescription,
+    inLanguage: currentLng,
+    section: 'Security Architecture',
+    breadcrumbs: [
+      { name: t('nav.home', 'Home'), url: '/' },
+      { name: t('nav.trust', 'Trust Center'), url: '/trust' },
+      { name: tr('seo.breadcrumb', 'Security'), url: '/trust/security' },
     ],
-  };
+  });
 
   return (
     <div className={styles.page} ref={rootRef}>
-      <SEOHead title={seoTitle} description={seoDescription} url="/trust/security" schema={schema} />
+      <SEOHead
+        title={seoTitle}
+        description={seoDescription}
+        url="/trust/security"
+        type="article"
+        articleMeta={{ publishedTime: '2026-06-01', modifiedTime: '2026-12-12', section: 'Security Architecture' }}
+        schema={schema}
+      />
 
       {/* ============ 1. HERO (photo + frosted card) ============ */}
       <section className={styles.hero} data-s="hero">

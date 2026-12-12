@@ -36,7 +36,7 @@ const ProductOverview = () => {
   const seoTitle = tr('seo.title', 'Core Agreement Products | Nexgn');
   const seoDescription = tr(
     'seo.description',
-    'Explore Nexgn’s core agreement products: legally binding eSignature, drag-and-drop Document Editor, reusable Templates, and automated Agreement Workflows & Scheduler.'
+    'Explore Nexgn core agreement products: legally binding eSignature, drag-and-drop Document Editor, reusable Templates, and automated Workflows.'
   );
 
   // Memoized so ProductLayout never re-triggers effects unnecessarily on re-renders

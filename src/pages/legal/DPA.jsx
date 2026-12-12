@@ -1,24 +1,45 @@
 import React from 'react';
+import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FiDownload } from 'react-icons/fi';
-import { SEOHead } from '../../components/seo/SEOHead';
+import { SEOHead, buildArticleSchema } from '../../components/seo/SEOHead';
 import Reveal from '../../components/common/Reveal';
 import { LegalHero } from '../../components/legal/LegalLayout';
 import styles from './DPA.module.css';
 
+const LANGS = ['en', 'es', 'hi'];
+
 const DPA = () => {
   const { t } = useTranslation();
+  const { lng } = useParams();
+  const currentLng = LANGS.includes(lng) ? lng : 'en';
   const tr = (key, fallback) => t(`legal.dpa.${key}`, fallback);
 
   const seoTitle = tr('seo.title', 'Data Processing Addendum (DPA) | Nexgn Legal Hub');
   const seoDescription = tr(
     'seo.description',
-    'Download the Nexgn Data Processing Addendum (DPA) covering EU GDPR, UK GDPR, India DPDP Act, Brazil LGPD, South Korea PIPA, and Israel Privacy Law commitments.'
+    'Download the Nexgn Data Processing Addendum (DPA) covering EU GDPR, UK GDPR, India DPDP Act, Brazil LGPD, South Korea PIPA, and Israel Privacy Law.'
   );
+  const pageUrl = `https://nexgn.cloud/${currentLng}/legal/dpa`;
+  const schema = buildArticleSchema({
+    url: pageUrl,
+    name: seoTitle,
+    headline: seoTitle,
+    description: seoDescription,
+    inLanguage: currentLng,
+    section: 'Legal Policy',
+  });
 
   return (
     <div className={styles.page}>
-      <SEOHead title={seoTitle} description={seoDescription} url="/legal/dpa" />
+      <SEOHead
+        title={seoTitle}
+        description={seoDescription}
+        url="/legal/dpa"
+        type="article"
+        articleMeta={{ publishedTime: '2026-06-01', modifiedTime: '2026-12-12', section: 'Legal Policy' }}
+        schema={schema}
+      />
 
       <LegalHero
         align="center"

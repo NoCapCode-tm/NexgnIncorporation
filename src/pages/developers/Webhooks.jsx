@@ -182,10 +182,10 @@ const Webhooks = () => {
       align="center"
       navHeader="WEBHOOKS"
       sections={sections}
-      seoTitle={tr('seo.title', 'Real-Time Agreement Webhooks & HMAC Verification | Nexgn Developers')}
+      seoTitle={tr('seo.title', 'Real-Time Agreement Webhooks & HMAC Security | Nexgn')}
       seoDescription={tr(
         'seo.description',
-        'Receive HMAC-SHA256 signed HTTP POST notifications for agreement and VaultLink events.'
+        'Receive HMAC-SHA256 signed HTTP POST webhook notifications for document sent, viewed, signed, completed, and VaultLink storage milestones.'
       )}
       seoKeywords="Nexgn webhooks v2, HMAC-SHA256 verification, agreement.completed webhook, v1 hooks deprecation"
       seoUrl="/developers/webhooks"

@@ -10,7 +10,7 @@ import {
   FiSlash,
   FiToggleRight,
 } from 'react-icons/fi';
-import { SEOHead } from '../../components/seo/SEOHead';
+import { SEOHead, buildArticleSchema } from '../../components/seo/SEOHead';
 import usePrivacyAnimations from '../../hooks/usePrivacyAnimations';
 import styles from './Privacy.module.css';
 
@@ -148,10 +148,10 @@ const Privacy = () => {
   const rootRef = useRef(null);
   usePrivacyAnimations(rootRef, { lng: currentLng });
 
-  const seoTitle = tr('seo.title', 'Privacy Center');
+  const seoTitle = tr('seo.title', 'Privacy Center & Zero-Training AI');
   const seoDescription = tr(
     'seo.description',
-    'Your agreements are your business. Learn how Nexgn minimizes data collection, never sells your data, never trains AI on your contracts, and supports GDPR, DPDP and CCPA compliance.'
+    'Learn how Nexgn minimizes data collection, never sells user data or trains AI on your contracts, and supports GDPR, DPDP Act, and CCPA compliance.'
   );
 
   const seoKeywords = tr(
@@ -160,32 +160,32 @@ const Privacy = () => {
   );
 
   const pageUrl = `https://nexgn.cloud/${currentLng}/trust/privacy`;
-  const schema = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'WebPage',
-        '@id': `${pageUrl}#webpage`,
-        url: pageUrl,
-        name: `${seoTitle} | Nexgn`,
-        description: seoDescription,
-        inLanguage: currentLng,
-        isPartOf: { '@type': 'WebSite', name: 'Nexgn', url: 'https://nexgn.cloud' },
-      },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: t('nav.home', 'Home'), item: `https://nexgn.cloud/${currentLng}` },
-          { '@type': 'ListItem', position: 2, name: t('nav.trust', 'Trust Center'), item: `https://nexgn.cloud/${currentLng}/trust` },
-          { '@type': 'ListItem', position: 3, name: tr('seo.breadcrumb', 'Privacy Center'), item: pageUrl },
-        ],
-      },
+  const schema = buildArticleSchema({
+    type: 'TechArticle',
+    url: pageUrl,
+    name: `${seoTitle} | Nexgn`,
+    headline: seoTitle,
+    description: seoDescription,
+    inLanguage: currentLng,
+    section: 'Privacy & Governance',
+    breadcrumbs: [
+      { name: t('nav.home', 'Home'), url: '/' },
+      { name: t('nav.trust', 'Trust Center'), url: '/trust' },
+      { name: tr('seo.breadcrumb', 'Privacy Center'), url: '/trust/privacy' },
     ],
-  };
+  });
 
   return (
     <div className={styles.page} ref={rootRef}>
-      <SEOHead title={seoTitle} description={seoDescription} keywords={seoKeywords} url="/trust/privacy" schema={schema} />
+      <SEOHead
+        title={seoTitle}
+        description={seoDescription}
+        keywords={seoKeywords}
+        url="/trust/privacy"
+        type="article"
+        articleMeta={{ publishedTime: '2026-06-01', modifiedTime: '2026-12-12', section: 'Privacy & Governance' }}
+        schema={schema}
+      />
 
       {/* ============ 1. HERO ============ */}
       <section className={styles.hero} data-p="hero">

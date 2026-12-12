@@ -17,7 +17,7 @@ import styles from './Labs.module.css';
 gsap.registerPlugin(ScrollTrigger);
 
 const LANGS = ['en', 'es', 'hi'];
-const WORKSPACE_LABS_URL = 'https://sign.nexgn.cloud';
+const WORKSPACE_LABS_URL = 'https://sign.nexgn.cloud/';
 const FORM_URL = 'https://formspree.io/f/xjywppnd';
 const STORAGE_KEY = 'nexgn_labs_upvotes_v1';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;

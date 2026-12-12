@@ -108,7 +108,7 @@ const SDKs = () => {
               </div>
               <DevActionRow
                 actions={[
-                  { label: 'npm Package', href: 'https://www.npmjs.com/package/@nexgn/node' },
+                  { label: 'Explore Sandbox', to: withLng('/developers/sandbox') },
                   { label: 'GitHub Docs', href: GITHUB_DISCUSSIONS_URL },
                   { label: 'API Reference', to: withLng('/developers/api-reference'), primary: true },
                 ]}
@@ -200,10 +200,10 @@ const SDKs = () => {
       align="center"
       navHeader="LIBRARIES"
       sections={sections}
-      seoTitle={tr('seo.title', 'Official SDKs (@nexgn/node, @nexgn/react) & Postman | Nexgn Developers')}
+      seoTitle={tr('seo.title', 'SDKs, Postman Collection & OpenAPI Spec | Nexgn Docs')}
       seoDescription={tr(
         'seo.description',
-        'Node.js and React eSignature SDKs plus Postman Public Workspace and OpenAPI 3.1 JSON spec.'
+        'Official eSignature SDK architecture, Postman Public Workspace collections, and downloadable OpenAPI 3.1 JSON specs for modern engineering teams.'
       )}
       seoKeywords="@nexgn/node, @nexgn/react, Postman eSignature collection, OpenAPI 3.1 SDK"
       seoUrl="/developers/sdks"

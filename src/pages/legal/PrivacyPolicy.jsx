@@ -2,7 +2,7 @@ import React from 'react';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FiClock, FiCpu, FiGlobe, FiInfo, FiMonitor, FiShield, FiUserCheck } from 'react-icons/fi';
-import { SEOHead } from '../../components/seo/SEOHead';
+import { SEOHead, buildArticleSchema } from '../../components/seo/SEOHead';
 import LegalLayout, {
   LegalText,
   LegalBullets,
@@ -25,18 +25,15 @@ const PrivacyPolicy = () => {
     'Review the Nexgn Privacy Policy to understand our role as a data processor, telemetry collection, and strict AI data isolation guarantees.'
   );
 
-  // language-prefixed URL (the bare path redirects to the homepage)
   const pageUrl = `https://nexgn.cloud/${currentLng}/legal/privacy-policy`;
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    '@id': `${pageUrl}#webpage`,
+  const schema = buildArticleSchema({
     url: pageUrl,
     name: `${seoTitle} | Nexgn`,
+    headline: seoTitle,
     description: seoDescription,
     inLanguage: currentLng,
-    isPartOf: { '@type': 'WebSite', name: 'Nexgn', url: 'https://nexgn.cloud' },
-  };
+    section: 'Legal Policy',
+  });
 
   const sections = [
     {
@@ -129,7 +126,14 @@ const PrivacyPolicy = () => {
 
   return (
     <>
-      <SEOHead title={seoTitle} description={seoDescription} url="/legal/privacy-policy" schema={schema} />
+      <SEOHead
+        title={seoTitle}
+        description={seoDescription}
+        url="/legal/privacy-policy"
+        type="article"
+        articleMeta={{ publishedTime: '2026-06-01', modifiedTime: '2026-12-12', section: 'Legal Policy' }}
+        schema={schema}
+      />
       <LegalLayout
         eyebrow={tr('hero.eyebrow', 'LEGAL HUB')}
         title={tr('hero.title', 'Privacy Policy')}

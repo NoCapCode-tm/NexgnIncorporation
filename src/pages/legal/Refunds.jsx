@@ -1,6 +1,7 @@
 import React from 'react';
+import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { SEOHead } from '../../components/seo/SEOHead';
+import { SEOHead, buildArticleSchema } from '../../components/seo/SEOHead';
 import LegalLayout, { LegalText } from '../../components/legal/LegalLayout';
 
 const POLICIES = [
@@ -27,15 +28,28 @@ const POLICIES = [
   },
 ];
 
+const LANGS = ['en', 'es', 'hi'];
+
 const Refunds = () => {
   const { t } = useTranslation();
+  const { lng } = useParams();
+  const currentLng = LANGS.includes(lng) ? lng : 'en';
   const tr = (key, fallback) => t(`legal.refunds.${key}`, fallback);
 
   const seoTitle = tr('seo.title', 'Refund & Cancellation Policy | Nexgn Legal Hub');
   const seoDescription = tr(
     'seo.description',
-    'Read the Nexgn refund, cancellation, and proration policies for our electronic signature platform.'
+    'Read the Nexgn refund, subscription cancellation, envelope limits, and proration policies across all Razorpay electronic signature plans.'
   );
+  const pageUrl = `https://nexgn.cloud/${currentLng}/legal/refunds`;
+  const schema = buildArticleSchema({
+    url: pageUrl,
+    name: seoTitle,
+    headline: seoTitle,
+    description: seoDescription,
+    inLanguage: currentLng,
+    section: 'Legal Policy',
+  });
 
   const sections = POLICIES.map((p) => ({
     id: p.id,
@@ -46,7 +60,14 @@ const Refunds = () => {
 
   return (
     <>
-      <SEOHead title={seoTitle} description={seoDescription} url="/legal/refunds" />
+      <SEOHead
+        title={seoTitle}
+        description={seoDescription}
+        url="/legal/refunds"
+        type="article"
+        articleMeta={{ publishedTime: '2026-06-01', modifiedTime: '2026-12-12', section: 'Legal Policy' }}
+        schema={schema}
+      />
       <LegalLayout
         align="center"
         eyebrow={tr('hero.eyebrow', 'LEGAL HUB')}

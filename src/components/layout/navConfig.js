@@ -16,8 +16,8 @@
  * that translation wins over the label below, so update it there too.
  */
 
-export const LOGIN_URL = 'https://sign.nexgn.cloud/login';
-export const SIGNUP_URL = 'https://sign.nexgn.cloud/signup';
+export const LOGIN_URL = 'https://sign.nexgn.cloud/login/';
+export const SIGNUP_URL = 'https://sign.nexgn.cloud/signup/';
 export const HELP_PATH = '/help';
 
 // Must match the folders in public/locales and SUPPORTED_LANGUAGES in AppRouter.jsx
@@ -27,6 +27,8 @@ export const MENUS = [
   {
     key: 'product',
     label: 'Product',
+    to: '/products',
+    landingLabel: 'All Products overview',
     groups: [
       {
         key: 'core',
@@ -127,7 +129,7 @@ export const MENUS = [
         title: 'Libraries & Tools',
         links: [
           { key: 'sdks', label: 'SDKs (Node.js & React)', to: '/developers/sdks' },
-          { key: 'postman', label: 'Postman Workspace', href: 'https://postman.com/nexgn-public' },
+          { key: 'postman', label: 'Postman Workspace', href: 'https://www.postman.com/nexgn-public' },
         ],
       },
       {
@@ -163,6 +165,7 @@ export const MENUS = [
         links: [
           { key: 'legality', label: 'eSignature Legality Guide', to: '/trust/legality' },
           { key: 'center', label: 'Privacy Center', to: '/trust/privacy' },
+          { key: 'aiEthics', label: 'AI Ethics & Governance', to: '/trust/ai-ethics' },
           { key: 'subprocessors', label: 'Subprocessors List', to: '/trust/subprocessors' },
         ],
       },

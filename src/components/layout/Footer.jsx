@@ -19,6 +19,7 @@ const COLUMNS = [
     key: 'product',
     title: 'Product',
     links: [
+      { key: 'allProducts', label: 'All Products', to: '/products' },
       { key: 'esignature', label: 'eSignature', to: '/products/esignature' },
       { key: 'docEditor', label: 'Document Editor', to: '/products/document-editor' },
       { key: 'templates', label: 'Templates', to: '/products/templates' },
@@ -58,6 +59,7 @@ const COLUMNS = [
       { key: 'legality', label: 'eSignature Legality', to: '/trust/legality' },
       { key: 'security', label: 'Security Architecture', to: '/trust/security' },
       { key: 'privacyCenter', label: 'Privacy Center', to: '/trust/privacy' },
+      { key: 'aiEthics', label: 'AI Ethics', to: '/trust/ai-ethics' },
       { key: 'sustainability', label: 'Sustainability Pledge', to: '/sustainability' },
     ],
   },
@@ -66,6 +68,8 @@ const COLUMNS = [
     title: 'Company',
     links: [
       { key: 'about', label: 'About Us', to: '/about' },
+      { key: 'careers', label: 'Careers', to: '/careers' },
+      { key: 'partners', label: 'Partners', to: '/partners' },
       { key: 'contact', label: 'Contact', to: '/contact' },
       { key: 'help', label: 'Help Center', to: '/help' },
       { key: 'blog', label: 'Blog', to: '/blog' },

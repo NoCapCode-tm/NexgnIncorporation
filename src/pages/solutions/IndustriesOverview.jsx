@@ -23,7 +23,7 @@ const IndustriesOverview = () => {
   const seoTitle = tr('seo.title', 'Nexgn by Industry: SaaS, Real Estate, Agencies');
   const seoDescription = tr(
     'seo.description',
-    'E-signature workflows tailored to startups, real estate and property management, and agencies and consulting.'
+    'E-signature workflows tailored to SaaS startups, real estate and property management teams, and agencies or consulting firms.'
   );
 
   const sections = useMemo(

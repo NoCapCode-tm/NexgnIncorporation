@@ -10,8 +10,8 @@ import CtaBanner from '../../components/common/CtaBanner';
 import useContactAnimations from '../../hooks/useContactAnimations';
 import styles from './Contact.module.css';
 
-const SIGNUP_URL = 'https://sign.nexgn.cloud/signup';
-const LOGIN_URL = 'https://sign.nexgn.cloud/login';
+const SIGNUP_URL = 'https://sign.nexgn.cloud/signup/';
+const LOGIN_URL = 'https://sign.nexgn.cloud/login/';
 const LANGS = ['en', 'es', 'hi'];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -428,7 +428,7 @@ const Contact = () => {
     }
   };
 
-  const seoTitle = tr('seo.title', 'Contact Us | Nexgn');
+  const seoTitle = tr('seo.title', 'Contact Us — Support & Sales | Nexgn');
   const seoDescription = tr(
     'seo.description',
     'Contact the Nexgn support, security and enterprise teams, send us a message, or find our offices in the United States and India.'

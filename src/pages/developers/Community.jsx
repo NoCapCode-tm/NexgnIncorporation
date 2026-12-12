@@ -84,7 +84,7 @@ const Community = () => {
                 title: 'Engineering Deep Dives',
                 desc: 'Virtualised pdfjs-dist rendering, coordinate math, and VaultLink security.',
                 linkLabel: 'Engineering Blog',
-                to: withLng('/blog?category=engineering'),
+                to: withLng('/blog'),
               },
             ]}
           />

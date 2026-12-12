@@ -546,7 +546,7 @@ const HelpCenter = () => {
   const seoTitle = tr('seo.title', 'Nexgn Help Center | Support, Documentation & FAQs');
   const seoDescription = tr(
     'seo.description',
-    'Search the Nexgn Help Center for answers on document preparation, frictionless e-signatures, ESIGN/eIDAS/IT Act compliance, API webhooks, AI summaries, and BYOS cloud storage.'
+    'Search the Nexgn Help Center for guides on document prep, e-signatures, ESIGN, eIDAS, and IT Act compliance, API webhooks, and BYOS storage.'
   );
 
   const helpUrl = `https://nexgn.cloud/${currentLng}/help`;

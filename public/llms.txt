@@ -41,6 +41,6 @@
 - [Data Processing Addendum (DPA)](https://nexgn.cloud/en/legal/dpa)
 
 ## Official Platform Endpoints
-- [Nexgn App Portal](https://sign.nexgn.cloud): Web application for document preparation, signing, and workspace administration.
+- [Nexgn App Portal](https://sign.nexgn.cloud/): Web application for document preparation, signing, and workspace administration.
 - [System Status](https://status.nexgn.cloud): Real-time platform uptime and operational incident history.
 - [Legal Operator (NoCapCode Inc.)](https://nocapcode.cloud): Parent engineering company operating Nexgn across Jaipur and Santa Fe.

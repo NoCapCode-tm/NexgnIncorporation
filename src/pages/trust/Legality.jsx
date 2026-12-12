@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FiCheck, FiCheckSquare, FiEdit3, FiLock, FiUser, FiX } from 'react-icons/fi';
 import DottedMap from 'dotted-map';
-import { SEOHead } from '../../components/seo/SEOHead';
+import { SEOHead, buildArticleSchema } from '../../components/seo/SEOHead';
 import useLegalityAnimations from '../../hooks/useLegalityAnimations';
 import styles from './Legality.module.css';
 
@@ -189,10 +189,10 @@ const Legality = () => {
   const rootRef = useRef(null);
   useLegalityAnimations(rootRef, { lng: currentLng });
 
-  const seoTitle = tr('seo.title', 'eSignature Legality');
+  const seoTitle = tr('seo.title', 'Global eSignature Legality Guide');
   const seoDescription = tr(
     'seo.description',
-    'Nexgn electronic signatures are valid, binding and court-admissible worldwide. See how we meet ESIGN, UETA, eIDAS and the India IT Act, and why a digital audit trail is stronger evidence than paper.'
+    'Nexgn electronic signatures are valid and court-admissible worldwide under ESIGN, UETA, eIDAS, and India IT Act with tamper-evident audit trails.'
   );
 
   const seoKeywords = tr(
@@ -201,32 +201,32 @@ const Legality = () => {
   );
 
   const pageUrl = `https://nexgn.cloud/${currentLng}/trust/legality`;
-  const schema = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'WebPage',
-        '@id': `${pageUrl}#webpage`,
-        url: pageUrl,
-        name: `${seoTitle} | Nexgn`,
-        description: seoDescription,
-        inLanguage: currentLng,
-        isPartOf: { '@type': 'WebSite', name: 'Nexgn', url: 'https://nexgn.cloud' },
-      },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: t('nav.home', 'Home'), item: `https://nexgn.cloud/${currentLng}` },
-          { '@type': 'ListItem', position: 2, name: t('nav.trust', 'Trust Center'), item: `https://nexgn.cloud/${currentLng}/trust` },
-          { '@type': 'ListItem', position: 3, name: tr('seo.breadcrumb', 'eSignature Legality'), item: pageUrl },
-        ],
-      },
+  const schema = buildArticleSchema({
+    type: 'TechArticle',
+    url: pageUrl,
+    name: `${seoTitle} | Nexgn`,
+    headline: seoTitle,
+    description: seoDescription,
+    inLanguage: currentLng,
+    section: 'Compliance & Legality',
+    breadcrumbs: [
+      { name: t('nav.home', 'Home'), url: '/' },
+      { name: t('nav.trust', 'Trust Center'), url: '/trust' },
+      { name: tr('seo.breadcrumb', 'eSignature Legality'), url: '/trust/legality' },
     ],
-  };
+  });
 
   return (
     <div className={styles.page} ref={rootRef}>
-      <SEOHead title={seoTitle} description={seoDescription} keywords={seoKeywords} url="/trust/legality" schema={schema} />
+      <SEOHead
+        title={seoTitle}
+        description={seoDescription}
+        keywords={seoKeywords}
+        url="/trust/legality"
+        type="article"
+        articleMeta={{ publishedTime: '2026-06-01', modifiedTime: '2026-12-12', section: 'Compliance & Legality' }}
+        schema={schema}
+      />
 
       {/* ============ 1. HERO ============ */}
       <section className={styles.hero} data-l="hero">

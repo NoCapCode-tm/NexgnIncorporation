@@ -4,7 +4,7 @@
 Nexgn provides a modern, JSON-native REST API, embedded signing flows, and HMAC-SHA256 webhooks engineered for SaaS teams and enterprise automation. Unlike legacy providers that charge $2,500+/year minimums or enforce XML/SOAP wrappers, Nexgn includes API & Webhook access directly in the Business plan ($19/mo) alongside a free developer Sandbox.
 
 - **Production Base URL:** `https://api.nexgn.cloud/v1`
-- **Postman Public Workspace:** `https://postman.com/nexgn-public`
+- **Postman Public Workspace:** `https://www.postman.com/nexgn-public`
 
 ---
 

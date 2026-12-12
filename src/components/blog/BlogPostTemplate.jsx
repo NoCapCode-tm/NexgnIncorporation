@@ -83,11 +83,15 @@ const BlogPostTemplate = ({
     [post]
   );
 
-  // 2. Dynamically resolve Related Blogs (excluding the currently open post)
+  // 2. Dynamically resolve Related Blogs (circularly spanning Articles + Press Releases for balanced internal linking)
   const relatedPosts = useMemo(() => {
     if (propRelated) return propRelated;
-    const allArticles = blogsData.articles || [];
-    return allArticles.filter((item) => item.slug !== post?.slug);
+    const allEntries = [...(blogsData.articles || []), ...(blogsData.pressReleases || [])];
+    const currentIndex = allEntries.findIndex((item) => item.slug === post?.slug);
+    if (currentIndex === -1) {
+      return allEntries.filter((item) => item.slug !== post?.slug);
+    }
+    return [...allEntries.slice(currentIndex + 1), ...allEntries.slice(0, currentIndex)];
   }, [propRelated, post?.slug]);
 
   // 3. Dynamically resolve Sidebar Spotlight Card
@@ -608,11 +612,11 @@ const BlogPostTemplate = ({
         )}
         primary={{
           label: t('cta.primary', 'Create your free account'),
-          href: 'https://sign.nexgn.cloud/signup',
+          href: 'https://sign.nexgn.cloud/signup/',
         }}
         secondary={{
           label: t('cta.secondary', 'Login'),
-          href: 'https://sign.nexgn.cloud/login',
+          href: 'https://sign.nexgn.cloud/login/',
         }}
       />
     </div>

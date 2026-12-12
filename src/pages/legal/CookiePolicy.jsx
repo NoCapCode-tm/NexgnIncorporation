@@ -15,7 +15,7 @@ import {
   FiToggleRight,
   FiUserCheck,
 } from 'react-icons/fi';
-import { SEOHead } from '../../components/seo/SEOHead';
+import { SEOHead, buildArticleSchema } from '../../components/seo/SEOHead';
 import LegalLayout, {
   LegalText,
   LegalCards,
@@ -121,18 +121,15 @@ const CookiePolicy = () => {
     'Learn how Nexgn uses cookies and local storage for secure authentication, session continuity, signer verification, and privacy-first analytics.'
   );
 
-  // Same shape as the other pages: language-prefixed URL (the bare path redirects to the homepage)
   const pageUrl = `https://nexgn.cloud/${currentLng}/legal/cookie-policy`;
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    '@id': `${pageUrl}#webpage`,
+  const schema = buildArticleSchema({
     url: pageUrl,
     name: `${seoTitle} | Nexgn`,
+    headline: seoTitle,
     description: seoDescription,
     inLanguage: currentLng,
-    isPartOf: { '@type': 'WebSite', name: 'Nexgn', url: 'https://nexgn.cloud' },
-  };
+    section: 'Legal Policy',
+  });
 
   const sections = [
     {
@@ -332,6 +329,8 @@ const CookiePolicy = () => {
         title={seoTitle}
         description={seoDescription}
         url="/legal/cookie-policy"
+        type="article"
+        articleMeta={{ publishedTime: '2026-06-01', modifiedTime: '2026-12-12', section: 'Legal Policy' }}
         schema={schema}
       />
       <LegalLayout

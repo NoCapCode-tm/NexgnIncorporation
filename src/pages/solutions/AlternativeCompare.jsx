@@ -12,7 +12,8 @@ import {
   FiSliders,
   FiX,
 } from 'react-icons/fi';
-import { SEOHead, buildBreadcrumbs, ORGANIZATION_ID } from '../../components/seo/SEOHead';
+import { SEOHead, buildBreadcrumbs, buildArticleNode, ORGANIZATION_ID } from '../../components/seo/SEOHead';
+import { buildProductOffers } from '../../utils/productSchema';
 import CtaBanner from '../../components/common/CtaBanner';
 import useSecurityAnimations from '../../hooks/useSecurityAnimations';
 import {
@@ -26,8 +27,8 @@ import {
 import styles from './AlternativeCompare.module.css';
 
 const LANGS = ['en', 'es', 'hi'];
-const SIGNUP_URL = 'https://sign.nexgn.cloud/signup';
-const LOGIN_URL = 'https://sign.nexgn.cloud/login';
+const SIGNUP_URL = 'https://sign.nexgn.cloud/signup/';
+const LOGIN_URL = 'https://sign.nexgn.cloud/login/';
 
 const clipSeoText = (str, max) => {
   const s = String(str || '').replace(/\s+/g, ' ').trim();
@@ -187,8 +188,20 @@ const AlternativesHub = ({ currentLng }) => {
         name: seoTitle,
         description: seoDescription,
         inLanguage: currentLng,
+        datePublished: '2026-06-01',
+        dateModified: '2026-12-12',
         isPartOf: { '@id': 'https://nexgn.cloud/#website' },
+        mainEntity: { '@id': `${hubUrl}#article` },
       },
+      buildArticleNode({
+        url: hubUrl,
+        headline: seoTitle,
+        description: seoDescription,
+        inLanguage: currentLng,
+        datePublished: '2026-06-01',
+        dateModified: '2026-12-12',
+        section: 'Alternatives',
+      }),
       buildBreadcrumbs(currentLng, [
         { name: t('nav.home', 'Home'), url: '/' },
         { name: t('nav.alternatives', 'Alternatives'), url: '/alternatives' },
@@ -223,7 +236,14 @@ const AlternativesHub = ({ currentLng }) => {
 
   return (
     <div className={styles.page} ref={rootRef}>
-      <SEOHead title={seoTitle} description={seoDescription} url="/alternatives" schema={hubSchema} />
+      <SEOHead
+        title={seoTitle}
+        description={seoDescription}
+        url="/alternatives"
+        type="article"
+        articleMeta={{ publishedTime: '2026-06-01', modifiedTime: '2026-12-12', section: 'Alternatives' }}
+        schema={hubSchema}
+      />
 
       {/* ============ 1. HERO (Frosted Dark Card) ============ */}
       <section className={styles.hero} data-s="hero">
@@ -546,10 +566,10 @@ export const AlternativeCompare = () => {
   );
   const rawDesc =
     currentLang === 'es'
-      ? `Nexgn vs ${compData.name}: ${compData.envelopeCap}. Compara tarifas ocultas, límites API, BYOS y ventajas.`
+      ? `Comparativa transparente Nexgn vs ${compData.name} (${compData.envelopeCap}): analiza tarifas ocultas, límites de API, almacenamiento BYOS y ventajas reales.`
       : currentLang === 'hi'
-        ? `Nexgn बनाम ${compData.name}: ${compData.envelopeCap}। छिपे शुल्क, API सीमाएं, Google Drive BYOS सुरक्षा और वास्तविक अंतर की तुलना करें।`
-        : `Transparent Nexgn vs ${compData.name} breakdown: ${compData.envelopeCap}. Compare hidden fees, API limits, BYOS security & trade-offs.`;
+        ? `Nexgn बनाम ${compData.name} (${compData.envelopeCap}) की पारदर्शी तुलना: छिपे शुल्क, API सीमाएं, Google Drive BYOS सुरक्षा और वास्तविक अंतर विस्तार से देखें।`
+        : `Transparent Nexgn vs ${compData.name} comparison (${compData.envelopeCap}): inspect hidden fees, API limits, Google Drive BYOS security, and honest trade-offs.`;
   const seoDescription = clipSeoText(rawDesc, 155);
 
   const pagePath = `/alternatives/${compData.slug}`;
@@ -586,8 +606,20 @@ export const AlternativeCompare = () => {
         name: seoTitle,
         description: seoDescription,
         inLanguage: currentLang,
+        datePublished: '2026-06-01',
+        dateModified: '2026-12-12',
         isPartOf: { '@id': 'https://nexgn.cloud/#website' },
+        mainEntity: { '@id': `${pageUrl}#article` },
       },
+      buildArticleNode({
+        url: pageUrl,
+        headline: seoTitle,
+        description: seoDescription,
+        inLanguage: currentLang,
+        datePublished: '2026-06-01',
+        dateModified: '2026-12-12',
+        section: 'Platform Comparisons',
+      }),
       buildBreadcrumbs(currentLang, [
         { name: t('nav.home', 'Home'), url: '/' },
         { name: t('nav.alternatives', 'Alternatives'), url: '/alternatives' },
@@ -604,13 +636,7 @@ export const AlternativeCompare = () => {
           baseline.apiAccess,
           baseline.securityStack,
         ],
-        offers: {
-          '@type': 'AggregateOffer',
-          priceCurrency: 'USD',
-          lowPrice: '0',
-          highPrice: '19',
-          offerCount: 3,
-        },
+        offers: buildProductOffers(`https://nexgn.cloud/${currentLang}/pricing`),
         publisher: { '@id': ORGANIZATION_ID },
       },
       {
@@ -631,7 +657,14 @@ export const AlternativeCompare = () => {
 
   return (
     <div className={styles.page} ref={rootRef}>
-      <SEOHead title={seoTitle} description={seoDescription} url={pagePath} schema={dynamicSchema} />
+      <SEOHead
+        title={seoTitle}
+        description={seoDescription}
+        url={pagePath}
+        type="article"
+        articleMeta={{ publishedTime: '2026-06-01', modifiedTime: '2026-12-12', section: 'Platform Comparisons' }}
+        schema={dynamicSchema}
+      />
 
       {/* ============ 1. HERO (Frosted Glass Card) ============ */}
       <section className={styles.hero} data-s="hero">

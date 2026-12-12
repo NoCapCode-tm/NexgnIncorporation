@@ -298,6 +298,7 @@
     "built": "Desarrollado de forma segura por",
     "product": {
       "title": "Producto",
+      "allProducts": "Todos los productos",
       "esignature": "Firma electrónica",
       "docEditor": "Editor de documentos",
       "templates": "Plantillas",
@@ -328,11 +329,14 @@
       "legality": "Legalidad de la firma electrónica",
       "security": "Arquitectura de seguridad",
       "privacyCenter": "Centro de privacidad",
+      "aiEthics": "Ética de la IA",
       "sustainability": "Compromiso de sostenibilidad"
     },
     "company": {
       "title": "Empresa",
       "about": "Sobre nosotros",
+      "careers": "Carreras",
+      "partners": "Socios",
       "contact": "Contacto",
       "help": "Centro de ayuda",
       "blog": "Blog"
@@ -2651,8 +2655,8 @@
   },
   "alternatives": {
     "seo": {
-      "hubTitle": "Nexgn vs 24 plataformas de firma electrónica | Comparativa transparente",
-      "hubDesc": "Compara Nexgn vs DocuSign, Adobe Sign, PandaDoc, Dropbox Sign, Zoho Sign, Documenso y 18 herramientas más. Consulta tarifas ocultas, límites de API, ventajas reales y sostenibilidad.",
+      "hubTitle": "Nexgn vs 24 plataformas de firma electrónica | Comparativa",
+      "hubDesc": "Compara Nexgn vs DocuSign, Adobe Sign, PandaDoc, Zoho Sign y 20 herramientas: tarifas ocultas, límites API, almacenamiento BYOS y ventajas.",
       "title": "Nexgn vs 24 Plataformas de Firma (2026)",
       "description": "Comparativa transparente frente a DocuSign, Adobe Sign, PandaDoc, Zoho Sign y 20 herramientas más: límites API, costos ocultos, BYOS y ventajas reales."
     },
@@ -3357,7 +3361,7 @@
   "changelog": {
     "seo": {
       "title": "Historial de cambios del producto — Novedades | Nexgn",
-      "description": "Sigue cada lanzamiento de Nexgn con total transparencia: almacenamiento VaultLink BYOS, Estudio Unificado, centro de 7 pestañas, facturación GST y mejoras de API.",
+      "description": "Sigue cada lanzamiento de Nexgn: almacenamiento VaultLink BYOS, Estudio Unificado, centro de 7 pestañas, facturación GST y API v2.",
       "listName": "Historial de versiones de Nexgn"
     },
     "breadcrumb": {

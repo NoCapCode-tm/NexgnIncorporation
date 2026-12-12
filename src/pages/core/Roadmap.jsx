@@ -396,7 +396,7 @@ const Roadmap = () => {
     }
   };
 
-  const seoTitle = tr('seo.title', 'Public Product Roadmap — Building the Future of Agreements | Nexgn');
+  const seoTitle = tr('seo.title', 'Public Product Roadmap — Future of Agreements | Nexgn');
   const seoDescription = tr(
     'seo.description',
     'Track what Nexgn is building now, planning next, and exploring for future releases across DPDP compliance, VaultLink connectors, Enterprise SSO, and API v2.'

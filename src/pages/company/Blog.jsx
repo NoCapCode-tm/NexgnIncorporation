@@ -72,6 +72,7 @@ const Blog = () => {
   );
 
   const blogUrl = `https://nexgn.cloud/${currentLng}/blog`;
+  const allBlogEntries = [...ARTICLES, ...PRESS_RELEASES].map(localizePost);
   const blogSchema = {
     '@graph': [
       {
@@ -82,6 +83,21 @@ const Blog = () => {
         description: seoDescription,
         inLanguage: currentLng,
         isPartOf: { '@id': 'https://nexgn.cloud/#website' },
+        mainEntity: { '@id': `${blogUrl}#itemlist` },
+      },
+      {
+        '@type': 'ItemList',
+        '@id': `${blogUrl}#itemlist`,
+        name: seoTitle,
+        description: seoDescription,
+        itemListOrder: 'https://schema.org/ItemListOrderDescending',
+        numberOfItems: allBlogEntries.length,
+        itemListElement: allBlogEntries.map((entry, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: entry.title,
+          url: `https://nexgn.cloud/${currentLng}/blog/${entry.slug}`,
+        })),
       },
       buildBreadcrumbs(currentLng, [
         { name: t('nav.home', 'Home'), url: '/' },
@@ -349,11 +365,11 @@ const Blog = () => {
         )}
         primary={{
           label: t('cta.primary', 'Create your free account'),
-          href: 'https://sign.nexgn.cloud/signup',
+          href: 'https://sign.nexgn.cloud/signup/',
         }}
         secondary={{
           label: t('cta.secondary', 'Login'),
-          href: 'https://sign.nexgn.cloud/login',
+          href: 'https://sign.nexgn.cloud/login/',
         }}
       />
     </div>

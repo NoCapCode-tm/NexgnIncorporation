@@ -1,7 +1,7 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { SEOHead } from '../../components/seo/SEOHead';
+import { SEOHead, buildArticleSchema } from '../../components/seo/SEOHead';
 import LegalLayout, { LegalText, LegalCallout } from '../../components/legal/LegalLayout';
 
 const LANGS = ['en', 'es', 'hi'];
@@ -18,15 +18,15 @@ const Terms = () => {
     'Read the Nexgn Terms of Service: acceptance of terms, our Bring Your Own Storage model, API usage and rate limits, and limitation of liability.'
   );
 
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
+  const pageUrl = `https://nexgn.cloud/${currentLng}/legal/terms`;
+  const schema = buildArticleSchema({
+    url: pageUrl,
     name: seoTitle,
+    headline: seoTitle,
     description: seoDescription,
-    url: `https://nexgn.cloud/${currentLng}/legal/terms`,
     inLanguage: currentLng,
-    isPartOf: { '@id': 'https://nexgn.cloud/#website' },
-  };
+    section: 'Legal Policy',
+  });
 
   const sections = [
     {
@@ -90,7 +90,14 @@ const Terms = () => {
 
   return (
     <>
-      <SEOHead title={seoTitle} description={seoDescription} url="/legal/terms" schema={schema} />
+      <SEOHead
+        title={seoTitle}
+        description={seoDescription}
+        url="/legal/terms"
+        type="article"
+        articleMeta={{ publishedTime: '2026-06-01', modifiedTime: '2026-12-12', section: 'Legal Policy' }}
+        schema={schema}
+      />
       <LegalLayout
         eyebrow={tr('hero.eyebrow', 'LEGAL HUB')}
         title={tr('hero.title', 'Terms of Service')}

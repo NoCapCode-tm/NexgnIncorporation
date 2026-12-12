@@ -1,14 +1,14 @@
 import React, { useRef } from 'react';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { SEOHead } from '../../components/seo/SEOHead';
+import { SEOHead, buildArticleSchema } from '../../components/seo/SEOHead';
 import ImpactStats from '../../components/common/ImpactStats';
 import CtaBanner from '../../components/common/CtaBanner';
 import useSustainabilityAnimations from '../../hooks/useSustainabilityAnimations';
 import styles from './Sustainability.module.css';
 
-const SIGNUP_URL = 'https://sign.nexgn.cloud/signup';
-const LOGIN_URL = 'https://sign.nexgn.cloud/login';
+const SIGNUP_URL = 'https://sign.nexgn.cloud/signup/';
+const LOGIN_URL = 'https://sign.nexgn.cloud/login/';
 const LANGS = ['en', 'es', 'hi'];
 
 const imageContext = require.context('../../assets/sustainability', false, /\.(png|jpe?g|webp|avif|svg)$/i);
@@ -70,25 +70,32 @@ const Sustainability = () => {
   const rootRef = useRef(null);
   useSustainabilityAnimations(rootRef, { lng: currentLng });
 
-  const seoTitle = tr('seo.title', 'Sustainability Pledge | Nexgn');
+  const seoTitle = tr('seo.title', 'Green eSignature Sustainability Pledge | Nexgn');
   const seoDescription = tr(
     'seo.description',
-    'Better agreements, a lighter footprint. See how Nexgn measures and reduces the environmental cost of agreements, optimizes its code and builds for the long term.'
+    'Better agreements with a lighter footprint. Learn how Nexgn reduces digital agreement emissions, optimizes code, and builds durable web infrastructure.'
   );
 
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
+  const pageUrl = `https://nexgn.cloud/${currentLng}/sustainability`;
+  const schema = buildArticleSchema({
+    url: pageUrl,
     name: seoTitle,
+    headline: seoTitle,
     description: seoDescription,
-    url: `https://nexgn.cloud/${currentLng}/sustainability`,
     inLanguage: currentLng,
-    isPartOf: { '@id': 'https://nexgn.cloud/#website' },
-  };
+    section: 'Sustainability',
+  });
 
   return (
     <div className={styles.page} ref={rootRef}>
-      <SEOHead title={seoTitle} description={seoDescription} url="/sustainability" schema={schema} />
+      <SEOHead
+        title={seoTitle}
+        description={seoDescription}
+        url="/sustainability"
+        type="article"
+        articleMeta={{ publishedTime: '2026-06-01', modifiedTime: '2026-12-12', section: 'Sustainability' }}
+        schema={schema}
+      />
 
       {/* ============ 1. HERO ============ */}
       <section

@@ -4,14 +4,15 @@ import { useTranslation } from 'react-i18next';
 import { FiArrowRight, FiCheck, FiCheckCircle, FiCommand, FiEdit2, FiFileText, FiStar, FiX } from 'react-icons/fi';
 import { PiHandFist } from 'react-icons/pi';
 import { SEOHead } from '../../components/seo/SEOHead';
+import { buildProductOffers } from '../../utils/productSchema';
 import CtaBanner from '../../components/common/CtaBanner';
 import ImpactStats from '../../components/common/ImpactStats';
 import useHomeAnimations from '../../hooks/useHomeAnimations';
 import gsap from 'gsap';
 import styles from './Home.module.css';
 
-const SIGNUP_URL = 'https://sign.nexgn.cloud/signup';
-const LOGIN_URL = 'https://sign.nexgn.cloud/login';
+const SIGNUP_URL = 'https://sign.nexgn.cloud/signup/';
+const LOGIN_URL = 'https://sign.nexgn.cloud/login/';
 
 const LANGS = ['en', 'es', 'hi'];
 
@@ -243,7 +244,7 @@ const LAUNCHED_ON = [
     src: findBadge('fazier-featured'),
     w: 182,
     h: 43,
-    href: 'https://fazier.com/launches/nexgn.cloud',
+    href: 'https://fazier.com/launches/nexgn',
   },
   {
     key: 'fazier-1',
@@ -253,7 +254,7 @@ const LAUNCHED_ON = [
     src: findBadge('fazier-launched'),
     w: 103,
     h: 44,
-    href: 'https://fazier.com/launches/nexgn.cloud',
+    href: 'https://fazier.com/launches/nexgn',
   },
   {
     key: 'startupfa-me',
@@ -517,7 +518,7 @@ const Home = () => {
   const seoTitle = tr('seo.title', 'Free eSignature Software | India, US, UK & Global | Nexgn');
   const seoDescription = tr(
     'seo.description',
-    'Legally binding electronic signatures, AI workflows, and Google Drive BYOS. Compliant across India, US, UK, EU, South Korea, Brazil, Israel, and worldwide. Free to start.'
+    'Legally binding eSignatures, AI workflows, and Google Drive BYOS. Compliant in India, US, UK, EU, South Korea, Brazil & Israel. Free to start today.'
   );
   const seoKeywords = tr(
     'seo.keywords',
@@ -533,8 +534,6 @@ const Home = () => {
         operatingSystem: 'Web, iOS, Android',
         description: seoDescription,
         inLanguage: currentLng,
-        availableLanguage: ['English', 'Spanish', 'Hindi'],
-        areaServed: ['India', 'United States', 'United Kingdom', 'European Union', 'South Korea', 'Brazil', 'Israel', 'Worldwide'],
         featureList: [
           'Electronic Signatures (Draw, Type, Upload)',
           'SHA-256 Tamper-Evident Audit Certificates',
@@ -543,14 +542,7 @@ const Home = () => {
           'REST API, Embedded Signing & HMAC-SHA256 Webhooks',
           'Granular Team RBAC & TOTP 2FA',
         ],
-        offers: {
-          '@type': 'AggregateOffer',
-          priceCurrency: 'USD',
-          lowPrice: '0',
-          highPrice: '19',
-          offerCount: 3,
-          url: `https://nexgn.cloud/${currentLng}/pricing`,
-        },
+        offers: buildProductOffers(`https://nexgn.cloud/${currentLng}/pricing`),
         publisher: { '@id': 'https://nexgn.cloud/#organization' },
       },
     ],

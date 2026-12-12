@@ -1,18 +1,32 @@
 import React from 'react';
+import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FiShieldOff, FiCode, FiAlertTriangle } from 'react-icons/fi';
-import { SEOHead } from '../../components/seo/SEOHead';
+import { SEOHead, buildArticleSchema } from '../../components/seo/SEOHead';
 import LegalLayout, { LegalText, LegalBullets } from '../../components/legal/LegalLayout';
+
+const LANGS = ['en', 'es', 'hi'];
 
 const AUP = () => {
   const { t } = useTranslation();
+  const { lng } = useParams();
+  const currentLng = LANGS.includes(lng) ? lng : 'en';
   const tr = (key, fallback) => t(`legal.aup.${key}`, fallback);
 
   const seoTitle = tr('seo.title', 'Acceptable Use Policy | Legal Hub');
   const seoDescription = tr(
     'seo.description',
-    'Review the Nexgn Acceptable Use Policy outlining prohibited activities, anti-spam rules, and compliance standards.'
+    'Review the Nexgn Acceptable Use Policy outlining prohibited activities, anti-spam rules, security guidelines, and global compliance standards.'
   );
+  const pageUrl = `https://nexgn.cloud/${currentLng}/legal/acceptable-use`;
+  const schema = buildArticleSchema({
+    url: pageUrl,
+    name: seoTitle,
+    headline: seoTitle,
+    description: seoDescription,
+    inLanguage: currentLng,
+    section: 'Legal Policy',
+  });
 
   const sections = [
     {
@@ -63,7 +77,14 @@ const AUP = () => {
 
   return (
     <>
-      <SEOHead title={seoTitle} description={seoDescription} url="/legal/acceptable-use" />
+      <SEOHead
+        title={seoTitle}
+        description={seoDescription}
+        url="/legal/acceptable-use"
+        type="article"
+        articleMeta={{ publishedTime: '2026-06-01', modifiedTime: '2026-12-12', section: 'Legal Policy' }}
+        schema={schema}
+      />
       <LegalLayout
         align="center"
         eyebrow={tr('hero.eyebrow', 'LEGAL HUB')}

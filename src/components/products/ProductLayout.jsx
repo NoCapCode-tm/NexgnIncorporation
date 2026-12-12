@@ -511,24 +511,34 @@ const ProductLayout = ({
   const heroLead = targetSection ? targetSection.subtitle || lead : lead;
 
   const resolvedSeoTitle = (() => {
-    if (targetSection?.seoTitle) return targetSection.seoTitle;
+    const cleanHub = String(seoTitle || '').replace(/\s*\|\s*Nexgn\s*$/i, '').trim();
+    if (targetSection?.seoTitle) {
+      const st = String(targetSection.seoTitle).trim();
+      const total = st.toLowerCase().includes('nexgn') ? st.length : `${st} | Nexgn`.length;
+      if (total >= 30 || !cleanHub) return clipMetaText(st, 60);
+      const combined = `${st} — ${cleanHub}`;
+      return clipMetaText(combined, combined.toLowerCase().includes('nexgn') ? 60 : 52);
+    }
     if (!seoTitle) return '';
-    if (!targetSection) return seoTitle;
-    const cleanHub = seoTitle.replace(/\s*\|\s*Nexgn\s*$/i, '').trim();
+    if (!targetSection) return clipMetaText(seoTitle, 60);
     const secTitle = String(targetSection.title || '').trim();
     const combined =
-      secTitle.length >= 22 || secTitle.toLowerCase() === cleanHub.toLowerCase()
+      secTitle.length >= 24 || secTitle.toLowerCase() === cleanHub.toLowerCase()
         ? secTitle
         : `${secTitle} — ${cleanHub}`;
     return clipMetaText(combined, combined.toLowerCase().includes('nexgn') ? 60 : 52);
   })();
 
   const resolvedSeoDescription = (() => {
-    if (targetSection?.seoDescription) return targetSection.seoDescription;
-    if (!seoDescription) return '';
-    if (!targetSection?.subtitle) return seoDescription;
-    const sub = String(targetSection.subtitle || '').replace(/\.+$/, '').trim();
     const base = String(seoDescription || '').trim();
+    if (targetSection?.seoDescription) {
+      const sd = String(targetSection.seoDescription).replace(/\.+$/, '').trim();
+      if (sd.length >= 110 || !base) return clipMetaText(sd, 158);
+      return clipMetaText(`${sd}. ${base}`, 158);
+    }
+    if (!base) return '';
+    if (!targetSection?.subtitle) return clipMetaText(base, 158);
+    const sub = String(targetSection.subtitle || '').replace(/\.+$/, '').trim();
     if (base.toLowerCase().includes(sub.toLowerCase())) return clipMetaText(base, 158);
     return clipMetaText(`${sub}. ${base}`, 158);
   })();

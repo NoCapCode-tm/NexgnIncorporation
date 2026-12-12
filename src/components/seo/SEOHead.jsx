@@ -12,7 +12,7 @@ const OG_LOCALES = {
   hi: 'hi_IN',
 };
 
-const getDynamicOgImageUrl = (pathname = '/') => {
+export const getDynamicOgImageUrl = (pathname = '/') => {
   const clean = String(pathname || '/').replace(/\/+$/, '') || '/';
   if (clean === '/' || clean === '/en') return DEFAULT_IMAGE;
   return `${BASE_URL}/og${clean}.png`;
@@ -46,7 +46,7 @@ export const buildOrganizationNode = () => ({
     { '@type': 'Country', name: 'South Korea' },
     { '@type': 'Country', name: 'Brazil' },
     { '@type': 'Country', name: 'Israel' },
-    'Worldwide',
+    { '@type': 'Place', name: 'Worldwide' },
   ],
   address: [
     {
@@ -89,13 +89,13 @@ export const buildOrganizationNode = () => ({
     'https://x.com/nexgncloud',
     'https://www.instagram.com/nexgn.cloud',
     'https://www.facebook.com/nexgncloud',
-    'https://postman.com/nexgn-public',
+    'https://www.postman.com/nexgn-public',
     'https://www.g2.com/products/nexgn/reviews',
     'https://www.capterra.com/p/10271618/Nexgn/reviews',
-    'https://www.saashub.com/nexgn-alternatives',
+    'https://www.saashub.com/nexgn-cloud',
     'https://www.f6s.com/software/nexgn',
     'https://devhunt.org/tool/nexgn',
-    'https://fazier.com/launches/nexgn.cloud',
+    'https://fazier.com/launches/nexgn',
     'https://startupfa.me/s/nexgn',
   ],
   knowsAbout: [
@@ -151,6 +151,85 @@ export const buildBreadcrumbs = (lng = 'en', items = []) => ({
       : `${BASE_URL}/${lng}${item.url === '/' ? '' : item.url}`,
   })),
 });
+
+export const buildArticleNode = ({
+  type = 'Article',
+  url,
+  headline,
+  description,
+  image,
+  inLanguage = 'en',
+  datePublished = '2026-06-01',
+  dateModified = '2026-12-12',
+  section,
+}) => {
+  const resolvedImg =
+    image ||
+    (url.startsWith(BASE_URL)
+      ? getDynamicOgImageUrl(url.slice(BASE_URL.length))
+      : DEFAULT_IMAGE);
+  const node = {
+    '@type': type,
+    '@id': `${url}#article`,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': `${url}#webpage` },
+    headline,
+    description,
+    image: [resolvedImg],
+    inLanguage,
+    datePublished,
+    dateModified,
+    author: { '@id': ORGANIZATION_ID },
+    publisher: { '@id': ORGANIZATION_ID },
+    isPartOf: { '@id': WEBSITE_ID },
+  };
+  if (section) node.articleSection = section;
+  return node;
+};
+
+export const buildArticleSchema = ({
+  type = 'Article',
+  url,
+  name,
+  headline,
+  description,
+  image,
+  inLanguage = 'en',
+  datePublished = '2026-06-01',
+  dateModified = '2026-12-12',
+  section,
+  breadcrumbs = null,
+}) => {
+  const nodes = [
+    {
+      '@type': 'WebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: name || headline,
+      description,
+      inLanguage,
+      datePublished,
+      dateModified,
+      isPartOf: { '@id': WEBSITE_ID },
+      publisher: { '@id': ORGANIZATION_ID },
+      mainEntity: { '@id': `${url}#article` },
+    },
+    buildArticleNode({
+      type,
+      url,
+      headline: headline || name,
+      description,
+      image,
+      inLanguage,
+      datePublished,
+      dateModified,
+      section,
+    }),
+  ];
+  if (Array.isArray(breadcrumbs) && breadcrumbs.length > 0) {
+    nodes.push(buildBreadcrumbs(inLanguage, breadcrumbs));
+  }
+  return { '@graph': nodes };
+};
 
 export const SEOHead = ({
   title,

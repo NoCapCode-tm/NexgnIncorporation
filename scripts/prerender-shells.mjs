@@ -210,8 +210,15 @@ const normalizeHead = (html, pathname) => {
   social += setMeta('name', 'twitter:image', ogImage);
   social += setMeta('name', 'twitter:image:alt', title);
 
+const disableEmailObfuscation = (html) =>
+  html.replace(/<body([^>]*)>([\s\S]*?)<\/body>/i, (full, attrs, inner) =>
+    inner.includes('<!--email_off-->')
+      ? full
+      : `<body${attrs}>\n<!--email_off-->\n${inner.trim()}\n<!--/email_off-->\n</body>`
+  );
+
   head = head.replace(/\n{3,}/g, '\n\n').replace(/\s+$/, '\n');
-  return { html: head + links + social + rest, title, description };
+  return { html: disableEmailObfuscation(head + links + social + rest), title, description };
 };
 
 /* ---------------------------------------------------------------------------------------------
@@ -250,21 +257,28 @@ const applyHeadFallbacks = async (html, pathname, info) => {
   }
 
   // Hub URLs (/products/<slug>, /solutions/<slug>) share one hub component; only fall back to the section's
-  // heading/subtitle if ProductLayout's Helmet did not already emit a section-specific title + description.
+  // heading/subtitle if ProductLayout's Helmet did not already emit a valid non-default title + >=110-char description.
+  // Never match section prefixes strictly because translated <h2> text in /es and /hi differs from English/combined titles.
   const live = (info.liveTitle || '').trim();
   const isHubSection = /^\/(?:en|es|hi)\/(?:products|solutions)\/[^/]+$/.test(pathname) && info.secTitle;
   const hasDesc = /<meta\b[^>]*name=["']description["'][^>]*content=["'][^"']{110,}/i.test(head);
-  const secPrefix = (info.secTitle || '').toLowerCase().slice(0, Math.min(8, (info.secTitle || '').length));
-  const hasSectionHead = Boolean(
-    isHubSection && live && !DEFAULT_TITLE.test(live) && secPrefix && live.toLowerCase().includes(secPrefix) && hasDesc
-  );
+  const hasSectionHead = Boolean(isHubSection && live && !DEFAULT_TITLE.test(live) && hasDesc);
 
   if (isHubSection && !hasSectionHead) {
-    const st = clip(`${info.secTitle} | Nexgn`, 60);
+    const rawSecTitle = String(info.secTitle || '').trim();
+    const rawHubTitle = String(info.h1 || '').trim();
+    const baseSecTitle =
+      rawSecTitle.length >= 22 || !rawHubTitle || rawSecTitle.toLowerCase() === rawHubTitle.toLowerCase()
+        ? rawSecTitle
+        : `${rawSecTitle} — ${rawHubTitle}`;
+    const st = clip(baseSecTitle.toLowerCase().includes('nexgn') ? baseSecTitle : `${baseSecTitle} | Nexgn`, 60);
     head = head.replace(/<title\b[^>]*>[\s\S]*?<\/title>\s*/gi, '') + `  <title>${esc(st)}</title>\n`;
     head = head.replace(/<meta\b[^>]*name=["']description["'][^>]*>\s*/gi, '');
     head = head.replace(/<meta\b[^>]*(?:property|name)=["'](?:og:title|og:description|twitter:title|twitter:description)["'][^>]*>\s*/gi, '');
-    const sd = info.secSub && info.secSub.length >= 40 ? info.secSub : `${info.secTitle}: ${info.lead || ''}`.trim();
+    const subClean = String(info.secSub || '').replace(/\.+$/, '').trim();
+    const leadClean = String(info.lead || '').trim();
+    let sd = subClean && subClean.length >= 110 ? subClean : [subClean, leadClean].filter(Boolean).join('. ');
+    if (sd.length < 110 && info.heroLead) sd = [sd, String(info.heroLead).trim()].filter(Boolean).join('. ');
     if (sd) head += `  <meta name="description" content="${esc(clip(sd))}" />\n`;
     used.push('section title/description');
   }
@@ -286,7 +300,8 @@ const applyHeadFallbacks = async (html, pathname, info) => {
 
   // missing description
   const anyDesc = /<meta\b[^>]*name=["']description["'][^>]*content=["'][^"']+/i.test(head);
-  const desc = info.secSub || info.lead;
+  const rawDesc = [info.secSub, info.lead].filter(Boolean).join('. ');
+  const desc = info.secSub && info.secSub.length >= 110 ? info.secSub : rawDesc || info.lead;
   if (!anyDesc && desc) {
     head += `  <meta name="description" content="${esc(clip(desc))}" />\n`;
     used.push('description');
@@ -540,9 +555,11 @@ const main = async () => {
 
   // Unknown URLs still need the app shell (the router shows the NotFound page), and GitHub Pages
   // 404 responses must carry noindex so crawlers never index missing URLs.
-  const shell404 = /content=["']noindex/i.test(shell)
-    ? shell
-    : shell.replace('</head>', '  <meta name="robots" content="noindex, follow" />\n</head>');
+  const shell404 = disableEmailObfuscation(
+    /content=["']noindex/i.test(shell)
+      ? shell
+      : shell.replace('</head>', '  <meta name="robots" content="noindex, follow" />\n</head>')
+  );
   await fs.writeFile(path.join(DIST, '404.html'), shell404);
 
   const snap = await snapshotPages(pathnames, shell);

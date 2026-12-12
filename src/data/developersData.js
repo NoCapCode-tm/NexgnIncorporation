@@ -2,10 +2,10 @@
 // Routes and schemas mirror /public/openapi.json (OpenAPI 3.1).
 
 export const DEV_BASE_URL = 'https://api.nexgn.cloud/v2';
-export const SANDBOX_SETTINGS_URL = 'https://sign.nexgn.cloud/settings?tab=integrations';
-export const POSTMAN_WORKSPACE_URL = 'https://postman.com/nexgn-public';
+export const SANDBOX_SETTINGS_URL = 'https://sign.nexgn.cloud/login/';
+export const POSTMAN_WORKSPACE_URL = 'https://www.postman.com/nexgn-public';
 export const STATUS_PAGE_URL = 'https://status.nexgn.cloud';
-export const GITHUB_DISCUSSIONS_URL = 'https://github.com/nocapcode/nexgn-starters';
+export const GITHUB_DISCUSSIONS_URL = 'https://github.com/NoCapCode-tm';
 export const DISCORD_INVITE_URL = 'https://discord.com/invite/nexgn-builders';
 
 export const HUB_HERO_WORKBENCH = (testMode = true) => {
@@ -845,7 +845,7 @@ export const STARTER_KITS = [
     title: 'HR Offer Letter & Onboarding Portal',
     description:
       'Auto-populates an Offer Letter template, embeds signing inside candidate onboarding, and archives to Google Drive.',
-    repoUrl: 'https://github.com/nocapcode/nexgn-starters/tree/main/hr-offer-portal',
+    repoUrl: 'https://github.com/NoCapCode-tm',
     demoRoute: '/developers/embedded',
   },
   {
@@ -854,7 +854,7 @@ export const STARTER_KITS = [
     title: 'Real Estate Sequential Lease Flow',
     description:
       'Demonstrates 3-step sequential signing (Tenant -> Broker CC -> Landlord) with automated expiry alerts.',
-    repoUrl: 'https://github.com/nocapcode/nexgn-starters/tree/main/real-estate-lease',
+    repoUrl: 'https://github.com/NoCapCode-tm',
     demoRoute: '/developers/webhooks',
   },
   {
@@ -863,7 +863,7 @@ export const STARTER_KITS = [
     title: 'Freelance SOW & Razorpay Milestone Trigger',
     description:
       'Listens for agreement.completed to automatically generate a payment link once a client signs a Statement of Work.',
-    repoUrl: 'https://github.com/nocapcode/nexgn-starters/tree/main/freelance-sow-razorpay',
+    repoUrl: 'https://github.com/NoCapCode-tm',
     demoRoute: '/developers/api-reference',
   },
 ];

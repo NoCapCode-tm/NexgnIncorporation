@@ -2,7 +2,7 @@ import React, { useState, useRef } from 'react';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FiShield } from 'react-icons/fi';
-import { SEOHead } from '../../components/seo/SEOHead';
+import { SEOHead, buildArticleSchema } from '../../components/seo/SEOHead';
 import useSubprocessorsAnimations from '../../hooks/useSubprocessorsAnimations';
 import styles from './Subprocessors.module.css';
 
@@ -161,16 +161,37 @@ const Subprocessors = () => {
     }
   };
 
-  const seoTitle = tr('seo.title', 'Subprocessor Registry');
+  const seoTitle = tr('seo.title', 'Authorized Subprocessor Registry');
   const seoDescription = tr(
     'seo.description',
     'The official list of Nexgn authorized subprocessors, the optional feature-specific vendors, and how we notify customers of changes.'
   );
   const pageUrl = `https://nexgn.cloud/${currentLng}/trust/subprocessors`;
+  const schema = buildArticleSchema({
+    type: 'TechArticle',
+    url: pageUrl,
+    name: `${seoTitle} | Nexgn`,
+    headline: seoTitle,
+    description: seoDescription,
+    inLanguage: currentLng,
+    section: 'Privacy & Governance',
+    breadcrumbs: [
+      { name: t('nav.home', 'Home'), url: '/' },
+      { name: t('nav.trust', 'Trust Center'), url: '/trust' },
+      { name: tr('seo.breadcrumb', 'Subprocessor Registry'), url: '/trust/subprocessors' },
+    ],
+  });
 
   return (
     <div className={styles.page} ref={rootRef}>
-      <SEOHead title={seoTitle} description={seoDescription} url="/trust/subprocessors" />
+      <SEOHead
+        title={seoTitle}
+        description={seoDescription}
+        url="/trust/subprocessors"
+        type="article"
+        articleMeta={{ publishedTime: '2026-06-01', modifiedTime: '2026-12-12', section: 'Privacy & Governance' }}
+        schema={schema}
+      />
 
       {/* ============ 1. HERO ============ */}
       <section className={styles.hero} data-sub="hero">

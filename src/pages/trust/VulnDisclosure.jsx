@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FiCheck, FiX } from 'react-icons/fi';
-import { SEOHead } from '../../components/seo/SEOHead';
+import { SEOHead, buildArticleSchema } from '../../components/seo/SEOHead';
 import useVulnDisclosureAnimations from '../../hooks/useVulnDisclosureAnimations';
 import styles from './VulnDisclosure.module.css';
 
@@ -108,32 +108,31 @@ const VulnDisclosure = () => {
   );
 
   const pageUrl = `https://nexgn.cloud/${currentLng}/trust/vulnerability-disclosure`;
-  const schema = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'WebPage',
-        '@id': `${pageUrl}#webpage`,
-        url: pageUrl,
-        name: `${seoTitle} | Nexgn`,
-        description: seoDescription,
-        inLanguage: currentLng,
-        isPartOf: { '@type': 'WebSite', name: 'Nexgn', url: 'https://nexgn.cloud' },
-      },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: t('nav.home', 'Home'), item: `https://nexgn.cloud/${currentLng}` },
-          { '@type': 'ListItem', position: 2, name: t('nav.trust', 'Trust Center'), item: `https://nexgn.cloud/${currentLng}/trust` },
-          { '@type': 'ListItem', position: 3, name: tr('seo.breadcrumb', 'Vulnerability Disclosure'), item: pageUrl },
-        ],
-      },
+  const schema = buildArticleSchema({
+    type: 'TechArticle',
+    url: pageUrl,
+    name: `${seoTitle} | Nexgn`,
+    headline: seoTitle,
+    description: seoDescription,
+    inLanguage: currentLng,
+    section: 'Security Policy',
+    breadcrumbs: [
+      { name: t('nav.home', 'Home'), url: '/' },
+      { name: t('nav.trust', 'Trust Center'), url: '/trust' },
+      { name: tr('seo.breadcrumb', 'Vulnerability Disclosure'), url: '/trust/vulnerability-disclosure' },
     ],
-  };
+  });
 
   return (
     <div className={styles.page} ref={rootRef}>
-      <SEOHead title={seoTitle} description={seoDescription} url="/trust/vulnerability-disclosure" schema={schema} />
+      <SEOHead
+        title={seoTitle}
+        description={seoDescription}
+        url="/trust/vulnerability-disclosure"
+        type="article"
+        articleMeta={{ publishedTime: '2026-06-01', modifiedTime: '2026-12-12', section: 'Security Policy' }}
+        schema={schema}
+      />
 
       {/* ============ 1. HERO ============ */}
       <section className={styles.hero} data-v="hero">

@@ -10,8 +10,8 @@ import styles from './Pricing.module.css';
 
 import ctaCommonImg from '../../assets/common/cta.webp';
 
-const SIGNUP_URL = 'https://sign.nexgn.cloud/signup';
-const LOGIN_URL = 'https://sign.nexgn.cloud/login';
+const SIGNUP_URL = 'https://sign.nexgn.cloud/signup/';
+const LOGIN_URL = 'https://sign.nexgn.cloud/login/';
 const LANGS = ['en', 'es', 'hi'];
 
 /* =====================================================================
@@ -239,7 +239,7 @@ const Pricing = () => {
   const seoTitle = tr('seo.title', 'Pricing — Simple Flat Plans ($0, $9, $19/mo)');
   const seoDescription = tr(
     'seo.description',
-    'Transparent eSignature pricing starting at $0 Free (19 envelopes/mo), $9 Starter, and $19/mo Business with 15 seats & unlimited envelopes. No per-envelope taxes.'
+    'Transparent eSignature pricing: $0 Free (19 envelopes/mo), $9 Starter, and $19/mo Business with 15 seats & unlimited envelopes. No per-envelope fees.'
   );
   const pageUrl = `https://nexgn.cloud/${currentLng}/pricing`;
 
@@ -265,7 +265,6 @@ const Pricing = () => {
         name: 'Nexgn eSignature Platform',
         applicationCategory: 'BusinessApplication',
         operatingSystem: 'Web, iOS, Android',
-        areaServed: ['India', 'United States', 'United Kingdom', 'European Union', 'South Korea', 'Brazil', 'Israel', 'Worldwide'],
         offers: PLANS.map((plan) => {
           const { perMonth } = priceInfo(plan.price[currency], billing);
           return {

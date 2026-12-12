@@ -25,7 +25,7 @@ import styles from './Changelog.module.css';
 gsap.registerPlugin(ScrollTrigger);
 
 const LANGS = ['en', 'es', 'hi'];
-const APP_URL = 'https://sign.nexgn.cloud';
+const APP_URL = 'https://sign.nexgn.cloud/';
 
 const FILTER_TABS = [
   { key: 'all', label: 'All updates', dot: null },

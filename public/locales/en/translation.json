@@ -298,6 +298,7 @@
     "built": "Securely built by",
     "product": {
       "title": "Product",
+      "allProducts": "All Products",
       "esignature": "eSignature",
       "docEditor": "Document Editor",
       "templates": "Templates",
@@ -328,11 +329,14 @@
       "legality": "eSignature Legality",
       "security": "Security Architecture",
       "privacyCenter": "Privacy Center",
+      "aiEthics": "AI Ethics",
       "sustainability": "Sustainability Pledge"
     },
     "company": {
       "title": "Company",
       "about": "About Us",
+      "careers": "Careers",
+      "partners": "Partners",
       "contact": "Contact",
       "help": "Help Center",
       "blog": "Blog"
@@ -2652,7 +2656,7 @@
   "alternatives": {
     "seo": {
       "hubTitle": "Nexgn vs 24 eSignature Platforms | Transparent Compare",
-      "hubDesc": "Compare Nexgn vs DocuSign, Adobe Sign, PandaDoc, Dropbox Sign, Zoho Sign, Documenso & 18 more tools. See hidden fees, API caps, honest trade-offs & sustainability.",
+      "hubDesc": "Compare Nexgn vs DocuSign, Adobe Sign, PandaDoc, Dropbox Sign, Zoho Sign & 19 more tools. Inspect hidden fees, API caps, BYOS & sustainability.",
       "title": "Compare vs 24 eSignature Platforms (2026) | Nexgn",
       "description": "Honest side-by-side comparison against DocuSign, Adobe Sign, PandaDoc, Zoho Sign & 20 more tools: API caps, hidden fees, BYOS privacy & trade-offs."
     },

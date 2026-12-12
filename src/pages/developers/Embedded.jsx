@@ -167,10 +167,10 @@ const Embedded = () => {
       align="center"
       navHeader="EMBEDDED"
       sections={sections}
-      seoTitle={tr('seo.title', 'Embedded Signing — White-Label In-App Signatures | Nexgn Developers')}
+      seoTitle={tr('seo.title', 'Embedded Signing — White-Label Signatures | Nexgn Docs')}
       seoDescription={tr(
         'seo.description',
-        'Embed ESIGN, eIDAS, and India IT Act compliant eSignatures directly inside your React or web app.'
+        'Embed ESIGN, eIDAS, and India IT Act compliant electronic signatures directly inside your React or web app with single-use session tokens.'
       )}
       seoKeywords="embedded eSignature React SDK, iframe electronic signature, white label eSignature API, NexgnSigner"
       seoUrl="/developers/embedded"

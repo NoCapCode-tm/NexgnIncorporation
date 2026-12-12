@@ -1,15 +1,33 @@
 const SITE = 'https://nexgn.cloud';
 const LANG_PREFIX = /^\/(en|es|hi)(?=\/|$)/;
 
-/* Plan range shown on /pricing (Free, Starter, Business). Keep in sync with Pricing.jsx. */
-const OFFER = {
-  '@type': 'AggregateOffer',
-  priceCurrency: 'USD',
-  lowPrice: '0',
-  highPrice: '19',
-  offerCount: 3,
-  availability: 'https://schema.org/InStock',
-};
+/* Plan offers shown on /pricing (Free, Starter, Business). Keep in sync with Pricing.jsx. */
+export const buildProductOffers = (pricingUrl) => [
+  {
+    '@type': 'Offer',
+    name: 'Nexgn Free',
+    price: '0',
+    priceCurrency: 'USD',
+    availability: 'https://schema.org/OnlineOnly',
+    url: `${pricingUrl}`,
+  },
+  {
+    '@type': 'Offer',
+    name: 'Nexgn Starter',
+    price: '9',
+    priceCurrency: 'USD',
+    availability: 'https://schema.org/OnlineOnly',
+    url: `${pricingUrl}`,
+  },
+  {
+    '@type': 'Offer',
+    name: 'Nexgn Business',
+    price: '19',
+    priceCurrency: 'USD',
+    availability: 'https://schema.org/OnlineOnly',
+    url: `${pricingUrl}`,
+  },
+];
 
 /**
  * schema.org Product for a single /products/<slug> URL (clears Ahrefs "Product page missing Product schema").
@@ -48,6 +66,6 @@ export const buildProductSchema = ({ pathname, lng = 'en', sections = [], hubTit
     image: `${SITE}/android-chrome-512x512.png`,
     brand: { '@type': 'Brand', name: 'Nexgn' },
     category: 'Business software > Electronic signature',
-    offers: { ...OFFER, url: `${SITE}/${lng}/pricing` },
+    offers: buildProductOffers(`${SITE}/${lng}/pricing`),
   };
 };

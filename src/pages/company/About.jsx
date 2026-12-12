@@ -70,7 +70,7 @@ const About = () => {
   const tr = (key, fallback) => t(`${k}.${key}`, fallback);
   const withLng = (p) => `/${currentLng}${p}`;
 
-  const seoTitle = tr('seo.title', 'About Nexgn | Building the Infrastructure for Modern Agreements');
+  const seoTitle = tr('seo.title', 'About Nexgn | Agreement Platform Built in India');
   const seoDescription = tr(
     'seo.description',
     'Nexgn is a unified agreement platform built by the NoCapCode team in India: secure digital signatures, automated routing and sustainable infrastructure.'

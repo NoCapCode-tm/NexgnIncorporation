@@ -22,7 +22,7 @@ const TrustOverview = () => {
   const pagePath = useCurrentPath('/products/audit-trail');
   const tr = (key, fallback) => t(`products.trustEvidence.${key}`, fallback);
 
-  const seoTitle = tr('seo.title', 'Trust & Evidence | Nexgn');
+  const seoTitle = tr('seo.title', 'Trust, Audit Trail & Evidence | Nexgn');
   const seoDescription = tr(
     'seo.description',
     'Every Nexgn agreement carries a tamper-evident audit certificate and tiered signer identity checks, built for Enterprise IT, Legal Ops and Compliance teams.'
