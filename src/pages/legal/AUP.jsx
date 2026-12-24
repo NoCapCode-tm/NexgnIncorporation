@@ -73,6 +73,39 @@ const AUP = () => {
         </LegalText>
       ),
     },
+    {
+      id: 'enforcement',
+      navLabel: tr('policy.enforcement.navLabel', '3. Enforcement & Security Reporting'),
+      title: tr('policy.enforcement.title', '3. Automated Protections, API Abuse & Appeals'),
+      body: (
+        <>
+          <LegalText>
+            {tr(
+              'policy.enforcement.content',
+              'To protect workspace tenants, deliverability, and audit-trail integrity, Nexgn enforces strict technical and operational safeguards across web and REST API v2 traffic:'
+            )}
+          </LegalText>
+          <LegalBullets
+            items={[
+              {
+                text: tr(
+                  'policy.enforcement.b1',
+                  'Automated rate limits and spam heuristics immediately throttle abusive envelope dispatches, spoofed sender domains, or credential-stuffing traffic without interrupting legitimate workspaces.'
+                ),
+                icon: <FiShieldOff />,
+              },
+              {
+                text: tr(
+                  'policy.enforcement.b2',
+                  'Authorized security researchers operating within our Vulnerability Disclosure safe harbor are exempt from AUP enforcement. Report suspected abuse to help@nexgn.cloud or security issues to security@nexgn.cloud.'
+                ),
+                icon: <FiCode />,
+              },
+            ]}
+          />
+        </>
+      ),
+    },
   ];
 
   return (

@@ -68,20 +68,33 @@ const Terms = () => {
         <LegalText>
           {tr(
             'api.desc',
-            'For users on the Business or Enterprise plans utilizing the Nexgn API: You agree to access the API only according to the documentation. Nexgn reserves the right to enforce rate limits (e.g., maximum requests per minute) to ensure platform stability. Attempting to bypass rate limits or reverse-engineer the API may result in immediate account suspension.'
+            'For users on Sandbox, Business, or Enterprise plans utilizing the Nexgn REST API v2: You agree to access endpoints strictly in accordance with published OpenAPI 3.1 limits (60 req/min on Free Sandbox, 300 req/min on Business, and custom Enterprise quotas) using valid nxg_test_ or nxg_live_ Bearer keys. Attempting to bypass quotas, probe unauthorized tenants, or abuse webhook delivery queues may result in immediate key revocation or workspace suspension.'
           )}
         </LegalText>
       ),
     },
     {
       id: 'liability',
-      navLabel: tr('section.liability.navLabel', '4. Limitation of Liability & Legal Disclaimer'),
-      title: tr('liability.title', '4. Limitation of Liability & Legal Disclaimer'),
+      navLabel: tr('section.liability.navLabel', '4. Limitation of Liability & Statutory Exclusions'),
+      title: tr('liability.title', '4. Limitation of Liability & Statutory Exclusions'),
       body: (
         <LegalText>
           {tr(
             'liability.desc',
-            'Nexgn provides software to facilitate electronic signatures. We do not provide legal advice. It is the User’s sole responsibility to ensure that electronic signatures are legally valid for their specific jurisdiction and document type (e.g., certain jurisdictions do not allow electronic signatures for wills or property transfers). Nexgn disclaims all liability for the enforceability of contracts executed via the platform.'
+            'Nexgn provides software and cryptographic audit tooling to execute electronic agreements. We do not provide legal advice. It is the User’s responsibility to confirm that standard or advanced electronic signatures satisfy local statutory exclusions—such as wills, negotiable instruments, or immovable property deeds requiring specialized notarization, EU Qualified Trust Service Providers (QES), ICP-Brasil Qualified certificates, or Indian Aadhaar eSign / hardware DSC tokens.'
+          )}
+        </LegalText>
+      ),
+    },
+    {
+      id: 'contact',
+      navLabel: tr('section.contact.navLabel', '5. Operator & Legal Notices'),
+      title: tr('contact.title', '5. Operator & Legal Notices'),
+      body: (
+        <LegalText>
+          {tr(
+            'contact.desc',
+            'The Nexgn platform is operated by NoCapCode Inc. (Jaipur, Rajasthan, India and Santa Fe, NM, USA). Legal notices, privacy inquiries, and security reports may be directed to privacy@nexgn.cloud, security@nexgn.cloud, or help@nexgn.cloud.'
           )}
         </LegalText>
       ),

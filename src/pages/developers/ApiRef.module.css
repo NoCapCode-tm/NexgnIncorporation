@@ -25,6 +25,11 @@
   color: #6b7280;
 }
 
+.searchWrap:focus-within {
+  border-color: #0d1017;
+  box-shadow: 0 0 0 2px rgba(237, 4, 15, 0.25);
+}
+
 .searchWrap input {
   width: 100%;
   min-width: 0;

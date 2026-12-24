@@ -60,6 +60,23 @@ const ProductOverview = () => {
           'products.core.esignature.seoDescription',
           'Execute legally binding electronic signatures compliant across India, US, UK, EU, South Korea, Brazil, and Israel with SHA-256 audit seals.'
         ),
+        briefing: {
+          summary: t(
+            'products.core.esignature.briefing.summary',
+            'Nexgn eSignature lets teams request, track, and complete legally binding electronic signatures in any desktop or mobile browser without forcing signers to create an account or download an app.'
+          ),
+          specs: [
+            { label: t('products.core.spec.signerAcct', 'Signer Account'), value: t('products.core.spec.notRequired', 'Not Required ($0 Free to Sign)') },
+            { label: t('products.core.spec.seal', 'Tamper Proofing'), value: 'SHA-256 + UTC & IP Audit' },
+            { label: t('products.core.spec.jurisdictions', 'Compliance'), value: 'IN · US · UK · EU · KR · BR · IL' },
+          ],
+          faqs: [
+            {
+              q: t('products.core.esignature.faq.q1', 'Do recipients need to register to sign a Nexgn document?'),
+              a: t('products.core.esignature.faq.a1', 'No. Recipients simply open their unique signing link, review consent terms, and sign via draw, type, or image upload.'),
+            },
+          ],
+        },
         body: (
           <>
             <ProductText>
@@ -176,6 +193,17 @@ const ProductOverview = () => {
           'products.core.editor.seoDescription',
           'Prepare interactive PDF contracts with drag-and-drop signatures, dates, initials, checkboxes, and multi-signer assignments at precision scale.'
         ),
+        briefing: {
+          summary: t(
+            'products.core.editor.briefing.summary',
+            'The Nexgn Document Editor converts uploaded or merged PDFs into interactive agreements using resolution-independent normalized PDF coordinates (0.0 to 1.0 xPct/yPct ratios) so fields align identically across 4K desktops and smartphones.'
+          ),
+          specs: [
+            { label: t('products.core.editor.spec.coords', 'Coordinate Model'), value: 'Normalized PDF Ratios (0.0–1.0)' },
+            { label: t('products.core.editor.spec.fields', 'Supported Widgets'), value: 'Signature · Initials · Date · Text · Radio · Email' },
+            { label: t('products.core.editor.spec.multiPdf', 'PDF Merge Limit'), value: 'Up to 5 PDFs (25 MB) per Envelope' },
+          ],
+        },
         body: (
           <>
             <ProductSubSection title={t('products.core.editor.widgets.title', 'Widget Grid')}>
@@ -236,6 +264,17 @@ const ProductOverview = () => {
           'products.core.templates.seoDescription',
           'Standardize NDAs, MSAs, offer letters, and client agreements with reusable contract templates, preset signer roles, and instant duplication.'
         ),
+        briefing: {
+          summary: t(
+            'products.core.templates.briefing.summary',
+            'Nexgn Reusable Templates save field placements, signer roles, and merge variables once so HR, Sales, and Legal teams can dispatch recurring agreements or share self-serve signing links in seconds via the UI or REST API v2.'
+          ),
+          specs: [
+            { label: t('products.core.templates.spec.availability', 'Included Tiers'), value: 'Starter (₹900/$9) & Business (₹1,900/$19)' },
+            { label: t('products.core.templates.spec.links', 'Reusable Public Links'), value: t('products.core.templates.spec.linksVal', 'Included on Business Tier') },
+            { label: t('products.core.templates.spec.api', 'API Instantiation'), value: 'POST /v2/templates/{id}/agreements' },
+          ],
+        },
         body: (
           <>
             <ProductSubSection
@@ -326,6 +365,17 @@ const ProductOverview = () => {
           'products.core.workflows.seoDescription',
           'Automate multi-signer sequential routing, timezone-aware send scheduling, smart follow-up reminders, and expiration controls in Nexgn.'
         ),
+        briefing: {
+          summary: t(
+            'products.core.workflows.briefing.summary',
+            'Nexgn Agreement Workflows automate ordered sequential signing, optional CC observers, scheduled UTC dispatch queues, and configurable reminder cadences—eliminating manual email chasing without triggering per-envelope overages.'
+          ),
+          specs: [
+            { label: t('products.core.workflows.spec.routing', 'Routing Modes'), value: 'Sequential Order · Parallel · CC Observers' },
+            { label: t('products.core.workflows.spec.reminders', 'Follow-Ups'), value: t('products.core.workflows.spec.remindersVal', 'Smart Automated Reminders & Expiry') },
+            { label: t('products.core.workflows.spec.events', 'Realtime Events'), value: 'HMAC-SHA256 Webhooks v2' },
+          ],
+        },
         body: (
           <>
             <ProductSubSection
@@ -367,6 +417,17 @@ const ProductOverview = () => {
       align="center"
       navHeader={tr('nav.header', 'ON THIS PAGE')}
       sections={sections}
+      hubBriefing={{
+        summary: tr(
+          'briefing.summary',
+          'Nexgn Core Agreement Products combine browser-native eSignatures, normalized-coordinate PDF preparation, reusable contract templates, and automated sequential routing with zero signer accounts.'
+        ),
+        specs: [
+          { label: tr('briefing.s1Label', 'Starting Plan'), value: '$0 / ₹0 Free (19 Envelopes/mo)' },
+          { label: tr('briefing.s2Label', 'Unlimited Business'), value: '$19 / ₹1,900/mo (15 Seats)' },
+          { label: tr('briefing.s3Label', 'Audit Seal'), value: 'SHA-256 + Google Drive BYOS' },
+        ],
+      }}
       seoTitle={seoTitle}
       seoDescription={seoDescription}
       seoUrl={pagePath}

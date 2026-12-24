@@ -214,7 +214,9 @@ const BlogPostTemplate = ({
     setTimeout(() => setCopied(false), 2000);
   };
 
-  if (!post) return null;
+  if (!post) {
+    return <NotFound />;
+  }
 
   const displayedRelated = relatedPosts.slice(0, visibleRelated).map((item) => {
     const ik = `blog.posts.${item.slug}`;
@@ -239,10 +241,6 @@ const BlogPostTemplate = ({
       ? encodeURIComponent(window.location.href)
       : encodeURIComponent(`https://nexgn.cloud/${currentLng}/blog/${post.slug}`);
   const shareTitle = encodeURIComponent(localizedTitle);
-
-  if (!post) {
-    return <NotFound />;
-  }
 
   const seoTitle = clipSeoText(localizedTitle, localizedTitle.toLowerCase().includes('nexgn') ? 59 : 51);
   const seoDescription = clipSeoText(localizedExcerpt, 155);

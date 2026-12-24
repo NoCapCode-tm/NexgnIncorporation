@@ -45,6 +45,17 @@ const TrustOverview = () => {
           'products.trustEvidence.audit.seoDescription',
           'Capture UTC timestamps, IPv4/IPv6 logs, User-Agent history, and SHA-256 document hashes in court-ready electronic signature audit certificates.'
         ),
+        briefing: {
+          summary: t(
+            'products.trustEvidence.audit.briefing.summary',
+            'Every executed Nexgn agreement appends a forensic Audit Certificate capturing millisecond UTC timestamps, signer IPv4/IPv6 network telemetry, browser User-Agent context, explicit consent records, and a deterministic SHA-256 checksum.'
+          ),
+          specs: [
+            { label: t('products.trustEvidence.audit.spec.hash', 'Integrity Algorithm'), value: 'Deterministic SHA-256 Digest' },
+            { label: t('products.trustEvidence.audit.spec.events', 'Tracked Lifecycle'), value: 'Created · Sent · Viewed · Consented · Signed · Completed' },
+            { label: t('products.trustEvidence.audit.spec.plans', 'Plan Coverage'), value: 'Included on Free, Starter & Business' },
+          ],
+        },
         body: (
           <>
             <ProductSubSection
@@ -117,6 +128,17 @@ const TrustOverview = () => {
           'products.trustEvidence.identity.seoDescription',
           'Verify contract signers with email links, SMS/OTP verification, and enterprise identity controls aligned with global electronic signature laws.'
         ),
+        briefing: {
+          summary: t(
+            'products.trustEvidence.identity.briefing.summary',
+            'Signer Identity Assurance scales verification strength cleanly by risk profile—combining single-use tokenized email links on every envelope with SMS OTP checks on Business and enterprise verification tokens without storing raw government IDs.'
+          ),
+          specs: [
+            { label: t('products.trustEvidence.identity.spec.base', 'Base Assurance'), value: 'Single-Use Tokenized Email Link' },
+            { label: t('products.trustEvidence.identity.spec.otp', 'Step-Up OTP'), value: 'SMS / OTP on Business Plan' },
+            { label: t('products.trustEvidence.identity.spec.storage', 'PII Minimization'), value: 'Token Proof Only (No Raw ID Hoarding)' },
+          ],
+        },
         body: (
           <>
             <ProductSubSection

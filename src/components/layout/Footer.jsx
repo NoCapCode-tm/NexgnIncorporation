@@ -206,7 +206,7 @@ const Footer = () => {
         <nav className={styles.columns} aria-label={t('footer.nav', 'Footer navigation')}>
           {COLUMNS.map((col) => (
             <div className={styles.column} key={col.key} data-f="col">
-              <h3 className={styles.heading}>{t(`footer.${col.key}.title`, col.title)}</h3>
+              <p className={styles.heading}>{t(`footer.${col.key}.title`, col.title)}</p>
               <ul className={styles.list}>
                 {col.links.map((link) => (
                   <li key={link.key}>

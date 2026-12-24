@@ -40,6 +40,17 @@ const IndustriesOverview = () => {
           `${k}.startups.seoDescription`,
           'Scale startup customer MSAs, investor safes, and REST API workflows at transparent flat pricing ($0 / $9 / $19) without per-envelope gouging.'
         ),
+        briefing: {
+          summary: t(
+            `${k}.startups.briefing.summary`,
+            'SaaS startups start free with 19 monthly envelopes and free nxg_test_ Sandbox APIs, scaling cleanly into unlimited Business sending ($19/₹1,900/mo for 15 seats) with embedded React signing as customer volume grows.'
+          ),
+          specs: [
+            { label: t(`${k}.startups.spec.entry`, 'Startup Free Tier'), value: '19 Envelopes/mo + Unlimited Sandbox' },
+            { label: t(`${k}.startups.spec.api`, 'Developer Stack'), value: 'OpenAPI 3.1 · @nexgn/node · @nexgn/react' },
+            { label: t(`${k}.startups.spec.billing`, 'Global Payments'), value: 'USD & INR (GST Invoice via Razorpay)' },
+          ],
+        },
         body: (
           <>
             <ProductSubSection title={t(`${k}.startups.pricing.title`, 'The Pricing Differentiator')}>
@@ -73,6 +84,17 @@ const IndustriesOverview = () => {
           `${k}.realEstate.seoDescription`,
           'Route residential leases, broker disclosures, and multi-party property contracts on mobile devices with instant SHA-256 audit certificates.'
         ),
+        briefing: {
+          summary: t(
+            `${k}.realEstate.briefing.summary`,
+            'Real estate brokers and property managers execute residential leases, renewal addenda, and inspection disclosures sequentially across tenants, agents, and landlords on mobile browsers right from the property site.'
+          ),
+          specs: [
+            { label: t(`${k}.realEstate.spec.routing`, 'Lease Order'), value: 'Tenant -> Broker Review -> Landlord Countersign' },
+            { label: t(`${k}.realEstate.spec.fields`, 'Long Lease Support'), value: 'Virtualized 100+ Page PDF Canvas' },
+            { label: t(`${k}.realEstate.spec.storage`, 'Property Archives'), value: 'Per-Property Google Drive BYOS Sync' },
+          ],
+        },
         body: (
           <>
             <ProductSubSection title={t(`${k}.realEstate.multi.title`, 'Multi-Signer Workflows')}>
@@ -113,6 +135,17 @@ const IndustriesOverview = () => {
           `${k}.agencies.seoDescription`,
           'Send branded SOWs, retainers, and client NDAs cleanly from one multi-seat workspace without per-envelope fees holding your agency back.'
         ),
+        briefing: {
+          summary: t(
+            `${k}.agencies.briefing.summary`,
+            'Consulting firms and digital agencies consolidate MSAs, Statements of Work, and contractor NDAs in one multi-seat workspace—removing Nexgn branding on Business and syncing signed PDFs directly into client Drive folders.'
+          ),
+          specs: [
+            { label: t(`${k}.agencies.spec.brand`, 'Custom Branding'), value: 'Workspace White-Label on Business' },
+            { label: t(`${k}.agencies.spec.docs`, 'Agency Workflows'), value: 'MSAs · SOWs · Retainers · Vendor NDAs' },
+            { label: t(`${k}.agencies.spec.seats`, 'Team Pricing'), value: 'Up to 15 Seats for $19 / ₹1,900 Flat' },
+          ],
+        },
         body: (
           <>
             <ProductSubSection title={t(`${k}.agencies.use.title`, 'Use Cases')}>

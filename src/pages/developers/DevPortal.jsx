@@ -48,15 +48,17 @@ const DevPortal = () => {
     () => [
       {
         id: 'quickstart',
-        navLabel: 'Quickstart',
-        title: 'REST API v2 Quickstart',
-        subtitle: 'From zero to a sealed agreement in 3 calls.',
+        navLabel: tr('s1.nav', 'Quickstart'),
+        title: tr('s1.title', 'REST API v2 Quickstart'),
+        subtitle: tr('s1.subtitle', 'From zero to a sealed agreement in 3 calls.'),
         body: (
           <>
             <ProductText>
-              Authenticate over TLS 1.3 using <code className={styles.monoCode}>nxg_test_</code>{' '}
-              for free unlimited Sandbox testing or <code className={styles.monoCode}>nxg_live_</code>{' '}
-              for production workspaces.
+              {tr('s1.p1Before', 'Authenticate over TLS 1.3 using')}{' '}
+              <code className={styles.monoCode}>nxg_test_</code>{' '}
+              {tr('s1.p1Mid', 'for free unlimited Sandbox testing or')}{' '}
+              <code className={styles.monoCode}>nxg_live_</code>{' '}
+              {tr('s1.p1After', 'for production workspaces.')}
             </ProductText>
 
             <ProductSubSection noBorder>
@@ -66,24 +68,25 @@ const DevPortal = () => {
                 testMode={testMode}
                 onTestToggle={setTestMode}
                 responseJson={workbench.responseJson}
-                responseLabel={`201 Created · ${testMode ? 'Sandbox' : 'Production'}`}
+                responseLabel={`201 Created · ${testMode ? tr('s1.sandboxTag', 'Sandbox') : tr('s1.prodTag', 'Production')}`}
                 defaultResponseOpen={false}
                 compact
               />
             </ProductSubSection>
 
-            <ProductSubSection title="3-Step Integration Flow">
+            <ProductSubSection title={tr('s1.flowTitle', '3-Step Integration Flow')}>
               <FlowSteps
                 steps={[
                   { label: 'POST /v2/agreements', icon: <FiCode /> },
-                  { label: 'Embed or Dispatch', icon: <FiSend /> },
+                  { label: tr('s1.step2', 'Embed or Dispatch'), icon: <FiSend /> },
                   { label: 'Webhook: agreement.completed', icon: <FiZap /> },
                 ]}
               />
               <DevActionRow
                 actions={[
-                  { label: 'Read API Reference', to: withLng('/developers/api-reference'), primary: true },
-                  { label: 'Launch Free Sandbox', to: withLng('/developers/sandbox') },
+                  { label: tr('s1.btnRef', 'Read API Reference'), to: withLng('/developers/api-reference'), primary: true },
+                  { label: tr('s1.btnSandbox', 'Launch Free Sandbox'), to: withLng('/developers/sandbox') },
+                  { label: tr('s1.btnLlms', 'AI Agent Markdown Spec'), href: '/llms/api-and-webhooks.md' },
                 ]}
               />
             </ProductSubSection>
@@ -92,9 +95,9 @@ const DevPortal = () => {
       },
       {
         id: 'capabilities',
-        navLabel: 'Core Platform',
-        title: 'Core Developer Capabilities',
-        subtitle: 'Built-in primitives with zero enterprise API gatekeeping.',
+        navLabel: tr('s2.nav', 'Core Platform'),
+        title: tr('s2.title', 'Core Developer Capabilities'),
+        subtitle: tr('s2.subtitle', 'Built-in primitives with zero enterprise API gatekeeping.'),
         body: (
           <>
             <DevInfoCards
@@ -102,52 +105,57 @@ const DevPortal = () => {
               cards={[
                 {
                   badges: ['OPENAPI 3.1'],
-                  title: 'REST API v2',
-                  desc: 'Clean JSON endpoints, Idempotency-Key retries, and resolution-independent PDF coordinates.',
-                  linkLabel: 'API Reference',
+                  title: tr('s2.c1.title', 'REST API v2'),
+                  desc: tr('s2.c1.desc', 'Clean JSON endpoints, Idempotency-Key retries, and resolution-independent PDF coordinates.'),
+                  linkLabel: tr('s2.c1.cta', 'API Reference'),
                   to: withLng('/developers/api-reference'),
                 },
                 {
                   badges: ['@nexgn/react'],
-                  title: 'Embedded Signing',
-                  desc: 'Keep signers inside your own portal with 15-minute origin-locked tokens.',
-                  linkLabel: 'Interactive Demo',
+                  title: tr('s2.c2.title', 'Embedded Signing'),
+                  desc: tr('s2.c2.desc', 'Keep signers inside your own portal with 15-minute origin-locked tokens.'),
+                  linkLabel: tr('s2.c2.cta', 'Interactive Demo'),
                   to: withLng('/developers/embedded'),
                 },
                 {
                   badges: ['HMAC-SHA256'],
-                  title: 'Real-Time Webhooks',
-                  desc: 'Signed HTTP notifications for view, sign, completion, and VaultLink archival events.',
-                  linkLabel: 'Webhook Guide',
+                  title: tr('s2.c3.title', 'Real-Time Webhooks'),
+                  desc: tr('s2.c3.desc', 'Signed HTTP notifications for view, sign, completion, and VaultLink archival events.'),
+                  linkLabel: tr('s2.c3.cta', 'Webhook Guide'),
                   to: withLng('/developers/webhooks'),
                 },
                 {
                   badges: ['BYOS'],
-                  title: 'VaultLink Storage',
-                  desc: 'Archive executed PDFs and SHA-256 Audit Certificates straight to customer Google Drive.',
-                  linkLabel: 'Storage Docs',
+                  title: tr('s2.c4.title', 'VaultLink Storage'),
+                  desc: tr('s2.c4.desc', 'Archive executed PDFs and SHA-256 Audit Certificates straight to customer Google Drive.'),
+                  linkLabel: tr('s2.c4.cta', 'Storage Docs'),
                   to: withLng('/products/cloud-storage'),
                 },
               ]}
             />
             <ProductDarkBanner icon={<FiShield />}>
-              All completed envelopes carry AES-256-GCM encryption at rest and immutable SHA-256 Audit Certificates.
+              {tr('s2.banner', 'All completed envelopes carry AES-256-GCM encryption at rest and immutable SHA-256 Audit Certificates.')}
             </ProductDarkBanner>
           </>
         ),
       },
       {
         id: 'rate-limits',
-        navLabel: 'Rate Limits & Plans',
-        title: 'Rate Limits & Access',
-        subtitle: 'Predictable limits from free Sandbox up to high-volume Enterprise.',
+        navLabel: tr('s3.nav', 'Rate Limits & Plans'),
+        title: tr('s3.title', 'Rate Limits & Access'),
+        subtitle: tr('s3.subtitle', 'Predictable limits from free Sandbox up to high-volume Enterprise.'),
         body: (
           <>
             <ProductText>
-              Sandbox mode is completely free and unlimited on every workspace tier. Production keys are unlocked natively on Business without sales minimums.
+              {tr('s3.p1', 'Sandbox mode is completely free and unlimited on every workspace tier. Production keys are unlocked natively on Business without sales minimums.')}
             </ProductText>
             <DevCompactTable
-              headers={['Capability', 'Free Sandbox (₹0)', 'Business (₹1,900/mo)', 'Enterprise']}
+              headers={[
+                tr('s3.th1', 'Capability'),
+                tr('s3.th2', 'Free Sandbox (₹0)'),
+                tr('s3.th3', 'Business (₹1,900/mo)'),
+                tr('s3.th4', 'Enterprise'),
+              ]}
               rows={PLAN_ACCESS_ROWS.map((r) => [
                 <strong key="c">{r.capability}</strong>,
                 r.free,
@@ -160,9 +168,9 @@ const DevPortal = () => {
       },
       {
         id: 'ecosystem',
-        navLabel: 'SDKs, Sandbox & Status',
-        title: 'Ecosystem & Developer Support',
-        subtitle: 'SDKs, Postman collections, and direct engineering help.',
+        navLabel: tr('s4.nav', 'SDKs, Sandbox & Status'),
+        title: tr('s4.title', 'Ecosystem & Developer Support'),
+        subtitle: tr('s4.subtitle', 'SDKs, Postman collections, and direct engineering help.'),
         body: (
           <>
             <div className={styles.statusRow}>
@@ -174,55 +182,55 @@ const DevPortal = () => {
               cards={[
                 {
                   badges: ['NPM'],
-                  title: 'Official SDKs',
-                  desc: 'TypeScript-native @nexgn/node and @nexgn/react packages.',
-                  linkLabel: 'Explore SDKs',
+                  title: tr('s4.c1.title', 'Official SDKs'),
+                  desc: tr('s4.c1.desc', 'TypeScript-native @nexgn/node and @nexgn/react packages.'),
+                  linkLabel: tr('s4.c1.cta', 'Explore SDKs'),
                   to: withLng('/developers/sdks'),
                 },
                 {
                   badges: ['POSTMAN'],
-                  title: 'Public Workspace',
-                  desc: 'Fork pre-configured v2 requests and Sandbox variables.',
-                  linkLabel: 'Open Postman',
+                  title: tr('s4.c2.title', 'Public Workspace'),
+                  desc: tr('s4.c2.desc', 'Fork pre-configured v2 requests and Sandbox variables.'),
+                  linkLabel: tr('s4.c2.cta', 'Open Postman'),
                   href: POSTMAN_WORKSPACE_URL,
                 },
                 {
                   badges: ['SANDBOX'],
-                  title: 'Generate Test Key',
-                  desc: 'Mint an nxg_test_ token in Settings → API & Integrations.',
-                  linkLabel: 'Open Settings',
+                  title: tr('s4.c3.title', 'Generate Test Key'),
+                  desc: tr('s4.c3.desc', 'Mint an nxg_test_ token in Settings → API & Integrations.'),
+                  linkLabel: tr('s4.c3.cta', 'Open Settings'),
                   href: SANDBOX_SETTINGS_URL,
                 },
               ]}
             />
 
             <ProductCta to={withLng('/developers/community')} icon={<FiArrowRight />}>
-              Explore Starter Kits &amp; Developer Community
+              {tr('s4.cta', 'Explore Starter Kits & Developer Community')}
             </ProductCta>
           </>
         ),
       },
     ],
-    [workbench, testMode, currentLng]
+    [workbench, testMode, currentLng, t]
   );
 
   return (
     <ProductLayout
-      eyebrow="DEVELOPERS · API v2"
+      eyebrow={tr('hero.eyebrow', 'DEVELOPERS · API v2')}
       title={tr('hero.title', 'Agreement infrastructure for developers.')}
       lead={tr(
         'hero.subtitle',
         'Embed legally binding eSignatures, Audit Certificates, and VaultLink storage into your app in minutes.'
       )}
       align="center"
-      navHeader="DEVELOPERS"
+      navHeader={tr('nav.header', 'DEVELOPERS')}
       sections={sections}
       seoTitle={tr('seo.title', 'Developers Hub — eSignature REST API v2 & SDKs | Nexgn')}
       seoDescription={tr(
         'seo.description',
         'Embed legally binding eSignatures, multi-PDF routing, SHA-256 Audit Certificates, and VaultLink cloud storage into your app.'
       )}
-      seoKeywords="Nexgn API v2, OpenAPI 3.1 eSignature, Node.js SDK, React embedded signing, free eSignature sandbox"
+      seoKeywords={tr('seo.keywords', 'Nexgn API v2, OpenAPI 3.1 eSignature, Node.js SDK, React embedded signing, free eSignature sandbox')}
       seoUrl="/developers"
     />
   );

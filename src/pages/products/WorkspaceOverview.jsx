@@ -42,6 +42,17 @@ const WorkspaceOverview = () => {
           `${k}.team.seoDescription`,
           'Control who views agreements, manages templates, or updates billing with granular RBAC roles and organization activity logs in Nexgn.'
         ),
+        briefing: {
+          summary: t(
+            `${k}.team.briefing.summary`,
+            'Team Workspace & RBAC lets owners include up to 5 seats on Starter or 15 seats on Business ($19/₹1,900/mo flat) with Sub-Admin permission scoping, RFC 6238 TOTP 2FA, and organization-wide activity logs.'
+          ),
+          specs: [
+            { label: t(`${k}.team.spec.seats`, 'Included Seats'), value: '1 (Free) · 5 (Starter) · 15 (Business)' },
+            { label: t(`${k}.team.spec.rbac`, 'Role Scopes'), value: 'Documents · Templates · Contacts · Billing' },
+            { label: t(`${k}.team.spec.security`, 'Workspace 2FA'), value: 'RFC 6238 TOTP Authenticator' },
+          ],
+        },
         body: (
           <>
             <ProductSubSection title={t(`${k}.team.matrix.title`, 'Permissions Matrix')}>
@@ -88,6 +99,17 @@ const WorkspaceOverview = () => {
           `${k}.storage.seoDescription`,
           'Keep signed contracts in your own Google Drive with Nexgn Bring Your Own Storage (BYOS) for data sovereignty and zero vendor storage lock-in.'
         ),
+        briefing: {
+          summary: t(
+            `${k}.storage.briefing.summary`,
+            'VaultLink Bring Your Own Storage (BYOS) connects directly to your organization’s Google Drive via OAuth so executed PDFs and SHA-256 Audit Certificates land in folders you own—avoiding permanent vendor storage lock-in and unnecessary cloud replication.'
+          ),
+          specs: [
+            { label: t(`${k}.storage.spec.byos`, 'BYOS Connector'), value: 'Google Drive OAuth (All Plans)' },
+            { label: t(`${k}.storage.spec.vault`, 'Dedicated Vault Option'), value: '10 GB (Starter) · 50 GB (Business)' },
+            { label: t(`${k}.storage.spec.retry`, 'Sync Resilience'), value: '7-Day Encrypted Retry Buffer' },
+          ],
+        },
         body: (
           <>
             <ProductSubSection title={t(`${k}.storage.byos.title`, 'Bring Your Own Storage')}>

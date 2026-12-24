@@ -171,10 +171,10 @@
       "sections": [
         {
           "id": "it-act-section-65b",
-          "tocLabel": "IT Act 2000 & Section 65B Admissibility",
-          "heading": "IT Act 2000 & Section 65B Admissibility",
+          "tocLabel": "IT Act 2000 & BSA Section 63 Admissibility",
+          "heading": "IT Act 2000 & BSA Section 63 Admissibility",
           "paragraphs": [
-            "Under Sections 5 and 10A of India’s Information Technology Act, 2000, contracts formed electronically carry full legal recognition. To satisfy Section 65B of the Indian Evidence Act, Nexgn automatically records immutable UTC timestamps, IPv4/IPv6 addresses, and browser User-Agent strings inside every Audit Certificate."
+            "Under Sections 3A, 5, and 10A of India’s Information Technology Act, 2000, contracts formed electronically carry full legal recognition. To support electronic record admissibility under Bharatiya Sakshya Adhiniyam (BSA), 2023 Section 63 (replacing Section 65B of the Indian Evidence Act), Nexgn automatically records immutable UTC timestamps, IPv4/IPv6 addresses, and browser User-Agent strings inside every Audit Certificate."
           ]
         },
         {

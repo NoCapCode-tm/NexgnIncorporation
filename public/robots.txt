@@ -11,6 +11,7 @@ Disallow: /signup
 Disallow: /register
 Disallow: /reset-password
 Disallow: /*?*
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 # Major Search Engines (Google, Bing, DuckDuckGo, Naver Korea, Apple)
 User-agent: Googlebot
@@ -22,6 +23,7 @@ Disallow: /signup
 Disallow: /register
 Disallow: /reset-password
 Disallow: /*?*
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 User-agent: Bingbot
 Allow: /
@@ -32,6 +34,7 @@ Disallow: /signup
 Disallow: /register
 Disallow: /reset-password
 Disallow: /*?*
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 User-agent: DuckDuckBot
 Allow: /
@@ -42,6 +45,7 @@ Disallow: /signup
 Disallow: /register
 Disallow: /reset-password
 Disallow: /*?*
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 User-agent: Yeti
 Allow: /
@@ -52,6 +56,7 @@ Disallow: /signup
 Disallow: /register
 Disallow: /reset-password
 Disallow: /*?*
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 User-agent: Applebot
 Allow: /
@@ -62,8 +67,9 @@ Disallow: /signup
 Disallow: /register
 Disallow: /reset-password
 Disallow: /*?*
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
-# AI Search & Citation Crawlers (llms.txt / llms-full.txt enabled)
+# AI Search & Citation Crawlers
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /api/
@@ -73,8 +79,9 @@ Disallow: /signup
 Disallow: /register
 Disallow: /reset-password
 Disallow: /*?*
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
-User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
 Allow: /
 Disallow: /api/
 Disallow: /dashboard/
@@ -83,36 +90,7 @@ Disallow: /signup
 Disallow: /register
 Disallow: /reset-password
 Disallow: /*?*
-
-User-agent: GPTBot
-Allow: /
-Disallow: /api/
-Disallow: /dashboard/
-Disallow: /login
-Disallow: /signup
-Disallow: /register
-Disallow: /reset-password
-Disallow: /*?*
-
-User-agent: ClaudeBot
-Allow: /
-Disallow: /api/
-Disallow: /dashboard/
-Disallow: /login
-Disallow: /signup
-Disallow: /register
-Disallow: /reset-password
-Disallow: /*?*
-
-User-agent: anthropic-ai
-Allow: /
-Disallow: /api/
-Disallow: /dashboard/
-Disallow: /login
-Disallow: /signup
-Disallow: /register
-Disallow: /reset-password
-Disallow: /*?*
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 User-agent: PerplexityBot
 Allow: /
@@ -123,26 +101,7 @@ Disallow: /signup
 Disallow: /register
 Disallow: /reset-password
 Disallow: /*?*
-
-User-agent: Google-Extended
-Allow: /
-Disallow: /api/
-Disallow: /dashboard/
-Disallow: /login
-Disallow: /signup
-Disallow: /register
-Disallow: /reset-password
-Disallow: /*?*
-
-User-agent: Applebot-Extended
-Allow: /
-Disallow: /api/
-Disallow: /dashboard/
-Disallow: /login
-Disallow: /signup
-Disallow: /register
-Disallow: /reset-password
-Disallow: /*?*
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 User-agent: DuckAssistBot
 Allow: /
@@ -153,26 +112,7 @@ Disallow: /signup
 Disallow: /register
 Disallow: /reset-password
 Disallow: /*?*
-
-User-agent: Meta-ExternalAgent
-Allow: /
-Disallow: /api/
-Disallow: /dashboard/
-Disallow: /login
-Disallow: /signup
-Disallow: /register
-Disallow: /reset-password
-Disallow: /*?*
-
-User-agent: Amazonbot
-Allow: /
-Disallow: /api/
-Disallow: /dashboard/
-Disallow: /login
-Disallow: /signup
-Disallow: /register
-Disallow: /reset-password
-Disallow: /*?*
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 User-agent: MistralAI-User
 Allow: /
@@ -183,6 +123,141 @@ Disallow: /signup
 Disallow: /register
 Disallow: /reset-password
 Disallow: /*?*
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+
+# User-Triggered AI Fetchers (Live browsing & notebook grounding)
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+Disallow: /login
+Disallow: /signup
+Disallow: /register
+Disallow: /reset-password
+Disallow: /*?*
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+
+User-agent: Claude-User
+Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+Disallow: /login
+Disallow: /signup
+Disallow: /register
+Disallow: /reset-password
+Disallow: /*?*
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+Disallow: /login
+Disallow: /signup
+Disallow: /register
+Disallow: /reset-password
+Disallow: /*?*
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+
+User-agent: Google-Agent
+Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+Disallow: /login
+Disallow: /signup
+Disallow: /register
+Disallow: /reset-password
+Disallow: /*?*
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+
+User-agent: Google-CloudVertexBot
+Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+Disallow: /login
+Disallow: /signup
+Disallow: /register
+Disallow: /reset-password
+Disallow: /*?*
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+
+User-agent: Google-GeminiNotebook
+Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+Disallow: /login
+Disallow: /signup
+Disallow: /register
+Disallow: /reset-password
+Disallow: /*?*
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+
+# AI Training & Foundation Model Crawlers
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+Disallow: /login
+Disallow: /signup
+Disallow: /register
+Disallow: /reset-password
+Disallow: /*?*
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+Disallow: /login
+Disallow: /signup
+Disallow: /register
+Disallow: /reset-password
+Disallow: /*?*
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+Disallow: /login
+Disallow: /signup
+Disallow: /register
+Disallow: /reset-password
+Disallow: /*?*
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+Disallow: /login
+Disallow: /signup
+Disallow: /register
+Disallow: /reset-password
+Disallow: /*?*
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+Disallow: /login
+Disallow: /signup
+Disallow: /register
+Disallow: /reset-password
+Disallow: /*?*
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+Disallow: /login
+Disallow: /signup
+Disallow: /register
+Disallow: /reset-password
+Disallow: /*?*
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 User-agent: CCBot
 Allow: /
@@ -193,5 +268,6 @@ Disallow: /signup
 Disallow: /register
 Disallow: /reset-password
 Disallow: /*?*
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 Sitemap: https://nexgn.cloud/sitemap.xml

@@ -539,12 +539,12 @@ const Roadmap = () => {
               <div className={styles.shippedHead}>
                 <div>
                   <span className={styles.shippedBadge}>
-                    <FiCheckCircle aria-hidden="true" /> Shipped Releases
+                    <FiCheckCircle aria-hidden="true" /> {tr('shippedUi.badge', 'Shipped Releases')}
                   </span>
-                  <h2>Recently delivered to production</h2>
+                  <h2>{tr('shippedUi.heading', 'Recently delivered to production')}</h2>
                 </div>
                 <Link to={withLng('/changelog')} className={styles.changelogLink}>
-                  <span>Open full changelog</span>
+                  <span>{tr('shippedUi.cta', 'Open full changelog')}</span>
                   <FiArrowRight aria-hidden="true" />
                 </Link>
               </div>
@@ -556,8 +556,8 @@ const Roadmap = () => {
                     className={styles.shippedCard}
                   >
                     <span className={styles.versionTag}>{rel.version}</span>
-                    <h3>{rel.title}</h3>
-                    <p>{rel.summary}</p>
+                    <h3>{tr(`shipped.${rel.anchor}.title`, rel.title)}</h3>
+                    <p>{tr(`shipped.${rel.anchor}.summary`, rel.summary)}</p>
                   </Link>
                 ))}
               </div>
@@ -568,12 +568,15 @@ const Roadmap = () => {
           <div className={styles.kanbanGrid} data-rm="board">
             {COLUMNS.map((col) => {
               const items = itemsByColumn[col.key] || [];
+              const colBadge = tr(`columns.${col.key}.badge`, col.badge);
+              const colTimeframe = tr(`columns.${col.key}.timeframe`, col.timeframe);
+              const colCaption = tr(`columns.${col.key}.caption`, col.caption);
               return (
                 <section
                   key={col.key}
                   className={styles.column}
                   data-rm="col"
-                  aria-label={`${col.badge} — ${col.timeframe}`}
+                  aria-label={`${colBadge} — ${colTimeframe}`}
                 >
                   <header className={styles.colHeader}>
                     <div className={styles.colTitleBlock}>
@@ -582,10 +585,10 @@ const Roadmap = () => {
                           className={`${styles.colDot} ${styles[`dot_${col.dotTone}`]}`}
                           aria-hidden="true"
                         />
-                        <span className={styles.colStage}>{col.badge}</span>
-                        <span className={styles.colTimeframe}>{col.timeframe}</span>
+                        <span className={styles.colStage}>{colBadge}</span>
+                        <span className={styles.colTimeframe}>{colTimeframe}</span>
                       </div>
-                      <p className={styles.colCaption}>{col.caption}</p>
+                      <p className={styles.colCaption}>{colCaption}</p>
                     </div>
                     <span className={styles.countCircle}>{items.length}</span>
                   </header>
@@ -593,21 +596,26 @@ const Roadmap = () => {
                   <div className={styles.cardStack}>
                     {items.length === 0 ? (
                       <div className={styles.emptyCol}>
-                        <p>No items in {col.badge} match this area filter.</p>
+                        <p>
+                          {t(`${k}.emptyCol`, {
+                            stage: colBadge,
+                            defaultValue: `No items in ${colBadge} match this area filter.`,
+                          })}
+                        </p>
                       </div>
                     ) : (
                       items.map((item) => (
                         <article key={item.id} id={item.id} className={styles.itemCard}>
                           <div className={styles.cardTags}>
-                            <span className={styles.areaTag}>{item.areaLabel}</span>
-                            <span className={styles.planTag}>{item.planLabel}</span>
+                            <span className={styles.areaTag}>{tr(`areaTags.${item.area}`, item.areaLabel)}</span>
+                            <span className={styles.planTag}>{tr(`items.${item.id}.plan`, item.planLabel)}</span>
                           </div>
 
-                          <h2 className={styles.itemTitle}>{item.title}</h2>
-                          <p className={styles.itemDesc}>{item.description}</p>
+                          <h2 className={styles.itemTitle}>{tr(`items.${item.id}.title`, item.title)}</h2>
+                          <p className={styles.itemDesc}>{tr(`items.${item.id}.desc`, item.description)}</p>
 
                           <div className={styles.cardFoot}>
-                            <span className={styles.metaNote}>{item.metaTag}</span>
+                            <span className={styles.metaNote}>{item.metaTag ? tr(`items.${item.id}.meta`, item.metaTag) : ''}</span>
                             <button
                               type="button"
                               aria-pressed={item.isUpvoted}
@@ -659,24 +667,25 @@ const Roadmap = () => {
           >
             <div className={styles.modalHeader}>
               <div>
-                <p className={styles.modalEyebrow}>DIRECT TO PRODUCT</p>
-                <h2 id="feature-modal-title">Submit a Feature Request</h2>
+                <p className={styles.modalEyebrow}>{tr('modal.eyebrow', 'DIRECT TO PRODUCT')}</p>
+                <h2 id="feature-modal-title">{tr('modal.title', 'Submit a Feature Request')}</h2>
               </div>
               <button
                 type="button"
                 className={styles.closeModalBtn}
                 onClick={() => setModalOpen(false)}
-                aria-label="Close modal"
+                aria-label={tr('modal.closeAria', 'Close modal')}
               >
                 <FiX aria-hidden="true" />
               </button>
             </div>
 
             <div className={styles.fieldGroup}>
-              <label>Product Area</label>
+              <label>{tr('modal.areaLabel', 'Product Area')}</label>
               <div className={styles.modalAreaPills}>
                 {AREA_FILTERS.filter((a) => a.key !== 'ALL').map((area) => {
-                  const selected = reqForm.area === area.label;
+                  const areaTranslated = tr(`areas.${area.key}`, area.label);
+                  const selected = reqForm.area === area.label || reqForm.area === areaTranslated;
                   return (
                     <button
                       key={area.key}
@@ -684,9 +693,9 @@ const Roadmap = () => {
                       className={`${styles.modalAreaChip} ${
                         selected ? styles.modalAreaChipActive : ''
                       }`}
-                      onClick={() => setReqForm((p) => ({ ...p, area: area.label }))}
+                      onClick={() => setReqForm((p) => ({ ...p, area: areaTranslated }))}
                     >
-                      {area.label}
+                      {areaTranslated}
                     </button>
                   );
                 })}
@@ -694,7 +703,7 @@ const Roadmap = () => {
             </div>
 
             <div className={styles.fieldGroup}>
-              <label htmlFor="rm-email">Work email *</label>
+              <label htmlFor="rm-email">{tr('modal.emailLabel', 'Work email *')}</label>
               <input
                 id="rm-email"
                 type="email"
@@ -710,12 +719,12 @@ const Roadmap = () => {
             </div>
 
             <div className={styles.fieldGroup}>
-              <label htmlFor="rm-title">Feature title *</label>
+              <label htmlFor="rm-title">{tr('modal.titleLabel', 'Feature title *')}</label>
               <input
                 id="rm-title"
                 type="text"
                 required
-                placeholder="e.g. SharePoint auto-archiving trigger on completion"
+                placeholder={tr('modal.titlePh', 'e.g. SharePoint auto-archiving trigger on completion')}
                 value={reqForm.title}
                 onChange={(e) => {
                   setReqForm((p) => ({ ...p, title: e.target.value }));
@@ -726,12 +735,12 @@ const Roadmap = () => {
             </div>
 
             <div className={styles.fieldGroup}>
-              <label htmlFor="rm-details">Workflow context &amp; why it matters *</label>
+              <label htmlFor="rm-details">{tr('modal.detailsLabel', 'Workflow context & why it matters *')}</label>
               <textarea
                 id="rm-details"
                 rows={4}
                 required
-                placeholder="Describe your team workflow, compliance requirement, or expected impact..."
+                placeholder={tr('modal.detailsPh', 'Describe your team workflow, compliance requirement, or expected impact...')}
                 value={reqForm.details}
                 onChange={(e) => {
                   setReqForm((p) => ({ ...p, details: e.target.value }));
@@ -743,17 +752,17 @@ const Roadmap = () => {
 
             {reqState === 'invalid' && (
               <p className={styles.modalError} role="alert">
-                Please provide a valid work email, feature title, and workflow details.
+                {tr('modal.invalid', 'Please provide a valid work email, feature title, and workflow details.')}
               </p>
             )}
             {reqState === 'error' && (
               <p className={styles.modalError} role="alert">
-                Could not submit right now. Write to help@nexgn.cloud anytime.
+                {tr('modal.error', 'Could not submit right now. Write to help@nexgn.cloud anytime.')}
               </p>
             )}
             {reqState === 'done' && (
               <p className={styles.modalSuccess} role="status">
-                <FiCheck aria-hidden="true" /> Request logged directly for Nexgn Product triage!
+                <FiCheck aria-hidden="true" /> {tr('modal.done', 'Request logged directly for Nexgn Product triage!')}
               </p>
             )}
 
@@ -763,14 +772,14 @@ const Roadmap = () => {
                 className={styles.modalCancelBtn}
                 onClick={() => setModalOpen(false)}
               >
-                Close
+                {tr('modal.cancel', 'Close')}
               </button>
               <button
                 type="submit"
                 className={styles.modalSubmitBtn}
                 disabled={reqState === 'sending'}
               >
-                {reqState === 'sending' ? 'Submitting...' : 'Submit request'}
+                {reqState === 'sending' ? tr('modal.sending', 'Submitting...') : tr('modal.submit', 'Submit request')}
               </button>
             </div>
           </form>

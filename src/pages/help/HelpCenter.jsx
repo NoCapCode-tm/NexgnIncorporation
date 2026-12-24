@@ -180,7 +180,7 @@ const HELP_CATEGORIES = [
       {
         id: 'ab-f2',
         q: 'What happens when I hit my monthly envelope limit?',
-        a: 'We will notify you when you reach 80% capacity. Once you hit your limit, you will be temporarily blocked from sending further requests until your billing cycle resets on the 1st of the month, or you can instantly upgrade to the Business plan for unlimited envelopes.',
+        a: 'We notify you when you reach 80% capacity and never charge surprise overage fees or block an in-flight agreement mid-signing. Once a monthly limit on Free (19) or Starter (49) is reached, new outgoing requests pause until your billing cycle resets on the 1st of the month, or you can upgrade to Business for unlimited envelopes anytime.',
       },
       {
         id: 'ab-f3',
@@ -685,8 +685,8 @@ const HelpCenter = () => {
                     <span>{tr('support.button', 'Contact Support')}</span>
                     <HiOutlineSparkles className={styles.supportBtnIcon} aria-hidden="true" />
                   </Link>
-                  <a href="mailto:support@nexgn.cloud" className={styles.supportEmail} data-hv="link">
-                    support@nexgn.cloud
+                  <a href="mailto:help@nexgn.cloud" className={styles.supportEmail} data-hv="link">
+                    help@nexgn.cloud
                   </a>
                 </div>
               </div>
@@ -898,8 +898,8 @@ const HelpCenter = () => {
                   <span>{tr('support.button', 'Contact Support')}</span>
                   <HiOutlineSparkles className={styles.supportBtnIcon} aria-hidden="true" />
                 </Link>
-                <a href="mailto:support@nexgn.cloud" className={styles.supportEmail} data-hv="link">
-                  support@nexgn.cloud
+                <a href="mailto:help@nexgn.cloud" className={styles.supportEmail} data-hv="link">
+                  help@nexgn.cloud
                 </a>
               </div>
             </div>

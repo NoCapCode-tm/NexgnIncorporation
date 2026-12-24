@@ -96,6 +96,17 @@ const AiEthics = () => {
       align="center"
       navHeader={tr('nav.header', 'GOVERNANCE')}
       sections={sections}
+      hubBriefing={{
+        summary: tr(
+          'briefing.summary',
+          'Nexgn AI is strictly opt-in, runs inside transient zero-retention inference boundaries, and never trains public or foundational AI models on customer agreements, signatures, or templates.'
+        ),
+        specs: [
+          { label: tr('briefing.s1Label', 'Training Policy'), value: tr('briefing.s1Value', '0% Customer Data Training') },
+          { label: tr('briefing.s2Label', 'Admin Control'), value: tr('briefing.s2Value', 'Workspace-Wide Instant Opt-Out') },
+          { label: tr('briefing.s3Label', 'Sealing Independence'), value: tr('briefing.s3Value', 'Deterministic SHA-256 Only') },
+        ],
+      }}
       seoTitle={tr('seo.title', 'AI Ethics & Zero-Training Contract Governance | Nexgn')}
       seoDescription={tr(
         'seo.description',

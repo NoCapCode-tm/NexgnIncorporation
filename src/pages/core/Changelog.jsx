@@ -197,7 +197,7 @@ const RELEASES = [
         type: 'added',
         isApi: true,
         title: 'JSON REST API & Node/React SDKs:',
-        desc: 'Released test-key (`sk_test_`) sandbox environments alongside single-use embedded signing sessions for SaaS iframe integrations.',
+        desc: 'Released test-key (`nxg_test_`) sandbox environments alongside single-use embedded signing sessions for SaaS iframe integrations.',
       },
       {
         id: 'sha256',

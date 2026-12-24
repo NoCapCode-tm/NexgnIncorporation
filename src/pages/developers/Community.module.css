@@ -23,6 +23,12 @@
   border-color: #0d1017;
 }
 
+.reserveInput:focus-visible,
+.reserveBtn:focus-visible {
+  outline: 2px solid #ed040f;
+  outline-offset: 2px;
+}
+
 .reserveBtn {
   border: 0;
   border-radius: 0.5rem;

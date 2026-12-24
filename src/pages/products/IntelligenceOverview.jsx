@@ -45,6 +45,23 @@ const IntelligenceOverview = () => {
           'products.intelligence.summary.seoDescription',
           'Turn dense multi-page PDF contracts into clear executive summaries highlighting payment terms, renewals, and liabilities with zero model training.'
         ),
+        briefing: {
+          summary: t(
+            'products.intelligence.summary.briefing.summary',
+            'AI Agreement Summary extracts payment milestones, termination notice periods, indemnification terms, and key deadlines from lengthy PDF contracts before signature—running strictly opt-in in ephemeral inference boundaries with zero model training.'
+          ),
+          specs: [
+            { label: t('products.intelligence.spec.training', 'Model Training'), value: 'Zero Customer Data Training' },
+            { label: t('products.intelligence.spec.retention', 'Prompt Retention'), value: 'Ephemeral (Discarded After Output)' },
+            { label: t('products.intelligence.spec.control', 'Admin Toggle'), value: 'Workspace-Wide Opt-In / Opt-Out' },
+          ],
+          faqs: [
+            {
+              q: t('products.intelligence.summary.faq.q1', 'Does AI Agreement Summary train AI models on my private contracts?'),
+              a: t('products.intelligence.summary.faq.a1', 'No. Contract text is routed only when opted in by a Workspace Admin via zero-retention boundaries and is never used to train foundational models.'),
+            },
+          ],
+        },
         body: (
           <>
             <ProductSubSection
@@ -105,6 +122,23 @@ const IntelligenceOverview = () => {
           'products.intelligence.builder.seoDescription',
           'Generate structured NDA, consulting, HR, and service agreement templates from natural language prompts and route straight to eSignature.'
         ),
+        briefing: {
+          summary: t(
+            'products.intelligence.builder.briefing.summary',
+            'AI Template Builder converts plain-language business instructions (such as jurisdiction, counterparty role, and commercial terms) into structured, editable HTML contract templates ready for human review inside the Nexgn editor.'
+          ),
+          specs: [
+            { label: t('products.intelligence.builder.spec.review', 'Approval Workflow'), value: 'Mandatory Human-in-the-Loop Edit' },
+            { label: t('products.intelligence.builder.spec.plan', 'Plan Availability'), value: 'Included in Business ($19 / ₹1,900/mo)' },
+            { label: t('products.intelligence.builder.spec.privacy', 'Privacy Alignment'), value: 'GDPR · DPDP · CCPA · PIPA · LGPD' },
+          ],
+          faqs: [
+            {
+              q: t('products.intelligence.builder.faq.q1', 'Can AI-generated drafts be edited before sending to signers?'),
+              a: t('products.intelligence.builder.faq.a1', 'Yes. Every draft opens directly inside your workspace rich-text and field editor so legal or team admins inspect, modify, and approve final wording first.'),
+            },
+          ],
+        },
         body: (
           <>
             <ProductSubSection title={t('products.intelligence.builder.chat.title', 'Chat')}>

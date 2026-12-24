@@ -66,6 +66,24 @@ const DPA = () => {
                 </p>
               </Reveal>
 
+              <Reveal delay={150}>
+                <p className={styles.paragraph}>
+                  {tr(
+                    'content.p2',
+                    'Under this DPA, your organization remains the Data Controller retaining full document ownership (including direct Google Drive BYOS routing), while NoCapCode Inc. (operating Nexgn) acts strictly as Data Processor—bound to AES-256-GCM encryption, TLS 1.3 transport security, zero foundational AI model training, and 30-day advance notification before authorizing any subprocessor listed in our Subprocessor Registry.'
+                  )}
+                </p>
+              </Reveal>
+
+              <Reveal delay={175}>
+                <p className={styles.paragraph}>
+                  {tr(
+                    'content.p3',
+                    'For international transfers from the EEA, UK, or Switzerland, the Addendum incorporates EU Standard Contractual Clauses (SCCs) and the UK International Data Transfer Addendum alongside DPDP Act Data Fiduciary support, guaranteed 72-hour security incident notification SLAs, verifiable deletion upon workspace termination, and direct Data Protection Officer contact at privacy@nexgn.cloud.'
+                  )}
+                </p>
+              </Reveal>
+
               <Reveal delay={200}>
                 <a
                   href="/assets/legal/Nexgn_DPA_PreSigned.pdf"

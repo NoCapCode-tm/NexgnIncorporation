@@ -7,24 +7,31 @@ import LegalLayout, { LegalText } from '../../components/legal/LegalLayout';
 const POLICIES = [
   {
     id: 'billing',
-    navLabel: '1. Subscription Billing (Razorpay)',
-    title: '1. Billing Cycles',
+    navLabel: '1. Subscription Billing (Razorpay & Cards)',
+    title: '1. Billing Cycles & Tax Invoices',
     content:
-      'Nexgn subscriptions are billed in advance on a monthly or annual basis via Razorpay. By upgrading to a paid tier, you authorize Nexgn to automatically charge your payment method at the beginning of each billing cycle.',
+      'Nexgn subscriptions are billed in advance on a monthly or annual cycle (20% annual discount) in INR via Razorpay (generating automated CGST/SGST or IGST tax invoices where GSTIN is provided) or in USD via supported payment cards. By upgrading to Starter or Business, you authorize recurring cycle renewals until canceled.',
   },
   {
     id: 'cancellation',
-    navLabel: '2. Cancellations & Proration',
+    navLabel: '2. Cancellations & Workspace Access',
     title: '2. Canceling Your Workspace',
     content:
-      'You may cancel your subscription at any time from your Workspace Settings. Upon cancellation, your workspace will retain its paid features until the end of your current billing cycle. Nexgn does not provide prorated refunds for partial months of service.',
+      'You may cancel your paid subscription at any time from Workspace Billing Settings without cancellation penalties or lock-in contracts. Upon cancellation, your workspace retains all paid features, API access, and seats until the end of the current paid period, then transitions cleanly to the Free tier while agreements synced to your Google Drive (BYOS) remain yours permanently.',
   },
   {
     id: 'overage',
-    navLabel: '3. Envelope Limits & Overage',
-    title: '3. Plan Limits & Overage',
+    navLabel: '3. Envelope Limits & Zero Surprise Overages',
+    title: '3. Plan Limits & In-Flight Deal Safety',
     content:
-      'If you are on the Free (19 envelopes) or Starter (49 envelopes) tier, you will be blocked from sending further requests once your limit is reached. Limits reset on the 1st day of your billing cycle. Unused envelopes do not roll over to the next month. To remove limits immediately, you must upgrade to the Business/Enterprises tier.',
+      'Nexgn charges $0 in surprise per-envelope overage fees. If your workspace reaches the monthly threshold on Free (19 envelopes) or Starter (49 envelopes), in-flight active signing links continue uninterrupted so pending signers can finish signing, while new outgoing dispatches pause until the 1st of the billing cycle or an immediate upgrade to the Business Unlimited tier.',
+  },
+  {
+    id: 'exceptions',
+    navLabel: '4. Duplicate Charges & Billing Disputes',
+    title: '4. Exceptional Billing Corrections',
+    content:
+      'While Nexgn does not provide partial-month prorated refunds after voluntary cancellation, verified duplicate charges or verified billing system errors are refunded promptly after review. Contact gateway@nexgn.cloud or help@nexgn.cloud with your invoice reference ID within 14 days of the charge.',
   },
 ];
 

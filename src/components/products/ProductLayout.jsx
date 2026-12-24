@@ -312,6 +312,35 @@ const resolveTargetSectionId = (pathname, hash, sectionsList) => {
   return bySlug ? bySlug.id : null;
 };
 
+const SectionBriefing = ({ briefing }) => {
+  if (!briefing) return null;
+  return (
+    <aside className={styles.briefingBox} aria-label="Quick answer summary">
+      {briefing.summary && <p className={styles.briefingSummary}>{briefing.summary}</p>}
+      {Array.isArray(briefing.specs) && briefing.specs.length > 0 && (
+        <dl className={styles.briefingSpecs}>
+          {briefing.specs.map((spec) => (
+            <div key={spec.label} className={styles.briefingSpec}>
+              <dt className={styles.briefingSpecLabel}>{spec.label}</dt>
+              <dd className={styles.briefingSpecValue} style={{ margin: 0 }}>{spec.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {Array.isArray(briefing.faqs) && briefing.faqs.length > 0 && (
+        <div className={styles.briefingFaqs}>
+          {briefing.faqs.map((faq) => (
+            <div key={faq.q} className={styles.briefingFaqItem}>
+              <h3 className={styles.briefingFaqQ}>{faq.q}</h3>
+              <p className={styles.briefingFaqA}>{faq.a}</p>
+            </div>
+          ))}
+        </div>
+      )}
+    </aside>
+  );
+};
+
 /* =====================================================================
    Master Product / Solution Scroll-Spy Layout
    ===================================================================== */
@@ -324,6 +353,7 @@ const ProductLayout = ({
   align = 'center',
   navHeader = 'ON THIS PAGE',
   sections = [],
+  hubBriefing = null,
   seoTitle,
   seoDescription,
   seoKeywords = '',
@@ -672,6 +702,7 @@ const ProductLayout = ({
 
             {/* Right Main Content */}
             <div className={styles.mainContent}>
+              {!targetSectionId && hubBriefing && <SectionBriefing briefing={hubBriefing} />}
               {sections.map((section) => (
                 <article
                   key={section.id}
@@ -693,6 +724,9 @@ const ProductLayout = ({
                         <p className={styles.sectionSubtitle}>{section.subtitle}</p>
                       )}
                     </header>
+                    {targetSectionId === section.id && section.briefing && (
+                      <SectionBriefing briefing={section.briefing} />
+                    )}
                     {section.body}
                   </div>
                 </article>

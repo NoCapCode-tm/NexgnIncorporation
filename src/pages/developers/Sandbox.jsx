@@ -40,16 +40,16 @@ const Sandbox = () => {
     () => [
       {
         id: 'matrix',
-        navLabel: 'Sandbox vs Live',
-        title: 'Sandbox vs. Live Production',
-        subtitle: 'Isolated test traffic at ₹0 with zero envelope quota used.',
+        navLabel: tr('s1.nav', 'Sandbox vs Live'),
+        title: tr('s1.title', 'Sandbox vs. Live Production'),
+        subtitle: tr('s1.subtitle', 'Isolated test traffic at ₹0 with zero envelope quota used.'),
         body: (
           <>
             <ProductText>
-              Every Nexgn workspace—including the Free plan—comes with unlimited Sandbox testing. Key prefixes isolate watermarked PDFs and test OTPs automatically.
+              {tr('s1.p1', 'Every Nexgn workspace—including the Free plan—comes with unlimited Sandbox testing. Key prefixes isolate watermarked PDFs and test OTPs automatically.')}
             </ProductText>
             <DevCompactTable
-              headers={['Capability', 'Sandbox (nxg_test_)', 'Live (nxg_live_)']}
+              headers={[tr('s1.th1', 'Capability'), tr('s1.th2', 'Sandbox (nxg_test_)'), tr('s1.th3', 'Live (nxg_live_)')]}
               rows={SANDBOX_MATRIX_ROWS.map((r) => [
                 <strong key="c">{r.capability}</strong>,
                 r.sandbox,
@@ -58,8 +58,8 @@ const Sandbox = () => {
             />
             <DevActionRow
               actions={[
-                { label: 'Generate Free Sandbox Key', href: SANDBOX_SETTINGS_URL, primary: true },
-                { label: 'Try Endpoints in Docs', to: withLng('/developers/api-reference') },
+                { label: tr('s1.btnKey', 'Generate Free Sandbox Key'), href: SANDBOX_SETTINGS_URL, primary: true },
+                { label: tr('s1.btnTry', 'Try Endpoints in Docs'), to: withLng('/developers/api-reference') },
               ]}
             />
           </>
@@ -67,22 +67,22 @@ const Sandbox = () => {
       },
       {
         id: 'magic-values',
-        navLabel: 'Test Magic Values',
-        title: 'Deterministic QA & CI Values',
-        subtitle: 'Simulate OTPs, declines, and expiry webhooks automatically.',
+        navLabel: tr('s2.nav', 'Test Magic Values'),
+        title: tr('s2.title', 'Deterministic QA & CI Values'),
+        subtitle: tr('s2.subtitle', 'Simulate OTPs, declines, and expiry webhooks automatically.'),
         body: (
           <>
-            <ProductSubSection title="Quickstart Checklist">
+            <ProductSubSection title={tr('s2.checkTitle', 'Quickstart Checklist')}>
               <ProductStepList
                 steps={[
-                  { step: 'STEP 01', title: 'Generate an nxg_test_ key in Settings → API & Integrations.', icon: <FiKey /> },
-                  { step: 'STEP 02', title: 'Pass deterministic inputs below in your Playwright or Jest suites.', icon: <FiCheckCircle /> },
-                  { step: 'STEP 03', title: 'Swap to nxg_live_ to promote directly to production.', icon: <FiShield /> },
+                  { step: 'STEP 01', title: tr('s2.step1', 'Generate an nxg_test_ key in Settings → API & Integrations.'), icon: <FiKey /> },
+                  { step: 'STEP 02', title: tr('s2.step2', 'Pass deterministic inputs below in your Playwright or Jest suites.'), icon: <FiCheckCircle /> },
+                  { step: 'STEP 03', title: tr('s2.step3', 'Swap to nxg_live_ to promote directly to production.'), icon: <FiShield /> },
                 ]}
               />
             </ProductSubSection>
 
-            <ProductSubSection title="Copyable Magic Inputs">
+            <ProductSubSection title={tr('s2.magicTitle', 'Copyable Magic Inputs')}>
               <div className={styles.magicList}>
                 {SANDBOX_MAGIC_VALUES.map((mv) => (
                   <DevCopyRow key={mv.input} value={mv.input} desc={mv.behavior} />
@@ -94,41 +94,45 @@ const Sandbox = () => {
       },
       {
         id: 'go-live',
-        navLabel: 'Promote to Live',
-        title: 'Go Live Without Code Changes',
-        subtitle: 'One environment variable swap transitions from test to production.',
+        navLabel: tr('s3.nav', 'Promote to Live'),
+        title: tr('s3.title', 'Go Live Without Code Changes'),
+        subtitle: tr('s3.subtitle', 'One environment variable swap transitions from test to production.'),
         body: (
           <>
             <ProductText>
-              Sandbox and Production share <code className={styles.inlineCode}>https://api.nexgn.cloud/v2</code>. Replace <code className={styles.inlineCode}>nxg_test_</code> with your Business or Enterprise <code className={styles.inlineCode}>nxg_live_</code> key.
+              {tr('s3.p1Before', 'Sandbox and Production share')}{' '}
+              <code className={styles.inlineCode}>https://api.nexgn.cloud/v2</code>.{' '}
+              {tr('s3.p1Mid', 'Replace')} <code className={styles.inlineCode}>nxg_test_</code>{' '}
+              {tr('s3.p1After', 'with your Business or Enterprise')}{' '}
+              <code className={styles.inlineCode}>nxg_live_</code> {tr('s3.p1End', 'key.')}
             </ProductText>
             <div className={styles.codeSpacer}>
               <CodeWorkbench title=".env Swap" language="bash" code={ENV_PROMOTE_SNIPPET} compact />
             </div>
             <ProductCta to={withLng('/developers/api-reference')} icon={<FiArrowRight />}>
-              Open API v2 Reference
+              {tr('s3.cta', 'Open API v2 Reference')}
             </ProductCta>
           </>
         ),
       },
     ],
-    [currentLng]
+    [currentLng, t]
   );
 
   return (
     <ProductLayout
-      eyebrow="SANDBOX ENVIRONMENT"
+      eyebrow={tr('hero.eyebrow', 'SANDBOX ENVIRONMENT')}
       title={tr('hero.title', 'Test without spending an envelope.')}
-      lead="Unlimited watermarked agreements, magic test OTP 123456, and synthetic webhook retries—free on every workspace."
+      lead={tr('hero.subtitle', 'Unlimited watermarked agreements, magic test OTP 123456, and synthetic webhook retries—free on every workspace.')}
       align="center"
-      navHeader="SANDBOX"
+      navHeader={tr('nav.header', 'SANDBOX')}
       sections={sections}
       seoTitle={tr('seo.title', 'Free Unlimited Developer Sandbox | Nexgn Developers')}
       seoDescription={tr(
         'seo.description',
         'Build and test unlimited watermarked eSignature flows with nxg_test_ keys, magic OTP 123456, and synthetic webhook simulation.'
       )}
-      seoKeywords="free eSignature sandbox, nxg_test API key, webhook failure simulator, eSignature CI/CD test OTP"
+      seoKeywords={tr('seo.keywords', 'free eSignature sandbox, nxg_test API key, webhook failure simulator, eSignature CI/CD test OTP')}
       seoUrl="/developers/sandbox"
     />
   );

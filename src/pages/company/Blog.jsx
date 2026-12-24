@@ -288,8 +288,8 @@ const Blog = () => {
               <h3 className={styles.newsTitle}>
                 {t('blog.news.heading', 'To find out more about Nexgn in the news or press releases')}
               </h3>
-              <p className={styles.newsText}>{t('blog.news.text', 'Drop us a note at hello@nexgn.cloud')}</p>
-              <a href="mailto:hello@nexgn.cloud" className={styles.newsBtn} data-hv="btn">
+              <p className={styles.newsText}>{t('blog.news.text', 'Drop us a note at help@nexgn.cloud')}</p>
+              <a href="mailto:help@nexgn.cloud" className={styles.newsBtn} data-hv="btn">
                 {t('blog.news.cta', 'Reach out')}
               </a>
             </div>

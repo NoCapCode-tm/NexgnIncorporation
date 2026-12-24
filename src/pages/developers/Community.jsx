@@ -58,32 +58,32 @@ const Community = () => {
     () => [
       {
         id: 'channels',
-        navLabel: 'Community Channels',
-        title: 'Official Builder Channels',
-        subtitle: 'Ask schema questions and connect directly with Nexgn engineers.',
+        navLabel: tr('s1.nav', 'Community Channels'),
+        title: tr('s1.title', 'Official Builder Channels'),
+        subtitle: tr('s1.subtitle', 'Ask schema questions and connect directly with Nexgn engineers.'),
         body: (
           <DevInfoCards
             columns={3}
             cards={[
               {
                 badges: ['GITHUB'],
-                title: 'Discussions & Starters',
-                desc: 'SDK Q&A, documentation fixes, and production starter repositories.',
-                linkLabel: 'Visit GitHub',
+                title: tr('s1.c1.title', 'Discussions & Starters'),
+                desc: tr('s1.c1.desc', 'SDK Q&A, documentation fixes, and production starter repositories.'),
+                linkLabel: tr('s1.c1.cta', 'Visit GitHub'),
                 href: GITHUB_DISCUSSIONS_URL,
               },
               {
                 badges: ['DISCORD'],
-                title: 'Nexgn Builders Discord',
-                desc: 'Real-time channels: #api-v2, #embedded-signing, #webhooks, #show-and-tell.',
-                linkLabel: 'Join Discord',
+                title: tr('s1.c2.title', 'Nexgn Builders Discord'),
+                desc: tr('s1.c2.desc', 'Real-time channels: #api-v2, #embedded-signing, #webhooks, #show-and-tell.'),
+                linkLabel: tr('s1.c2.cta', 'Join Discord'),
                 href: DISCORD_INVITE_URL,
               },
               {
                 badges: ['BLOG'],
-                title: 'Engineering Deep Dives',
-                desc: 'Virtualised pdfjs-dist rendering, coordinate math, and VaultLink security.',
-                linkLabel: 'Engineering Blog',
+                title: tr('s1.c3.title', 'Engineering Deep Dives'),
+                desc: tr('s1.c3.desc', 'Virtualised pdfjs-dist rendering, coordinate math, and VaultLink security.'),
+                linkLabel: tr('s1.c3.cta', 'Engineering Blog'),
                 to: withLng('/blog'),
               },
             ]}
@@ -92,17 +92,17 @@ const Community = () => {
       },
       {
         id: 'starters',
-        navLabel: 'Starter Kits',
-        title: 'Open-Source Starter Kits',
-        subtitle: 'Clone working Next.js, Express, and Node workflows.',
+        navLabel: tr('s2.nav', 'Starter Kits'),
+        title: tr('s2.title', 'Open-Source Starter Kits'),
+        subtitle: tr('s2.subtitle', 'Clone working Next.js, Express, and Node workflows.'),
         body: (
           <DevInfoCards
             columns={3}
             cards={STARTER_KITS.map((k) => ({
               badges: k.badges,
-              title: k.title,
-              desc: k.description,
-              linkLabel: 'Clone Starter',
+              title: tr(`s2.kits.${k.id}.title`, k.title),
+              desc: tr(`s2.kits.${k.id}.desc`, k.description),
+              linkLabel: tr('s2.cloneCta', 'Clone Starter'),
               href: k.repoUrl,
             }))}
           />
@@ -110,14 +110,14 @@ const Community = () => {
       },
       {
         id: 'office-hours',
-        navLabel: 'Office Hours & Security',
-        title: 'Office Hours & Vulnerability Program',
-        subtitle: 'Direct architecture Q&A and coordinated security disclosure.',
+        navLabel: tr('s3.nav', 'Office Hours & Security'),
+        title: tr('s3.title', 'Office Hours & Vulnerability Program'),
+        subtitle: tr('s3.subtitle', 'Direct architecture Q&A and coordinated security disclosure.'),
         body: (
           <>
-            <ProductSubSection title="Monthly Engineering Office Hours">
+            <ProductSubSection title={tr('s3.officeTitle', 'Monthly Engineering Office Hours')}>
               <ProductText>
-                Live 45-minute technical Q&amp;A for integration reviews and webhook architecture feedback.
+                {tr('s3.officeDesc', 'Live 45-minute technical Q&A for integration reviews and webhook architecture feedback.')}
               </ProductText>
               <form onSubmit={handleReserve} className={styles.reserveForm} noValidate>
                 <input
@@ -128,61 +128,61 @@ const Community = () => {
                     setEmail(e.target.value);
                     if (reserveState !== 'idle') setReserveState('idle');
                   }}
-                  placeholder="developer@company.com"
-                  aria-label="Developer email for office hours"
+                  placeholder={tr('s3.emailPh', 'developer@company.com')}
+                  aria-label={tr('s3.emailAria', 'Developer email for office hours')}
                   className={styles.reserveInput}
                 />
                 <button type="submit" disabled={reserveState === 'sending'} className={styles.reserveBtn}>
-                  {reserveState === 'sending' ? 'Reserving...' : 'Reserve a Spot'}
+                  {reserveState === 'sending' ? tr('s3.sending', 'Reserving...') : tr('s3.submit', 'Reserve a Spot')}
                 </button>
               </form>
               {reserveState === 'invalid' && (
                 <p className={styles.errMsg} role="alert">
-                  Enter a valid email address.
+                  {tr('s3.invalid', 'Enter a valid email address.')}
                 </p>
               )}
               {reserveState === 'error' && (
                 <p className={styles.errMsg} role="alert">
-                  Could not submit right now. Write to help@nexgn.cloud.
+                  {tr('s3.error', 'Could not submit right now. Write to help@nexgn.cloud.')}
                 </p>
               )}
               {reserveState === 'done' && (
                 <p className={styles.okMsg} role="status">
-                  <FiCheck aria-hidden="true" /> Reserved! Calendar invite on the way.
+                  <FiCheck aria-hidden="true" /> {tr('s3.done', 'Reserved! Calendar invite on the way.')}
                 </p>
               )}
             </ProductSubSection>
 
-            <ProductSubSection title="Security Researchers">
+            <ProductSubSection title={tr('s3.secTitle', 'Security Researchers')}>
               <ProductText>
                 <FiShield style={{ verticalAlign: 'middle', marginRight: '0.35rem' }} />
-                Report vulnerabilities responsibly directly to our Security Engineering team.
+                {tr('s3.secDesc', 'Report vulnerabilities responsibly directly to our Security Engineering team.')}
               </ProductText>
               <ProductCta to={withLng('/trust/vulnerability-disclosure')} icon={<FiArrowRight />}>
-                Vulnerability Disclosure Program
+                {tr('s3.secCta', 'Vulnerability Disclosure Program')}
               </ProductCta>
             </ProductSubSection>
           </>
         ),
       },
     ],
-    [email, reserveState, currentLng]
+    [email, reserveState, currentLng, t]
   );
 
   return (
     <ProductLayout
-      eyebrow="DEVELOPER COMMUNITY"
+      eyebrow={tr('hero.eyebrow', 'DEVELOPER COMMUNITY')}
       title={tr('hero.title', 'Build alongside Nexgn engineers.')}
-      lead="Collaborate in GitHub Discussions and Discord, clone open-source starters, or join monthly Office Hours."
+      lead={tr('hero.subtitle', 'Collaborate in GitHub Discussions and Discord, clone open-source starters, or join monthly Office Hours.')}
       align="center"
-      navHeader="COMMUNITY"
+      navHeader={tr('nav.header', 'COMMUNITY')}
       sections={sections}
       seoTitle={tr('seo.title', 'Developer Community, Starter Kits & Office Hours | Nexgn')}
       seoDescription={tr(
         'seo.description',
         'Join Nexgn engineers on GitHub Discussions and Discord, clone Next.js/Express starter kits, and reserve monthly API office hours.'
       )}
-      seoKeywords="Nexgn Developer Community, eSignature Next.js starter kit, GitHub discussions, Nexgn Discord"
+      seoKeywords={tr('seo.keywords', 'Nexgn Developer Community, eSignature Next.js starter kit, GitHub discussions, Nexgn Discord')}
       seoUrl="/developers/community"
     />
   );

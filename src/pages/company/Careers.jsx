@@ -47,6 +47,15 @@ const Careers = () => {
               />
             </ProductSubSection>
 
+            <ProductSubSection title={tr('mission.stack.title', 'Core Engineering Stack & Technical Focus')}>
+              <ProductText>
+                {tr(
+                  'mission.stack.desc',
+                  'Our production architecture spans React 19 + Rsbuild SSR/prerendering, virtualized pdf.js document canvases, Node.js REST APIs, MongoDB Atlas, AES-256-GCM cryptography, SHA-256 completion sealing, Google Drive BYOS OAuth sync, and zero-retention AI pipelines.'
+                )}
+              </ProductText>
+            </ProductSubSection>
+
             <ProductCta to={`/${currentLng}/contact`} icon={<FiArrowRight />}>
               {tr('mission.cta', 'Introduce Yourself via Contact')}
             </ProductCta>
@@ -71,6 +80,14 @@ const Careers = () => {
                 )}
               </ProductText>
             </ProductSubSection>
+            <ProductSubSection title={tr('connect.process.title', 'How We Evaluate Candidates')}>
+              <ProductText>
+                {tr(
+                  'connect.process.desc',
+                  'Send concrete links to shipped repositories, production systems, security write-ups, or interface designs rather than generic cover letters. Engineering and product leads review introductions directly across both our Jaipur, India and Santa Fe, NM, US operations hubs.'
+                )}
+              </ProductText>
+            </ProductSubSection>
           </>
         ),
       },
@@ -89,6 +106,17 @@ const Careers = () => {
       align="center"
       navHeader={tr('nav.header', 'COMPANY')}
       sections={sections}
+      hubBriefing={{
+        summary: tr(
+          'briefing.summary',
+          'Nexgn (operated by NoCapCode Inc.) is a remote-first engineering and legal-tech team building high-speed eSignature infrastructure across Jaipur, India and Santa Fe, NM, USA.'
+        ),
+        specs: [
+          { label: tr('briefing.s1Label', 'Engineering Hubs'), value: tr('briefing.s1Value', 'Jaipur, IN · Santa Fe, US · Remote') },
+          { label: tr('briefing.s2Label', 'Primary Stack'), value: tr('briefing.s2Value', 'React 19 · Node.js · MongoDB · OpenAPI') },
+          { label: tr('briefing.s3Label', 'Direct Channel'), value: tr('briefing.s3Value', 'help@nexgn.cloud') },
+        ],
+      }}
       seoTitle={tr('seo.title', 'Careers at Nexgn | Engineering & Global Agreement Ops')}
       seoDescription={tr(
         'seo.description',

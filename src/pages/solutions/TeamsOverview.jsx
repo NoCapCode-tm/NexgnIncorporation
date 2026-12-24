@@ -57,6 +57,17 @@ const TeamsOverview = () => {
           `${k}.hr.seoDescription`,
           'Accelerate employee onboarding with reusable HR offer letter, NDA, and policy templates stored directly in your Drive folder.'
         ),
+        briefing: {
+          summary: t(
+            `${k}.hr.briefing.summary`,
+            'HR teams use Nexgn to standardize offer letters, employee NDAs, confidentiality covenants, and policy acknowledgements—giving candidates instant zero-account mobile signing while routing signed PDFs directly to Google Drive HR folders.'
+          ),
+          specs: [
+            { label: t(`${k}.hr.spec.useCases`, 'Core Templates'), value: 'Offer Letters · NDAs · Onboarding Packs' },
+            { label: t(`${k}.hr.spec.archival`, 'Folder Sync'), value: 'Automated Google Drive BYOS Routing' },
+            { label: t(`${k}.hr.spec.seats`, 'Department Cost'), value: 'Up to 15 HR/Hiring Seats at $19/mo' },
+          ],
+        },
         body: (
           <>
             <ProductSubSection title={t(`${k}.hr.problem.title`, 'The Problem & Solution')}>
@@ -91,6 +102,17 @@ const TeamsOverview = () => {
           `${k}.sales.seoDescription`,
           'Send mobile-ready quotes, MSAs, and enterprise order forms in seconds with real-time signing notifications and automated reminders.'
         ),
+        briefing: {
+          summary: t(
+            `${k}.sales.briefing.summary`,
+            'Sales & Revenue teams close MSAs, order forms, and renewals faster because prospects sign from any phone without login prompts while account executives receive instant viewed and completed webhook alerts.'
+          ),
+          specs: [
+            { label: t(`${k}.sales.spec.friction`, 'Buyer Friction'), value: 'Zero Signer Login or App Required' },
+            { label: t(`${k}.sales.spec.tracking`, 'Pipeline Visibility'), value: 'Sent -> Viewed -> Signed -> Completed' },
+            { label: t(`${k}.sales.spec.overages`, 'Peak Quarter Volume'), value: 'Unlimited Envelopes on Business' },
+          ],
+        },
         body: (
           <>
             <ProductSubSection title={t(`${k}.sales.problem.title`, 'The Problem & Solution')}>
@@ -129,6 +151,17 @@ const TeamsOverview = () => {
           `${k}.legal.seoDescription`,
           'Equip legal ops teams with SHA-256 sealed PDFs, tamper-evident audit logs, RBAC roles, and global eSignature enforceability.'
         ),
+        briefing: {
+          summary: t(
+            `${k}.legal.briefing.summary`,
+            'Legal & Compliance teams gain tamper-evident SHA-256 seals, explicit signer consent logging, pre-signed GDPR/DPDP Data Processing Addenda, and granular RBAC access controls without six-figure CLM contracts.'
+          ),
+          specs: [
+            { label: t(`${k}.legal.spec.evidence`, 'Forensic Record'), value: 'UTC Time · IPv4/IPv6 · User-Agent · SHA-256' },
+            { label: t(`${k}.legal.spec.privacy`, 'Data Governance'), value: 'Zero AI Model Training + Pre-Signed DPA' },
+            { label: t(`${k}.legal.spec.laws`, 'Statutory Scope'), value: 'ESIGN · UETA · eIDAS · IT Act 2000 & BSA' },
+          ],
+        },
         body: (
           <>
             <ProductSubSection title={t(`${k}.legal.evidence.title`, 'Evidence Deep Dive')}>

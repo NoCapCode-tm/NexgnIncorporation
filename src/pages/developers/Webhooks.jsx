@@ -89,14 +89,15 @@ const Webhooks = () => {
     () => [
       {
         id: 'events',
-        navLabel: 'Event Catalog',
-        title: 'Webhook Events',
-        subtitle: 'Signed HTTP POST notifications on every lifecycle state.',
+        navLabel: tr('s1.nav', 'Event Catalog'),
+        title: tr('s1.title', 'Webhook Events'),
+        subtitle: tr('s1.subtitle', 'Signed HTTP POST notifications on every lifecycle state.'),
         body: (
           <>
             <ProductNote icon={<FiAlertTriangle />}>
-              Legacy <code>v1/hooks</code> endpoints retire on December 31, 2026. Upgrade listeners to{' '}
-              <code>v2/webhooks</code> below.
+              {tr('s1.noteBefore', 'Legacy')} <code>v1/hooks</code>{' '}
+              {tr('s1.noteMid', 'endpoints retire on December 31, 2026. Upgrade listeners to')}{' '}
+              <code>v2/webhooks</code> {tr('s1.noteAfter', 'below.')}
             </ProductNote>
 
             <div className={styles.filterPills}>
@@ -109,13 +110,13 @@ const Webhooks = () => {
                     category === cat ? styles.filterPillActive : ''
                   }`}
                 >
-                  {cat === 'ALL' ? 'All Events' : cat}
+                  {tr(`cats.${cat}`, cat === 'ALL' ? 'All Events' : cat)}
                 </button>
               ))}
             </div>
 
             <DevCompactTable
-              headers={['Event', 'Trigger', 'Typical Action']}
+              headers={[tr('s1.th1', 'Event'), tr('s1.th2', 'Trigger'), tr('s1.th3', 'Typical Action')]}
               rows={filteredEvents.map((e) => [
                 <code key="n" className={styles.eventCode}>
                   {e.name}
@@ -129,22 +130,25 @@ const Webhooks = () => {
       },
       {
         id: 'verification',
-        navLabel: 'Payload & HMAC',
-        title: 'Payload Schema & Verification',
-        subtitle: 'Always verify X-Nexgn-Signature with constant-time HMAC-SHA256.',
+        navLabel: tr('s2.nav', 'Payload & HMAC'),
+        title: tr('s2.title', 'Payload Schema & Verification'),
+        subtitle: tr('s2.subtitle', 'Always verify X-Nexgn-Signature with constant-time HMAC-SHA256.'),
         body: (
           <>
             <ProductText>
-              Headers sent on every delivery: <code className={styles.mono}>X-Nexgn-Signature</code>{' '}
-              (<code>t=unix,v1=hex</code>), <code className={styles.mono}>X-Nexgn-Event</code>, and{' '}
-              <code className={styles.mono}>X-Nexgn-Delivery-Id</code>. Reject timestamps older than 5 minutes.
+              {tr('s2.p1Before', 'Headers sent on every delivery:')}{' '}
+              <code className={styles.mono}>X-Nexgn-Signature</code> (<code>t=unix,v1=hex</code>),{' '}
+              <code className={styles.mono}>X-Nexgn-Event</code>,{' '}
+              {tr('s2.p1Mid', 'and')}{' '}
+              <code className={styles.mono}>X-Nexgn-Delivery-Id</code>.{' '}
+              {tr('s2.p1After', 'Reject timestamps older than 5 minutes.')}
             </ProductText>
 
-            <ProductSubSection title="Verify Signature">
+            <ProductSubSection title={tr('s2.verifyTitle', 'Verify Signature')}>
               <CodeWorkbench tabs={VERIFY_TABS} compact />
             </ProductSubSection>
 
-            <ProductSubSection title="Sample Payload (agreement.completed)">
+            <ProductSubSection title={tr('s2.payloadTitle', 'Sample Payload (agreement.completed)')}>
               <CodeWorkbench title="JSON" language="json" code={PAYLOAD_SAMPLE} compact />
             </ProductSubSection>
           </>
@@ -152,42 +156,42 @@ const Webhooks = () => {
       },
       {
         id: 'retries',
-        navLabel: 'Retries & Security',
-        title: 'Delivery Guarantees',
-        subtitle: 'Exponential backoff, idempotency, and SSRF hardening.',
+        navLabel: tr('s3.nav', 'Retries & Security'),
+        title: tr('s3.title', 'Delivery Guarantees'),
+        subtitle: tr('s3.subtitle', 'Exponential backoff, idempotency, and SSRF hardening.'),
         body: (
           <>
             <ProductCheckList
               items={[
-                { icon: <FiClock />, text: 'Return HTTP 2xx within 5 seconds; failures retry 6 times (1m -> 5m -> 30m -> 2h -> 6h -> 18h).' },
-                { icon: <FiLock />, text: 'Deduplicate deliveries cleanly using X-Nexgn-Delivery-Id.' },
-                { icon: <FiShield />, text: 'Public HTTPS (TLS 1.2+) only; private/loopback IP ranges are blocked against SSRF.' },
+                { icon: <FiClock />, text: tr('s3.i1', 'Return HTTP 2xx within 5 seconds; failures retry 6 times (1m -> 5m -> 30m -> 2h -> 6h -> 18h).') },
+                { icon: <FiLock />, text: tr('s3.i2', 'Deduplicate deliveries cleanly using X-Nexgn-Delivery-Id.') },
+                { icon: <FiShield />, text: tr('s3.i3', 'Public HTTPS (TLS 1.2+) only; private/loopback IP ranges are blocked against SSRF.') },
               ]}
             />
             <ProductCta to={withLng('/developers/sandbox')} icon={<FiArrowRight />}>
-              Simulate Webhook Failures in Sandbox
+              {tr('s3.cta', 'Simulate Webhook Failures in Sandbox')}
             </ProductCta>
           </>
         ),
       },
     ],
-    [category, filteredEvents, currentLng]
+    [category, filteredEvents, currentLng, t]
   );
 
   return (
     <ProductLayout
-      eyebrow="WEBHOOKS · v2"
+      eyebrow={tr('hero.eyebrow', 'WEBHOOKS · v2')}
       title={tr('hero.title', 'Real-time agreement webhooks.')}
-      lead="Signed HTTP POST events for sent, viewed, signed, completed, declined, and VaultLink storage milestones."
+      lead={tr('hero.subtitle', 'Signed HTTP POST events for sent, viewed, signed, completed, declined, and VaultLink storage milestones.')}
       align="center"
-      navHeader="WEBHOOKS"
+      navHeader={tr('nav.header', 'WEBHOOKS')}
       sections={sections}
       seoTitle={tr('seo.title', 'Real-Time Agreement Webhooks & HMAC Security | Nexgn')}
       seoDescription={tr(
         'seo.description',
         'Receive HMAC-SHA256 signed HTTP POST webhook notifications for document sent, viewed, signed, completed, and VaultLink storage milestones.'
       )}
-      seoKeywords="Nexgn webhooks v2, HMAC-SHA256 verification, agreement.completed webhook, v1 hooks deprecation"
+      seoKeywords={tr('seo.keywords', 'Nexgn webhooks v2, HMAC-SHA256 verification, agreement.completed webhook, v1 hooks deprecation')}
       seoUrl="/developers/webhooks"
     />
   );

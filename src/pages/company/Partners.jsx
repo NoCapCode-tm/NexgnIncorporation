@@ -93,6 +93,17 @@ const Partners = () => {
       align="center"
       navHeader={tr('nav.header', 'PARTNERSHIPS')}
       sections={sections}
+      hubBriefing={{
+        summary: tr(
+          'briefing.summary',
+          'The Nexgn Partner Program enables SaaS ISVs, legal consultants, and digital agencies to embed white-label eSignatures via REST API v2 or provision client workspaces with transparent INR and USD billing.'
+        ),
+        specs: [
+          { label: tr('briefing.s1Label', 'Partner Tracks'), value: tr('briefing.s1Value', 'ISV Embedded API · Agency · Redeem Channel') },
+          { label: tr('briefing.s2Label', 'Billing Support'), value: tr('briefing.s2Value', 'USD Cards · INR Razorpay GST Invoices') },
+          { label: tr('briefing.s3Label', 'Sandbox Tier'), value: tr('briefing.s3Value', 'Unlimited Free nxg_test_ Keys') },
+        ],
+      }}
       seoTitle={tr('seo.title', 'Nexgn Partner Program | SaaS API, Agency & Global Alliances')}
       seoDescription={tr(
         'seo.description',

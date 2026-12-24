@@ -84,8 +84,8 @@ const SDKs = () => {
       {
         id: 'official-sdks',
         navLabel: '@nexgn/node & @nexgn/react',
-        title: 'Official JavaScript SDKs',
-        subtitle: 'TypeScript-first libraries with built-in retries and HMAC verification.',
+        title: tr('s1.title', 'Official JavaScript SDKs'),
+        subtitle: tr('s1.subtitle', 'TypeScript-first libraries with built-in retries and HMAC verification.'),
         body: (
           <>
             <div className={styles.pmRow}>
@@ -101,29 +101,29 @@ const SDKs = () => {
               ))}
             </div>
 
-            <ProductSubSection title="@nexgn/node (Backend · ESM/CJS · Node 18+)">
+            <ProductSubSection title={tr('s1.nodeTitle', '@nexgn/node (Backend · ESM/CJS · Node 18+)')}>
               <div className={styles.stackGap}>
                 <DevCopyRow value={installCmd('@nexgn/node')} />
                 <CodeWorkbench title="@nexgn/node Quickstart" language="javascript" code={NODE_SNIPPET} compact />
               </div>
               <DevActionRow
                 actions={[
-                  { label: 'Explore Sandbox', to: withLng('/developers/sandbox') },
-                  { label: 'GitHub Docs', href: GITHUB_DISCUSSIONS_URL },
-                  { label: 'API Reference', to: withLng('/developers/api-reference'), primary: true },
+                  { label: tr('s1.btnSandbox', 'Explore Sandbox'), to: withLng('/developers/sandbox') },
+                  { label: tr('s1.btnGithub', 'GitHub Docs'), href: GITHUB_DISCUSSIONS_URL },
+                  { label: tr('s1.btnRef', 'API Reference'), to: withLng('/developers/api-reference'), primary: true },
                 ]}
               />
             </ProductSubSection>
 
-            <ProductSubSection title="@nexgn/react (Frontend · <18 KB gzip · React 18/19)">
+            <ProductSubSection title={tr('s1.reactTitle', '@nexgn/react (Frontend · <18 KB gzip · React 18/19)')}>
               <div className={styles.stackGap}>
                 <DevCopyRow value={installCmd('@nexgn/react')} />
                 <CodeWorkbench title="@nexgn/react Quickstart" language="tsx" code={REACT_SNIPPET} compact />
               </div>
               <DevActionRow
                 actions={[
-                  { label: 'Embedded Guide', to: withLng('/developers/embedded'), primary: true },
-                  { label: 'Live Demo', to: withLng('/developers/embedded#interactive-demo') },
+                  { label: tr('s1.btnEmbedded', 'Embedded Guide'), to: withLng('/developers/embedded'), primary: true },
+                  { label: tr('s1.btnDemo', 'Live Demo'), to: withLng('/developers/embedded#interactive-demo') },
                 ]}
               />
             </ProductSubSection>
@@ -132,19 +132,19 @@ const SDKs = () => {
       },
       {
         id: 'postman-openapi',
-        navLabel: 'Postman & OpenAPI',
-        title: 'Public Postman Workspace',
-        subtitle: 'Fork our pre-configured REST v2 collection with Sandbox variables.',
+        navLabel: tr('s2.nav', 'Postman & OpenAPI'),
+        title: tr('s2.title', 'Public Postman Workspace'),
+        subtitle: tr('s2.subtitle', 'Fork our pre-configured REST v2 collection with Sandbox variables.'),
         body: (
           <>
             <ProductText>
-              Skip manual header setup. Import our public Postman collection or generate strongly typed clients in any language using OpenAPI 3.1.
+              {tr('s2.p1', 'Skip manual header setup. Import our public Postman collection or generate strongly typed clients in any language using OpenAPI 3.1.')}
             </ProductText>
             <DevActionRow
               actions={[
-                { label: 'Open Postman Workspace', href: POSTMAN_WORKSPACE_URL, primary: true },
+                { label: tr('s2.btnPostman', 'Open Postman Workspace'), href: POSTMAN_WORKSPACE_URL, primary: true },
                 {
-                  label: 'Download OpenAPI 3.1 Spec (JSON)',
+                  label: tr('s2.btnOpenApi', 'Download OpenAPI 3.1 Spec (JSON)'),
                   href: '/openapi.json',
                   download: 'nexgn-openapi-v2.json',
                   icon: <FiDownload aria-hidden="true" />,
@@ -156,9 +156,9 @@ const SDKs = () => {
       },
       {
         id: 'upcoming',
-        navLabel: 'Python, Go & PHP',
-        title: 'Upcoming Language SDKs',
-        subtitle: 'Vote on which official runtime SDK we ship next.',
+        navLabel: tr('s3.nav', 'Python, Go & PHP'),
+        title: tr('s3.title', 'Upcoming Language SDKs'),
+        subtitle: tr('s3.subtitle', 'Vote on which official runtime SDK we ship next.'),
         body: (
           <>
             <DevInfoCards
@@ -166,9 +166,9 @@ const SDKs = () => {
               cards={UPCOMING_SDKS.map((sdk) => {
                 const requested = notifiedIds.includes(sdk.id);
                 return {
-                  badges: ['Planned'],
+                  badges: [tr('s3.badge', 'Planned')],
                   title: sdk.title,
-                  desc: sdk.desc,
+                  desc: tr(`s3.${sdk.id}Desc`, sdk.desc),
                   actionTop: (
                     <button
                       type="button"
@@ -176,36 +176,36 @@ const SDKs = () => {
                       className={`${styles.notifyBtn} ${requested ? styles.notifyDone : ''}`}
                     >
                       {requested ? <FiCheck aria-hidden="true" /> : <FiBell aria-hidden="true" />}
-                      <span>{requested ? 'Notified ✓' : 'Notify Me'}</span>
+                      <span>{requested ? tr('s3.notified', 'Notified ✓') : tr('s3.notify', 'Notify Me')}</span>
                     </button>
                   ),
                 };
               })}
             />
             <ProductNote icon={<FiTerminal />}>
-              Need another language today? Generate a typed client directly from our openapi.json spec.
+              {tr('s3.note', 'Need another language today? Generate a typed client directly from our openapi.json spec.')}
             </ProductNote>
           </>
         ),
       },
     ],
-    [pkgMgr, notifiedIds, currentLng]
+    [pkgMgr, notifiedIds, currentLng, t]
   );
 
   return (
     <ProductLayout
-      eyebrow="SDKS & TOOLS"
+      eyebrow={tr('hero.eyebrow', 'SDKS & TOOLS')}
       title={tr('hero.title', 'Official SDKs & API collections.')}
-      lead="Type-safe libraries for Node.js and React, plus our maintained Postman workspace and OpenAPI spec."
+      lead={tr('hero.subtitle', 'Type-safe libraries for Node.js and React, plus our maintained Postman workspace and OpenAPI spec.')}
       align="center"
-      navHeader="LIBRARIES"
+      navHeader={tr('nav.header', 'LIBRARIES')}
       sections={sections}
       seoTitle={tr('seo.title', 'SDKs, Postman Collection & OpenAPI Spec | Nexgn Docs')}
       seoDescription={tr(
         'seo.description',
         'Official eSignature SDK architecture, Postman Public Workspace collections, and downloadable OpenAPI 3.1 JSON specs for modern engineering teams.'
       )}
-      seoKeywords="@nexgn/node, @nexgn/react, Postman eSignature collection, OpenAPI 3.1 SDK"
+      seoKeywords={tr('seo.keywords', '@nexgn/node, @nexgn/react, Postman eSignature collection, OpenAPI 3.1 SDK')}
       seoUrl="/developers/sdks"
     />
   );

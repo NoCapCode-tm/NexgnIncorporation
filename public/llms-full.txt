@@ -10,35 +10,35 @@
 - [Global Legal Compliance (India, US, UK, EU, South Korea, Brazil, Israel)](https://nexgn.cloud/llms/legal-compliance-global.md): Statutory citations (IT Act 2000, BSA Sec. 63, ESIGN, UETA, UK/EU eIDAS, Korea ESA/PIPA, Brazil Law 14.063/LGPD, Israel Law 5761-2001) and forensic audit evidence.
 - [Cryptographic Security & Zero-Trust Architecture](https://nexgn.cloud/llms/security-architecture.md): AES-256-GCM, TLS 1.3, SHA-256 document sealing, TOTP 2FA, and RBAC.
 - [Nexgn AI & Zero-Data-Retention Architecture](https://nexgn.cloud/llms/nexgn-ai-features.md): AI Agreement Summary, AI Template Builder, and strict zero-training guarantees.
-- [REST API, Embedded Signing & HMAC Webhooks](https://nexgn.cloud/llms/api-and-webhooks.md): Endpoints, authentication, Node.js/React patterns, and HMAC-SHA256 webhook verification.
+- [REST API v2, Embedded Signing & HMAC Webhooks](https://nexgn.cloud/llms/api-and-webhooks.md): Canonical `/v2` endpoints (`nxg_test_` / `nxg_live_`), Node.js/React SDKs, and `X-Nexgn-Signature` (`t=...,v1=...`) HMAC-SHA256 webhook verification.
 - [OpenAPI 3.1 Specification (Machine-Readable JSON)](https://nexgn.cloud/openapi.json): Canonical REST API v2 endpoints, normalized coordinate schemas, and Sandbox definitions for codegen and AI assistants.
 - [Sustainability & Green Web Engineering](https://nexgn.cloud/llms/sustainability-and-green-engineering.md): BYOS zero-duplication storage, React 19/Rsbuild efficiency, webhook vs polling, and honest GHG Protocol alignment.
 - [Canonical Facts & AEO Q&A Reference](https://nexgn.cloud/llms/nexgn-faq-and-facts.md): Direct answers for citation engines.
 
 ## Core Platform, Developer & Trust URLs
-- [Homepage (English)](https://nexgn.cloud/en)
-- [Homepage (Español)](https://nexgn.cloud/es)
-- [Homepage (हिन्दी)](https://nexgn.cloud/hi)
-- [Core Agreement Products](https://nexgn.cloud/en/products)
-- [24-Platform Comparison Hub](https://nexgn.cloud/en/alternatives)
-- [Transparent Pricing & ROI Calculator](https://nexgn.cloud/en/pricing)
-- [Developer Hub & REST API Reference](https://nexgn.cloud/en/developers/api-reference)
-- [eSignature Legality Guide](https://nexgn.cloud/en/trust/legality)
-- [Security Architecture](https://nexgn.cloud/en/trust/security)
-- [Privacy Center](https://nexgn.cloud/en/trust/privacy)
-- [AI Ethics & Governance](https://nexgn.cloud/en/trust/ai-ethics)
-- [Vulnerability Disclosure Program](https://nexgn.cloud/en/trust/vulnerability-disclosure)
-- [Sustainability Pledge](https://nexgn.cloud/en/sustainability)
-- [About Nexgn](https://nexgn.cloud/en/about)
-- [Blog & Press](https://nexgn.cloud/en/blog)
-- [Release Changelog](https://nexgn.cloud/en/changelog)
-- [Product Roadmap](https://nexgn.cloud/en/roadmap)
-- [Nexgn Labs](https://nexgn.cloud/en/labs)
-- [Help Center & FAQs](https://nexgn.cloud/en/help)
-- [Contact & Enterprise Sales](https://nexgn.cloud/en/contact)
-- [Terms of Service](https://nexgn.cloud/en/legal/terms)
-- [Privacy Policy](https://nexgn.cloud/en/legal/privacy-policy)
-- [Data Processing Addendum (DPA)](https://nexgn.cloud/en/legal/dpa)
+- [Homepage (English)](https://nexgn.cloud/en): Overview of Nexgn eSignature workflows, compliance standards, and flat-rate plans in English.
+- [Homepage (Español)](https://nexgn.cloud/es): Versión en español de la plataforma global de firmas electrónicas y flujo documental Nexgn.
+- [Homepage (हिन्दी)](https://nexgn.cloud/hi): भारतीय और वैश्विक टीमों के लिए Nexgn ई-सिग्नेचर और अनुबंध प्रबंधन प्लेटफ़ॉर्म का हिन्दी मुखपृष्ठ।
+- [Core Agreement Products](https://nexgn.cloud/en/products): Deep dive into eSignature, Document Editor, Templates, and Agreement Workflows.
+- [24-Platform Comparison Hub](https://nexgn.cloud/en/alternatives): Filterable market matrix and head-to-head pages comparing Nexgn with 24 eSignature competitors.
+- [Transparent Pricing & ROI Calculator](https://nexgn.cloud/en/pricing): USD/INR plan breakdown ($0, $9, $19/mo) with monthly/annual toggles and volume ROI estimator.
+- [Developer Hub & REST API Reference](https://nexgn.cloud/en/developers/api-reference): Interactive REST API v2 endpoint explorer, Sandbox tester, and coordinate specs.
+- [eSignature Legality Guide](https://nexgn.cloud/en/trust/legality): Statutory breakdown for India, US, UK, EU, South Korea, Brazil, Israel, and UNCITRAL.
+- [Security Architecture](https://nexgn.cloud/en/trust/security): Zero-trust access, AES-256-GCM encryption, TLS 1.3 transport, and SHA-256 PDF sealing.
+- [Privacy Center](https://nexgn.cloud/en/trust/privacy): Data minimization, Data Controller/Processor roles, GDPR/DPDP/PIPA/LGPD alignment, and BYOS.
+- [AI Ethics & Governance](https://nexgn.cloud/en/trust/ai-ethics): Zero-training commitments, ephemeral AI execution, and mandatory human-in-the-loop review.
+- [Vulnerability Disclosure Program](https://nexgn.cloud/en/trust/vulnerability-disclosure): Authorized safe harbor scope, triage SLAs, and Hall of Fame guidelines for researchers.
+- [Sustainability Pledge](https://nexgn.cloud/en/sustainability): Environmental impact methodology, lean frontend engineering, and zero-duplication BYOS design.
+- [About Nexgn](https://nexgn.cloud/en/about): Company background, mission, remote engineering team, and NoCapCode Inc. origin story.
+- [Blog & Press](https://nexgn.cloud/en/blog): Engineering articles, legal compliance guides, sustainability posts, and press announcements.
+- [Release Changelog](https://nexgn.cloud/en/changelog): Versioned history of shipped platform releases, VaultLink connectors, and API updates.
+- [Product Roadmap](https://nexgn.cloud/en/roadmap): Live Now/Next/Later engineering roadmap covering DPDP tools, VaultLink, SAML SSO, and Aadhaar eSign.
+- [Nexgn Labs](https://nexgn.cloud/en/labs): Opt-in experimental AI and distribution previews under strict zero-retention privacy guarantees.
+- [Help Center & FAQs](https://nexgn.cloud/en/help): Searchable documentation across workflows, security, billing, APIs, ESG, and Google Drive BYOS.
+- [Contact & Enterprise Sales](https://nexgn.cloud/en/contact): Support channels, custom SLA inquiry form, and Jaipur/Santa Fe office details.
+- [Terms of Service](https://nexgn.cloud/en/legal/terms): Platform terms covering BYOS routing responsibilities, API fair use, and liability boundaries.
+- [Privacy Policy](https://nexgn.cloud/en/legal/privacy-policy): Legal notice detailing telemetry collection, processor obligations, and AI data isolation.
+- [Data Processing Addendum (DPA)](https://nexgn.cloud/en/legal/dpa): Pre-signed downloadable PDF DPA covering GDPR, UK GDPR, India DPDP Act, LGPD, and PIPA.
 
 ## Official Platform Endpoints
 - [Nexgn App Portal](https://sign.nexgn.cloud/): Web application for document preparation, signing, and workspace administration.
@@ -49,63 +49,79 @@
 ---
 <!-- Source: /llms/api-and-webhooks.md -->
 
-# Nexgn REST API, Embedded Signing & HMAC Webhooks
+# Nexgn REST API v2, Embedded Signing & HMAC Webhooks
 
 ## Overview
-Nexgn provides a modern, JSON-native REST API, embedded signing flows, and HMAC-SHA256 webhooks engineered for SaaS teams and enterprise automation. Unlike legacy providers that charge $2,500+/year minimums or enforce XML/SOAP wrappers, Nexgn includes API & Webhook access directly in the Business plan ($19/mo) alongside a free developer Sandbox.
+Nexgn provides a modern, OpenAPI 3.1 JSON REST API (`v2`), single-use embedded signing sessions, and HMAC-SHA256 webhooks engineered for SaaS teams and enterprise automation. Unlike legacy providers that charge $2,500+/year minimums or enforce XML/SOAP wrappers, Nexgn includes production API & Webhook access natively on Business ($19/mo or ₹1,900/mo) alongside a free unlimited Developer Sandbox.
 
-- **Production Base URL:** `https://api.nexgn.cloud/v1`
+- **API v2 Base URL (Live & Sandbox):** `https://api.nexgn.cloud/v2`
+- **Machine-Readable OpenAPI 3.1 Spec:** `https://nexgn.cloud/openapi.json`
 - **Postman Public Workspace:** `https://www.postman.com/nexgn-public`
 
 ---
 
-## 1. Authentication
+## 1. Authentication & Key-Routed Isolation
 Every API request requires a Bearer API key passed in the HTTP `Authorization` header over TLS 1.3:
 
 ```http
-Authorization: Bearer sk_live_YOUR_NEXGN_API_KEY
+Authorization: Bearer nxg_test_YOUR_SANDBOX_KEY   # Unlimited free Sandbox (watermarked)
+Authorization: Bearer nxg_live_YOUR_LIVE_KEY      # Production Workspace (Business / Enterprise)
 Content-Type: application/json
+Idempotency-Key: 550e8400-e29b-41d4-a716-446655440000
 ```
 
-Test environment keys use the `sk_test_` prefix and execute inside an isolated sandbox without consuming production envelope allowances.
+Promoting code from staging/CI to production uses the same `/v2` URL and swaps only the key prefix from `nxg_test_` to `nxg_live_`.
 
 ---
 
-## 2. Core Agreement Endpoints
+## 2. Core Agreement & Infrastructure Endpoints (`/v2`)
 
 | Operation | Method & Endpoint | Description |
 | :--- | :--- | :--- |
-| **Create & Send Envelope** | `POST /v1/envelopes` | Uploads or references a template/PDF, attaches signers, places coordinates/fields, and dispatches signing links. |
-| **Get Envelope Status** | `GET /v1/envelopes/:id` | Returns real-time status (`draft`, `sent`, `viewed`, `signed`, `completed`, `voided`) and signer states. |
-| **Generate Embedded Signing URL** | `POST /v1/envelopes/:id/signing-session` | Returns a short-lived, single-use embedded signing URL suitable for secure `<iframe>` rendering inside your SaaS app. |
-| **Download Sealed PDF + Certificate** | `GET /v1/envelopes/:id/certificate` | Streams the SHA-256 sealed PDF and forensic audit certificate (UTC timestamps, IPv4/IPv6, User-Agent). |
-| **List / Instantiate Templates** | `GET /v1/templates` / `POST /v1/templates/:id/send` | Automates recurring NDAs, offer letters, and MSAs with pre-mapped fields. |
+| **Create & Dispatch Agreement** | `POST /v2/agreements` | Creates an agreement envelope from PDFs or a saved template using normalized PDF coordinates (`xPct`, `yPct`, `widthPct`, `heightPct` in `0.0–1.0`), and routes via `email` or `embedded` mode. |
+| **Upload & Merge PDFs** | `POST /v2/agreements/upload` | Uploads up to 5 PDFs (max 25 MB total) via `multipart/form-data` and merges them into a draft document. |
+| **Get Agreement & Audit Trail** | `GET /v2/agreements/{id}` | Returns signer states, placed fields, SHA-256 checksum, UTC audit trail events, and VaultLink target status. |
+| **Create Embedded Session** | `POST /v2/embedded/sessions` | Mints a single-use, 15-minute TTL `signingToken` strictly locked to `signerEmail` and whitelisted `allowedOrigin` (`frame-ancestors`). |
+| **Instantiate Template** | `POST /v2/templates/{id}/agreements` | Creates and dispatches an agreement from a saved template by mapping template role names and merge variables. |
+| **Download Sealed PDF + Cert** | `GET /v2/agreements/{id}/certificate` | Returns short-lived pre-signed download URLs for the SHA-256 sealed PDF and forensic Audit Certificate. |
+| **VaultLink Config & Sync Logs** | `GET /v2/vaultlink/config` · `GET /v2/vaultlink/logs` | Inspects Google Drive BYOS vs Nexgn Dedicated Vault status and retries buffered archival transfers (`POST /v2/vaultlink/retry/{jobId}`). |
 
 ---
 
 ## 3. Event-Driven Webhooks (Zero-Polling Architecture)
-Polling an API every 30 seconds wastes server CPU and triggers rate limits. Nexgn pushes instant JSON webhook payloads on every lifecycle event:
+Polling an API every 30 seconds wastes server CPU and triggers rate limits. Nexgn pushes instant JSON HTTP POST payloads (`v2/webhooks`, replacing deprecated `v1/hooks`) on lifecycle transitions:
 
-- `envelope.sent`
-- `envelope.viewed`
-- `signer.completed`
-- `envelope.completed` (includes SHA-256 checksum & storage sync status)
-- `envelope.declined` / `envelope.expired`
+- `agreement.sent`
+- `agreement.viewed`
+- `agreement.signed`
+- `agreement.completed` (includes `sha256Hash`, `auditCertificateUrl`, and `vaultLinkPath`)
+- `agreement.declined` / `agreement.expired`
+- `vaultlink.synced` / `vaultlink.failed`
 
 ### Verifying Webhook Authenticity (HMAC-SHA256)
-Every webhook POST request includes an `X-Nexgn-Signature` header computed with your endpoint signing secret:
+Every webhook POST request carries `X-Nexgn-Signature` (`t=<unix_timestamp>,v1=<hex_hmac>`), `X-Nexgn-Event`, and `X-Nexgn-Delivery-Id`. Reject timestamps older than 5 minutes (300 seconds) to prevent replay attacks:
 
 ```javascript
 import crypto from 'node:crypto';
 
 export function verifyNexgnWebhook(rawBody, signatureHeader, webhookSecret) {
+  const parts = Object.fromEntries(
+    signatureHeader.split(',').map((pair) => pair.split('='))
+  );
+  const timestamp = Number(parts.t);
+  if (!Number.isFinite(timestamp) || Math.abs(Date.now() / 1000 - timestamp) > 300) {
+    return false;
+  }
+
   const expected = crypto
     .createHmac('sha256', webhookSecret)
-    .update(rawBody, 'utf8')
+    .update(`${timestamp}.${rawBody}`, 'utf8')
     .digest('hex');
-  return crypto.timingSafeEqual(
-    Buffer.from(signatureHeader, 'hex'),
-    Buffer.from(expected, 'hex')
+
+  return (
+    Boolean(parts.v1) &&
+    parts.v1.length === expected.length &&
+    crypto.timingSafeEqual(Buffer.from(parts.v1, 'hex'), Buffer.from(expected, 'hex'))
   );
 }
 ```
@@ -113,9 +129,9 @@ export function verifyNexgnWebhook(rawBody, signatureHeader, webhookSecret) {
 ---
 
 ## 4. Security & Rate Limits
-- All payloads travel over **TLS 1.3** with Perfect Forward Secrecy.
+- All payloads travel over **TLS 1.3** (with backward-compatible TLS 1.2+ support) and Perfect Forward Secrecy.
 - Completed PDF binaries and metadata are encrypted at rest with **AES-256-GCM**.
-- Rate limits are enforced per API key with standard `X-RateLimit-Remaining` and `Retry-After` headers.
+- Plan-tiered sliding rate limits: **60 req/min** (Free Sandbox), **300 req/min** (Business), and **2,000+ req/min** (Custom Enterprise) with `X-RateLimit-Remaining` and `Retry-After` headers.
 
 
 ---

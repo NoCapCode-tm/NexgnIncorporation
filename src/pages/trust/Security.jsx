@@ -68,7 +68,7 @@ const PILLARS = [
   {
     key: 'encryption',
     title: 'Encryption In Transit & At Rest',
-    text: 'All communications between the Nexgn platform, signers, and your storage providers are encrypted in transit using industry standard TLS 1.2. Sensitive application data, widget configurations, and user metadata are encrypted at rest using AES-256 encryption protocols within our cloud databases.',
+    text: 'All communications between the Nexgn platform, signers, and your storage providers are encrypted in transit using modern TLS 1.3 (with backward-compatible TLS 1.2+ support). Sensitive application data, widget configurations, and user metadata are encrypted at rest using AES-256-GCM encryption protocols within our cloud databases.',
   },
   {
     key: 'zeroTrust',

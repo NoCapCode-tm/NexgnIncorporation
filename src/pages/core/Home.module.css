@@ -1474,3 +1474,50 @@ div.cardMedia[data-k='storage'] {
     transition: none;
   }
 }
+
+/* ---------- 6C. Quick Answers / AEO FAQ Section ---------- */
+
+.faqBand {
+  padding-top: max(3rem, 6vw);
+  padding-bottom: max(3rem, 6vw);
+  background: var(--grey);
+  color: var(--ink);
+}
+
+.faqGrid {
+  list-style: none;
+  margin: max(2rem, 3.2vw) auto 0;
+  padding: 0;
+  max-width: 68rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: max(0.85rem, 1.2vw);
+}
+
+@media (min-width: 900px) {
+  .faqGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.faqCard {
+  background: var(--light);
+  border: 1px solid var(--line);
+  border-radius: max(0.85rem, 1.1vw);
+  padding: max(1.2rem, 1.8vw);
+}
+
+.faqQ {
+  margin: 0 0 0.55em;
+  font-size: max(1.05rem, 1.2vw);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.faqA {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: #3f4654;
+}

@@ -87,7 +87,15 @@ const About = () => {
         inLanguage: currentLng,
         isPartOf: { '@id': 'https://nexgn.cloud/#website' },
         about: { '@id': 'https://nexgn.cloud/#organization' },
+        mainEntity: TEAM.map((m) => ({ '@id': `${pageUrl}#person-${m.key}` })),
       },
+      ...TEAM.map((m) => ({
+        '@type': 'Person',
+        '@id': `${pageUrl}#person-${m.key}`,
+        name: m.name,
+        jobTitle: tr(`team.${m.key}.role`, m.role),
+        worksFor: { '@id': 'https://nexgn.cloud/#organization' },
+      })),
       {
         '@type': 'BreadcrumbList',
         itemListElement: [

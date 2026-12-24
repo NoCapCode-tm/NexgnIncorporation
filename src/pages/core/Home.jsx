@@ -422,6 +422,29 @@ const CURRENCIES = {
   USD: { locale: 'en-US' },
 };
 
+const HOME_FAQS = [
+  {
+    key: 'q1',
+    q: 'What is Nexgn and how does it differ from legacy eSignature tools?',
+    a: 'Nexgn is a global electronic signature and contract workflow platform built by NoCapCode Inc. Instead of per-envelope taxes or siloed storage lock-in, Nexgn pairs flat pricing ($0, $9, or $19/mo for 15 seats and unlimited envelopes) with Google Drive BYOS and SHA-256 sealing.',
+  },
+  {
+    key: 'q2',
+    q: 'Where are Nexgn electronic signatures legally binding?',
+    a: 'Nexgn agreements satisfy statutory electronic signature standards across India (IT Act 2000 & BSA 2023 Sec. 63), the US (ESIGN & UETA), the UK & EU (eIDAS), South Korea (Electronic Signature Act), Brazil (Law 14.063/2020 Simple/Advanced), Israel (Law 5761-2001), and UNCITRAL jurisdictions.',
+  },
+  {
+    key: 'q3',
+    q: 'Do signers need a Nexgn account or paid license to sign?',
+    a: 'No. Recipients review the agreement and capture explicit electronic consent directly in any mobile or desktop browser without creating an account, downloading an app, or paying any fees.',
+  },
+  {
+    key: 'q4',
+    q: 'How do Google Drive BYOS and Nexgn AI protect document privacy?',
+    a: 'With Bring Your Own Storage (BYOS), finalized PDFs and SHA-256 Audit Certificates sync straight to your Google Drive rather than staying locked in third-party buckets. Opt-in Nexgn AI summaries and drafts run ephemerally and never train foundational AI models.',
+  },
+];
+
 const formatMoney = (amount, currency) =>
   new Intl.NumberFormat(CURRENCIES[currency].locale, {
     style: 'currency',
@@ -575,7 +598,7 @@ const Home = () => {
             <span className={styles.heroLine}>
               <Words text={tr('hero.line1a', 'Create.')} a="hero-word" />{' '}
               <SignCycle text={tr('hero.line1b', 'Sign.')} />
-            </span>
+            </span>{' '}
             <span className={styles.heroLine}>
               <Words text={tr('hero.line2', 'Automate. Trust.')} a="hero-word" />
             </span>
@@ -856,7 +879,7 @@ const Home = () => {
             <h2 id="home-pricing" className={styles.title} data-a="title">
               <span className={styles.pLine}>
                 <Words text={tr('pricing.title1', 'Simple pricing.')} />
-              </span>
+              </span>{' '}
               <span className={`${styles.pLine} ${styles.pWrap}`}>
                 <Words text={tr('pricing.title2a', 'Start')} />{' '}
                 <Words text={tr('pricing.title2b', 'free')} className={styles.red} />
@@ -1050,6 +1073,29 @@ const Home = () => {
               </ul>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* ============ 6C. QUICK ANSWERS / AEO SUMMARY ============ */}
+      <section className={`${styles.section} ${styles.faqBand}`} aria-labelledby="home-faq-heading">
+        <div className={styles.container}>
+          <div className={styles.head}>
+            <p className={styles.eyebrow} data-a="up">
+              {tr('faq.eyebrow', 'Clear Answers')}
+            </p>
+            <h2 id="home-faq-heading" className={styles.title} data-a="title">
+              <Words text={tr('faq.title', 'Common questions before switching.')} />
+            </h2>
+          </div>
+
+          <ul className={styles.faqGrid}>
+            {HOME_FAQS.map((item) => (
+              <li key={item.key} className={styles.faqCard} data-a="up">
+                <h3 className={styles.faqQ}>{tr(`faq.${item.key}.q`, item.q)}</h3>
+                <p className={styles.faqA}>{tr(`faq.${item.key}.a`, item.a)}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

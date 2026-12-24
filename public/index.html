@@ -43,28 +43,20 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-  <!-- FIX #3: was /site.webmanifest (404). File is actually manifest.json -->
   <link rel="manifest" href="/manifest.json" />
   <link rel="mask-icon" href="/favicon.ico" color="#FF0915" />
   <meta name="msapplication-TileColor" content="#FF0915" />
   <meta name="theme-color" content="#FF0915" />
 
-  <!-- FIX #4: Corrected CSP — adds Google Analytics & GTM to connect-src and script-src
-       (they were blocked silently before, losing all analytics data) -->
   <meta http-equiv="Content-Security-Policy" content="
     default-src 'self';
-    script-src 'self' 'unsafe-inline' https://checkout.razorpay.com https://www.googletagmanager.com https://analytics.ahrefs.com;
+    script-src 'self' 'unsafe-inline' https://checkout.razorpay.com https://www.googletagmanager.com https://analytics.ahrefs.com https://static.cloudflareinsights.com;
     style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
     font-src 'self' https://fonts.gstatic.com;
     img-src 'self' data: https://*;
-    connect-src 'self' https://api.nexgn.cloud https://formspree.io https://lumberjack.razorpay.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.ahrefs.com;
+    connect-src 'self' https://api.nexgn.cloud https://formspree.io https://lumberjack.razorpay.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.ahrefs.com https://cloudflareinsights.com;
   ">
 
-  <!-- FIX #5: Removed the broken preload that pointed to /assets/hero-image.webp
-       (that file didn't exist — Rsbuild hashes assets). Instead, the hero image
-       is now in public/ as a stable, unhashed file and preloaded correctly.
-       ACTION NEEDED: Export your hero image as /public/hero-image.webp (see Fix 6 below).
-       Then un-comment the line below: -->
   <link rel="preload" as="image" href="/hero-image.webp" type="image/webp" fetchpriority="high" />
 
   <!-- JSON-LD Structured Data for AEO/GEO Indexing (deduplicated after hydration by prerender-shells) -->
@@ -88,18 +80,18 @@
       { "@type": "Country", "name": "India" },
       { "@type": "Country", "name": "United States" },
       { "@type": "Country", "name": "United Kingdom" },
-      { "@type": "Country", "name": "South Korea" },
       { "@type": "AdministrativeArea", "name": "European Union" },
       { "@type": "Country", "name": "South Korea" },
       { "@type": "Country", "name": "Brazil" },
       { "@type": "Country", "name": "Israel" },
-      "Worldwide"
+      { "@type": "Place", "name": "Worldwide" }
     ],
     "sameAs": [
       "https://www.linkedin.com/company/nexgncloud",
       "https://x.com/nexgncloud",
       "https://www.instagram.com/nexgn.cloud",
       "https://www.facebook.com/nexgncloud",
+      "https://github.com/NoCapCode-tm",
       "https://www.postman.com/nexgn-public",
       "https://www.g2.com/products/nexgn/reviews",
       "https://www.capterra.com/p/10271618/Nexgn/reviews"
@@ -122,8 +114,6 @@
   }
   </script>
 
-  <!-- FIX #6: Ahrefs analytics — was loaded TWICE (once via src attr, once via inline JS).
-       Removed the duplicate inline <script> block. Only the src= version below runs now. -->
   <script src="https://analytics.ahrefs.com/analytics.js" data-key="s2bqBNN/4cxUOJs+7C8o4w" async></script>
 
   <!-- Google Analytics -->

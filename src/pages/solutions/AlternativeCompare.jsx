@@ -566,11 +566,11 @@ export const AlternativeCompare = () => {
   );
   const rawDesc =
     currentLang === 'es'
-      ? `Comparativa transparente Nexgn vs ${compData.name} (${compData.envelopeCap}): analiza tarifas ocultas, límites de API, almacenamiento BYOS y ventajas reales.`
+      ? `Nexgn vs ${compData.name} (2026): tarifas planas ($0–$19/mes, 15 usuarios) vs límites por sobre, acceso API REST, Google Drive BYOS y concesiones reales.`
       : currentLang === 'hi'
-        ? `Nexgn बनाम ${compData.name} (${compData.envelopeCap}) की पारदर्शी तुलना: छिपे शुल्क, API सीमाएं, Google Drive BYOS सुरक्षा और वास्तविक अंतर विस्तार से देखें।`
-        : `Transparent Nexgn vs ${compData.name} comparison (${compData.envelopeCap}): inspect hidden fees, API limits, Google Drive BYOS security, and honest trade-offs.`;
-  const seoDescription = clipSeoText(rawDesc, 155);
+        ? `Nexgn बनाम ${compData.name} (2026): फ्लैट $19/माह असीमित प्लान बनाम प्रति-दस्तावेज़ शुल्क, REST API, Google Drive BYOS गोपनीयता और निष्पक्ष तुलना।`
+        : `Compare Nexgn vs ${compData.name} (2026): flat $19/mo unlimited vs per-seat caps, REST API access, Google Drive BYOS privacy, and honest trade-offs.`;
+  const seoDescription = clipSeoText(rawDesc, 158);
 
   const pagePath = `/alternatives/${compData.slug}`;
   const pageUrl = `https://nexgn.cloud/${currentLang}${pagePath}`;

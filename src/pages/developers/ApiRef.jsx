@@ -230,33 +230,39 @@ const ApiRef = () => {
     () => [
       {
         id: 'auth-and-coords',
-        navLabel: 'Auth & Coordinates',
-        title: 'Authentication & PDF Coordinates',
-        subtitle: 'Bearer tokens and resolution-independent placement.',
+        navLabel: tr('s1.nav', 'Auth & Coordinates'),
+        title: tr('s1.title', 'Authentication & PDF Coordinates'),
+        subtitle: tr('s1.subtitle', 'Bearer tokens and resolution-independent placement.'),
         body: (
           <>
-            <ProductSubSection title="Base URL & Bearer Header">
+            <ProductSubSection title={tr('s1.baseTitle', 'Base URL & Bearer Header')}>
               <ProductText>
-                Send requests to <code className={styles.inlineCode}>{DEV_BASE_URL}</code> with
-                your <code className={styles.inlineCode}>nxg_test_</code> or{' '}
-                <code className={styles.inlineCode}>nxg_live_</code> key. Add an{' '}
-                <code className={styles.inlineCode}>Idempotency-Key</code> header on POST calls for safe retries.
+                {tr('s1.p1Before', 'Send requests to')}{' '}
+                <code className={styles.inlineCode}>{DEV_BASE_URL}</code>{' '}
+                {tr('s1.p1Mid1', 'with your')}{' '}
+                <code className={styles.inlineCode}>nxg_test_</code>{' '}
+                {tr('s1.p1Mid2', 'or')}{' '}
+                <code className={styles.inlineCode}>nxg_live_</code>{' '}
+                {tr('s1.p1Mid3', 'key. Add an')}{' '}
+                <code className={styles.inlineCode}>Idempotency-Key</code>{' '}
+                {tr('s1.p1After', 'header on POST calls for safe retries.')}
               </ProductText>
               <DevActionRow
                 actions={[
                   {
-                    label: 'Download openapi.json',
+                    label: tr('s1.btnOpenApi', 'Download openapi.json'),
                     href: '/openapi.json',
                     download: 'nexgn-openapi-v2.json',
                     icon: <FiDownload aria-hidden="true" />,
                     primary: true,
                   },
-                  { label: 'Open Postman Workspace', href: POSTMAN_WORKSPACE_URL },
+                  { label: tr('s1.btnPostman', 'Open Postman Workspace'), href: POSTMAN_WORKSPACE_URL },
+                  { label: tr('s1.btnLlms', 'AI Agent Markdown Spec'), href: '/llms/api-and-webhooks.md' },
                 ]}
               />
             </ProductSubSection>
 
-            <ProductSubSection title={coordTopic.title}>
+            <ProductSubSection title={tr('s1.coordTitle', coordTopic.title)}>
               <ProductBulletList items={coordTopic.points} />
             </ProductSubSection>
           </>
@@ -264,9 +270,9 @@ const ApiRef = () => {
       },
       {
         id: 'endpoints',
-        navLabel: 'Core Endpoints',
-        title: 'REST API v2 Endpoints',
-        subtitle: 'Inspect schemas, snippets, and test responses in Sandbox.',
+        navLabel: tr('s2.nav', 'Core Endpoints'),
+        title: tr('s2.title', 'REST API v2 Endpoints'),
+        subtitle: tr('s2.subtitle', 'Inspect schemas, snippets, and test responses in Sandbox.'),
         body: (
           <>
             <div className={styles.filterToolbar}>
@@ -276,8 +282,8 @@ const ApiRef = () => {
                   type="search"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search endpoints (e.g. embedded, webhook, contacts)..."
-                  aria-label="Filter endpoints"
+                  placeholder={tr('s2.searchPh', 'Search endpoints (e.g. embedded, webhook, contacts)...')}
+                  aria-label={tr('s2.searchAria', 'Filter endpoints')}
                 />
               </div>
 
@@ -291,7 +297,7 @@ const ApiRef = () => {
                       onClick={() => setGroup(g.key)}
                       className={`${styles.groupBtn} ${active ? styles.groupBtnActive : ''}`}
                     >
-                      {g.label}
+                      {tr(`groups.${g.key}`, g.label)}
                     </button>
                   );
                 })}
@@ -315,13 +321,13 @@ const ApiRef = () => {
       },
       {
         id: 'errors',
-        navLabel: 'Errors & Rate Limits',
-        title: 'Standard Errors',
-        subtitle: 'Predictable HTTP error codes with machine-readable requestId.',
+        navLabel: tr('s3.nav', 'Errors & Rate Limits'),
+        title: tr('s3.title', 'Standard Errors'),
+        subtitle: tr('s3.subtitle', 'Predictable HTTP error codes with machine-readable requestId.'),
         body: (
           <>
             <DevCompactTable
-              headers={['Code', 'Status', 'Handling']}
+              headers={[tr('s3.th1', 'Code'), tr('s3.th2', 'Status'), tr('s3.th3', 'Handling')]}
               rows={errorTopic.errors.map((e) => [
                 <code key="c">{e.code}</code>,
                 <strong key="n">{e.name}</strong>,
@@ -329,32 +335,32 @@ const ApiRef = () => {
               ])}
             />
             <ProductNote icon={<FiTerminal />}>
-              Need synthetic 429 or 500 error tests without consuming envelopes? Use Sandbox Mode.
+              {tr('s3.note', 'Need synthetic 429 or 500 error tests without consuming envelopes? Use Sandbox Mode.')}
             </ProductNote>
             <ProductCta to={withLng('/developers/webhooks')} icon={<FiArrowRight />}>
-              Next: Configure Real-Time Webhooks
+              {tr('s3.cta', 'Next: Configure Real-Time Webhooks')}
             </ProductCta>
           </>
         ),
       },
     ],
-    [filteredEndpoints, openId, group, search, sandboxKey, errorTopic, coordTopic, currentLng]
+    [filteredEndpoints, openId, group, search, sandboxKey, errorTopic, coordTopic, currentLng, t]
   );
 
   return (
     <ProductLayout
-      eyebrow="API REFERENCE · v2"
+      eyebrow={tr('hero.eyebrow', 'API REFERENCE · v2')}
       title={tr('hero.title', 'REST API Reference')}
-      lead="JSON endpoints for agreements, embedded sessions, templates, contacts, VaultLink, and webhooks."
+      lead={tr('hero.subtitle', 'JSON endpoints for agreements, embedded sessions, templates, contacts, VaultLink, and webhooks.')}
       align="center"
-      navHeader="API REFERENCE"
+      navHeader={tr('nav.header', 'API REFERENCE')}
       sections={sections}
       seoTitle={tr('seo.title', 'REST API v2 Reference — OpenAPI 3.1 | Nexgn Developers')}
       seoDescription={tr(
         'seo.description',
         'Complete REST API v2 endpoints for agreements, embedded signing tokens, templates, VaultLink BYOS, and webhooks.'
       )}
-      seoKeywords="Nexgn REST API v2, OpenAPI 3.1 JSON, eSignature endpoints, xPct yPct coordinates, Sandbox API tester"
+      seoKeywords={tr('seo.keywords', 'Nexgn REST API v2, OpenAPI 3.1 JSON, eSignature endpoints, xPct yPct coordinates, Sandbox API tester')}
       seoUrl="/developers/api-reference"
     />
   );

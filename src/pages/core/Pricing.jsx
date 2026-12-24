@@ -151,15 +151,23 @@ const priceInfo = (monthly, billing) => {
 const FAQS = [
   {
     q: 'Do my signers need a Nexgn account to sign?',
-    a: 'No. Signers receive a secure, encrypted link via email and can sign from any device without ever creating an account or paying a cent.',
+    a: 'No. Recipients open a tokenized link from any desktop or mobile browser and sign in minutes with zero registration, app download, or fee.',
   },
   {
-    q: 'What happens if I hit my envelope limit on the Starter plan?',
-    a: 'We never block a live business deal mid-flight. You will receive an alert before reaching your cap and can seamlessly upgrade to Business for unlimited envelopes at any time.',
+    q: 'What happens if I hit my monthly envelope limit on Free or Starter?',
+    a: 'We never block an in-flight business agreement mid-signing, and we never charge surprise per-envelope overage fees. New outgoing sends pause until your cycle resets or you upgrade seamlessly to Business for unlimited envelopes.',
   },
   {
-    q: 'Are Nexgn signatures legally binding?',
-    a: 'Yes. Every agreement signed on Nexgn generates a cryptographic SHA-256 audit trail compliant with the Indian IT Act 2000, US ESIGN Act, UETA, and EU eIDAS.',
+    q: 'Are Nexgn electronic signatures legally binding worldwide?',
+    a: 'Yes. Every completed agreement appends a cryptographic SHA-256 Audit Certificate aligned with India (IT Act 2000 & BSA 2023 Sec. 63), US (ESIGN & UETA), UK & EU (eIDAS), South Korea (Electronic Signature Act), Brazil (Law 14.063 Simple/Advanced), Israel (Law 5761-2001), and UNCITRAL frameworks.',
+  },
+  {
+    q: 'Do you support INR billing with GST invoices alongside USD?',
+    a: 'Yes. Toggle between INR (₹0 Free, ₹900/mo Starter, ₹1,900/mo Business via Razorpay with automated CGST/SGST or IGST tax invoices) and USD ($0, $9, $19/mo), plus save 20% with annual billing.',
+  },
+  {
+    q: 'Where are my signed documents stored—on Nexgn servers or my Google Drive?',
+    a: 'With Bring Your Own Storage (BYOS), completed PDFs and Audit Certificates sync straight to your connected Google Drive automatically so you retain direct file ownership without vendor storage lock-in.',
   },
 ];
 
@@ -201,13 +209,22 @@ const Pricing = () => {
     );
   }, [billing, currency]);
 
-  // ROI Calculator Math (Matches design: at 100 docs -> ₹3,000/mo vs ₹1,333/mo -> ₹20,000/yr savings)
+  // ROI Calculator Math aligned with published flat tiers (Free, Starter <=49, Business Unlimited flat)
+  const nexgnMonthlyBase =
+    docsPerMonth === 0
+      ? 0
+      : docsPerMonth <= 19
+        ? 0
+        : docsPerMonth <= 49
+          ? (currency === 'INR' ? 900 : 9)
+          : (currency === 'INR' ? 1900 : 19);
+  const nexgnMonthly = priceInfo(nexgnMonthlyBase, billing).perMonth;
   const legacyMonthly =
-    currency === 'INR' ? Math.round(docsPerMonth * 30) : Math.round(docsPerMonth * 0.36);
-  const nexgnMonthly =
-    currency === 'INR'
-      ? Math.max(749, Math.round(docsPerMonth * 13.3333))
-      : Math.max(9, Math.round(docsPerMonth * 0.16));
+    docsPerMonth === 0
+      ? 0
+      : currency === 'INR'
+        ? Math.round(2500 + Math.max(0, docsPerMonth - 10) * 65)
+        : Math.round(25 + Math.max(0, docsPerMonth - 10) * 1.1);
   const annualSavings = Math.max(0, Math.round((legacyMonthly - nexgnMonthly) * 12));
 
   // Smooth GSAP counter for the ROI annual savings readout
@@ -434,7 +451,7 @@ const Pricing = () => {
                       <hr className={styles.divider} />
 
                       <ul className={styles.features}>
-                        {plan.features.map((f) => (
+                        {plan.features.map((f, fIdx) => (
                           <li key={f.label} className={styles.feature}>
                             <span
                               className={`${styles.tick} ${f.on ? styles.tickOn : styles.tickOff}`}
@@ -443,8 +460,13 @@ const Pricing = () => {
                               {f.on ? <FiCheck /> : <FiX />}
                             </span>
                             <span>
-                              {f.label}
-                              {!f.on && <span className={styles.srOnly}> (not included)</span>}
+                              {t(`home.pricing.${plan.key}.features.f${fIdx + 1}`, f.label)}
+                              {!f.on && (
+                                <span className={styles.srOnly}>
+                                  {' '}
+                                  ({t('home.pricing.notIncluded', 'not included')})
+                                </span>
+                              )}
                             </span>
                           </li>
                         ))}
@@ -669,7 +691,7 @@ const Pricing = () => {
               <p className={styles.roiFootNote}>
                 {tr(
                   'roi.savings.disclaimer',
-                  '* Based on standard per-envelope overage rates of legacy providers.'
+                  '* Compares Nexgn’s flat Free, Starter, and unlimited Business tiers against typical legacy base seats plus per-envelope overages.'
                 )}
               </p>
 

@@ -290,13 +290,15 @@ const TrustCenter = () => {
   const rootRef = useRef(null);
   useSecurityAnimations(rootRef, { lng: currentLng });
 
-  const pledgeText =
-    'We believe digital transformation should not just accelerate business. it should protect resources. At Nexgn, we build optimized code to reduce server emissions, transparently publish our impact methodology, and eliminate paper and operational waste.';
+  const pledgeText = tr(
+    'sustain.pledgeText',
+    'Digital signature efficiency without greenwashing: Nexgn uses Google Drive BYOS to eliminate redundant storage hoarding, lean React/Node architecture to cut compute energy, and open methodology aligned with GHG Protocol.'
+  );
   const linkedInShareUrl = `https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(
     `${pledgeText} https://nexgn.cloud/${currentLng}/sustainability`
   )}`;
 
-  const seoTitle = tr('seo.title', 'Trust Center: Security, Privacy & Legality');
+  const seoTitle = tr('seo.title', 'Trust Center — Security, Privacy & Legality');
   const seoDescription = tr(
     'seo.description',
     'Review Nexgn security architecture, ESIGN/eIDAS/IT Act legality, GDPR & DPDP privacy controls, subprocessors, sustainability metrics, and legal policies.'
@@ -321,16 +323,16 @@ const TrustCenter = () => {
       ]),
       {
         '@type': 'ItemList',
-        name: 'Nexgn Trust Center Documentation Pillars',
+        name: tr('listName', 'Nexgn Trust Center Documentation Pillars'),
         numberOfItems: 7,
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: tr('cards.security.title', 'Security Architecture'), url: `https://nexgn.cloud/${currentLng}/trust/security` },
-          { '@type': 'ListItem', position: 2, name: tr('cards.legality.title', 'eSignature Legality Guide'), url: `https://nexgn.cloud/${currentLng}/trust/legality` },
-          { '@type': 'ListItem', position: 3, name: tr('cards.privacy.title', 'Privacy Center'), url: `https://nexgn.cloud/${currentLng}/trust/privacy` },
-          { '@type': 'ListItem', position: 4, name: tr('cards.subprocessors.title', 'Subprocessor Registry'), url: `https://nexgn.cloud/${currentLng}/trust/subprocessors` },
-          { '@type': 'ListItem', position: 5, name: tr('cards.vuln.title', 'Vulnerability Disclosure'), url: `https://nexgn.cloud/${currentLng}/trust/vulnerability-disclosure` },
-          { '@type': 'ListItem', position: 6, name: tr('cards.aiEthics.title', 'AI Ethics & Governance'), url: `https://nexgn.cloud/${currentLng}/trust/ai-ethics` },
-          { '@type': 'ListItem', position: 7, name: tr('cards.sustainability.title', 'Sustainability Pledge'), url: `https://nexgn.cloud/${currentLng}/sustainability` },
+          { '@type': 'ListItem', position: 1, name: tr('pillars.security.links.arch.title', 'Security Architecture'), url: `https://nexgn.cloud/${currentLng}/trust/security` },
+          { '@type': 'ListItem', position: 2, name: tr('pillars.privacy.links.legality.title', 'eSignature Legality Guide'), url: `https://nexgn.cloud/${currentLng}/trust/legality` },
+          { '@type': 'ListItem', position: 3, name: tr('pillars.privacy.links.center.title', 'Privacy Center & AI Practices'), url: `https://nexgn.cloud/${currentLng}/trust/privacy` },
+          { '@type': 'ListItem', position: 4, name: tr('pillars.privacy.links.subprocessors.title', 'Subprocessor Registry'), url: `https://nexgn.cloud/${currentLng}/trust/subprocessors` },
+          { '@type': 'ListItem', position: 5, name: tr('pillars.security.links.vuln.title', 'Vulnerability Disclosure'), url: `https://nexgn.cloud/${currentLng}/trust/vulnerability-disclosure` },
+          { '@type': 'ListItem', position: 6, name: tr('pillars.privacy.links.aiEthics.title', 'AI Ethics & Governance'), url: `https://nexgn.cloud/${currentLng}/trust/ai-ethics` },
+          { '@type': 'ListItem', position: 7, name: tr('pillars.sustainability.links.pledge.title', 'The Nexgn Sustainability Pledge'), url: `https://nexgn.cloud/${currentLng}/sustainability` },
         ],
       },
       {
@@ -416,21 +418,22 @@ const TrustCenter = () => {
                       <span>{group.no}</span>
                     </span>
                     <div>
-                      <p className={styles.groupEyebrow}>{group.eyebrow}</p>
-                      <h3 className={styles.groupTitle}>{group.title}</h3>
-                      <p className={styles.body}>{group.desc}</p>
+                      <p className={styles.groupEyebrow}>{tr(`pillars.${group.key}.eyebrow`, group.eyebrow)}</p>
+                      <h3 className={styles.groupTitle}>{tr(`pillars.${group.key}.title`, group.title)}</h3>
+                      <p className={styles.body}>{tr(`pillars.${group.key}.desc`, group.desc)}</p>
                     </div>
                   </div>
 
                   <ul className={styles.resources}>
                     {group.links.map((item, i) => {
+                      const linkKey = `pillars.${group.key}.links.${item.key}`;
                       const inner = (
                         <>
                           <span className={styles.index}>#{i + 1}</span>
-                          <h4 className={styles.featureTitle}>{item.title}</h4>
-                          <p className={styles.bodySmall}>{item.desc}</p>
+                          <h4 className={styles.featureTitle}>{tr(`${linkKey}.title`, item.title)}</h4>
+                          <p className={styles.bodySmall}>{tr(`${linkKey}.desc`, item.desc)}</p>
                           <span className={styles.resourceCta}>
-                            <span>{item.cta}</span>
+                            <span>{tr(`${linkKey}.cta`, item.cta)}</span>
                             <span className={styles.arrow} data-s="arrow" aria-hidden="true">
                               <span className={styles.arrowIcon} data-s="arrowIcon">
                                 <FiArrowRight />
@@ -496,10 +499,12 @@ const TrustCenter = () => {
                     <span className={styles.iconBox} data-s="pop icon" aria-hidden="true">
                       <StepIcon />
                     </span>
-                    <span className={styles.stepNum}>STEP {s.step}</span>
+                    <span className={styles.stepNum}>
+                      {tr('stepPrefix', 'STEP')} {s.step}
+                    </span>
                   </div>
-                  <h3 className={styles.smallTitle}>{s.title}</h3>
-                  <p className={styles.bodySmall}>{s.detail}</p>
+                  <h3 className={styles.smallTitle}>{tr(`pipeline.s${s.step}.title`, s.title)}</h3>
+                  <p className={styles.bodySmall}>{tr(`pipeline.s${s.step}.detail`, s.detail)}</p>
                 </li>
               );
             })}
@@ -536,9 +541,9 @@ const TrustCenter = () => {
                   <span className={styles.iconBox} data-s="pop" aria-hidden="true">
                     <Icon />
                   </span>
-                  <h3 className={styles.featureTitle}>{title}</h3>
+                  <h3 className={styles.featureTitle}>{tr(`defenses.${key}.title`, title)}</h3>
                 </div>
-                <p className={styles.body}>{text}</p>
+                <p className={styles.body}>{tr(`defenses.${key}.text`, text)}</p>
               </li>
             ))}
           </ul>
@@ -567,7 +572,7 @@ const TrustCenter = () => {
                   <span className={styles.checkIcon} data-s="pop" aria-hidden="true">
                     <FiCheck />
                   </span>
-                  <span>{text}</span>
+                  <span>{tr(`infra.checks.c${idx + 1}`, text)}</span>
                 </li>
               ))}
             </ul>
@@ -595,7 +600,7 @@ const TrustCenter = () => {
                     <FiShield />
                   </span>
                 )}
-                <span className={styles.certName}>{name}</span>
+                <span className={styles.certName}>{tr(`infra.certs.c${i + 1}`, name)}</span>
               </li>
             ))}
           </ul>
@@ -619,7 +624,7 @@ const TrustCenter = () => {
           </div>
 
           <blockquote className={styles.pledgeCard} data-s="item spot">
-            <p className={styles.pledgeLabel}>THE NEXGN RESPONSIBLE TECH PLEDGE</p>
+            <p className={styles.pledgeLabel}>{tr('sustain.pledgeEyebrow', 'THE NEXGN RESPONSIBLE TECH PLEDGE')}</p>
             <p className={styles.pledgeText}>{pledgeText}</p>
             <div className={styles.pledgeActions}>
               <a
@@ -629,10 +634,10 @@ const TrustCenter = () => {
                 className={styles.btnDark}
               >
                 <FiShare2 aria-hidden="true" />
-                <span>Share Pledge on LinkedIn</span>
+                <span>{tr('sustain.shareLinkedIn', 'Share Pledge on LinkedIn')}</span>
               </a>
               <Link to={withLng('/sustainability')} className={styles.textLink}>
-                <span>Read Open Methodology</span>
+                <span>{tr('sustain.readMethodology', 'Read Open Methodology')}</span>
                 <FiArrowRight aria-hidden="true" />
               </Link>
             </div>
@@ -663,12 +668,12 @@ const TrustCenter = () => {
               <li key={doc.key} className={styles.resourceItem} data-s="item">
                 <Link to={withLng(doc.to)} className={styles.resource} data-s="spot" data-hv="res">
                   <span className={styles.index}>
-                    <FiFileText aria-hidden="true" /> LEGAL DOC
+                    <FiFileText aria-hidden="true" /> {tr('legalBadge', 'LEGAL DOC')}
                   </span>
-                  <h3 className={styles.featureTitle}>{doc.title}</h3>
-                  <p className={styles.bodySmall}>{doc.desc}</p>
+                  <h3 className={styles.featureTitle}>{tr(`legalHub.${doc.key}.title`, doc.title)}</h3>
+                  <p className={styles.bodySmall}>{tr(`legalHub.${doc.key}.desc`, doc.desc)}</p>
                   <span className={styles.resourceCta}>
-                    <span>Read Document</span>
+                    <span>{tr('readDoc', 'Read Document')}</span>
                     <span className={styles.arrow} data-s="arrow" aria-hidden="true">
                       <span className={styles.arrowIcon} data-s="arrowIcon">
                         <FiArrowRight />
@@ -695,23 +700,25 @@ const TrustCenter = () => {
           </header>
 
           <div className={styles.faqList}>
-            {TRUST_FAQS.map((item) => (
+            {TRUST_FAQS.map((item, idx) => (
               <article key={item.q} className={styles.faqCard} data-s="item">
-                <h3 className={styles.faqQ}>{item.q}</h3>
-                <p className={styles.faqA}>{item.a}</p>
+                <h3 className={styles.faqQ}>{tr(`faq.q${idx + 1}`, item.q)}</h3>
+                <p className={styles.faqA}>{tr(`faq.a${idx + 1}`, item.a)}</p>
               </article>
             ))}
           </div>
 
           <div className={styles.contactStrip} data-s="item">
             <div>
-              <h3 className={styles.contactTitle}>Need custom Vendor Risk Assessment assistance?</h3>
+              <h3 className={styles.contactTitle}>
+                {tr('contact.title', 'Need custom Vendor Risk Assessment assistance?')}
+              </h3>
               <p className={styles.leadLight}>
-                Reach our security team at{' '}
+                {tr('contact.leadBefore', 'Reach our security team at')}{' '}
                 <a href={`mailto:${SECURITY_EMAIL}`} className={styles.mailLink}>
                   {SECURITY_EMAIL}
                 </a>{' '}
-                or privacy team at{' '}
+                {tr('contact.leadBetween', 'or privacy team at')}{' '}
                 <a href={`mailto:${PRIVACY_EMAIL}`} className={styles.mailLink}>
                   {PRIVACY_EMAIL}
                 </a>
@@ -719,7 +726,7 @@ const TrustCenter = () => {
               </p>
             </div>
             <Link to={withLng('/contact')} className={styles.btnPrimary} data-s="magnet" data-hv="primary">
-              Contact Security & Legal
+              {tr('contact.btn', 'Contact Security & Legal')}
             </Link>
           </div>
         </div>

@@ -293,7 +293,7 @@ const Subprocessors = () => {
               <p className={styles.copySmall} data-sub="r">
                 {tr(
                   'optional.text',
-                  'Feature-specific subprocessors will be listed here only after the relevant production integration, data flow, and contractual processing role have been verified. No optional AI provider is currently included in this registry.'
+                  'Feature-specific subprocessors activate only when a Workspace Admin explicitly opts in to the corresponding capability—such as zero-retention Nexgn AI summarization and template drafting.'
                 )}
               </p>
             </header>

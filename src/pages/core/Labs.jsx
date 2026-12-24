@@ -321,7 +321,7 @@ const Labs = () => {
 
   const experiments = useMemo(() => EXPERIMENTS, []);
 
-  const seoTitle = tr('seo.title', 'Nexgn Labs | Experimental AI & Next-Gen Agreement Workflows');
+  const seoTitle = tr('seo.title', 'Nexgn Labs — Experimental AI Workflows | Nexgn');
   const seoDescription = tr(
     'seo.description',
     'Explore Nexgn Labs experiments in zero-retention Document Chat (RAG AI), AI Clause Negotiator, WhatsApp Signing Links, and Smart PII Redaction Shield.'
@@ -351,7 +351,7 @@ const Labs = () => {
         itemListElement: experiments.map((exp, idx) => ({
           '@type': 'ListItem',
           position: idx + 1,
-          name: `${exp.title} (${exp.stage})`,
+          name: `${tr(`experiments.${exp.id}.title`, exp.title)} (${tr(`experiments.${exp.id}.stage`, exp.stage)})`,
           url: `${pageUrl}#${exp.id}`,
         })),
       },
@@ -447,11 +447,13 @@ const Labs = () => {
                   data-lab="card"
                 >
                   <div className={styles.cardTop}>
-                    <span className={styles.categoryPill}>{exp.category}</span>
+                    <span className={styles.categoryPill}>
+                      {tr(`experiments.${exp.id}.category`, exp.category)}
+                    </span>
                     <span
                       className={`${styles.stageBadge} ${styles[`stage_${exp.stageTone}`]}`}
                     >
-                      {exp.stage}
+                      {tr(`experiments.${exp.id}.stage`, exp.stage)}
                     </span>
                   </div>
 
@@ -460,20 +462,24 @@ const Labs = () => {
                   </div>
 
                   <div className={styles.cardContent}>
-                    <h2 className={styles.cardTitle}>{exp.title}</h2>
-                    <p className={styles.cardDesc}>{exp.description}</p>
+                    <h2 className={styles.cardTitle}>
+                      {tr(`experiments.${exp.id}.title`, exp.title)}
+                    </h2>
+                    <p className={styles.cardDesc}>
+                      {tr(`experiments.${exp.id}.desc`, exp.description)}
+                    </p>
                   </div>
 
                   <div className={styles.privacyRow}>
                     <FiLock className={styles.lockIcon} aria-hidden="true" />
-                    <span>{exp.privacyNote}</span>
+                    <span>{tr(`experiments.${exp.id}.privacy`, exp.privacyNote)}</span>
                   </div>
 
                   <div className={styles.cardActions}>
                     <button
                       type="button"
                       className={styles.requestBtn}
-                      onClick={() => scrollToBoard(exp.title)}
+                      onClick={() => scrollToBoard(tr(`experiments.${exp.id}.title`, exp.title))}
                     >
                       {tr('card.requestAccess', 'Request early access')}
                     </button>
@@ -507,20 +513,20 @@ const Labs = () => {
           </h2>
 
           <div className={styles.stepsGrid}>
-            {HOW_STEPS.map((item) => (
+            {HOW_STEPS.map((item, idx) => (
               <div key={item.step} className={styles.stepCard}>
-                <span className={styles.stepLabel}>{item.step}</span>
-                <h3 className={styles.stepTitle}>{item.title}</h3>
+                <span className={styles.stepLabel}>{tr(`how.steps.s${idx + 1}.step`, item.step)}</span>
+                <h3 className={styles.stepTitle}>{tr(`how.steps.s${idx + 1}.title`, item.title)}</h3>
                 <p className={styles.stepDesc}>
                   {item.desc ? (
-                    item.desc
+                    tr(`how.steps.s${idx + 1}.desc`, item.desc)
                   ) : (
                     <>
-                      {item.descBefore}
+                      {tr(`how.steps.s${idx + 1}.descBefore`, item.descBefore)}
                       <Link to={withLng(item.descLink)} className={styles.inlineLink}>
                         /changelog
                       </Link>
-                      {item.descAfter}
+                      {tr(`how.steps.s${idx + 1}.descAfter`, item.descAfter)}
                     </>
                   )}
                 </p>

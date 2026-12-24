@@ -33,7 +33,7 @@
     "news": {
       "title": "Nexgn en los medios",
       "heading": "Para saber más sobre Nexgn en los medios o notas de prensa",
-      "text": "Escríbenos a hello@nexgn.cloud",
+      "text": "Escríbanos a help@nexgn.cloud",
       "cta": "Contactar"
     },
     "team": {
@@ -141,9 +141,9 @@
         },
         "sections": {
           "it-act-section-65b": {
-            "tocLabel": "Admisibilidad bajo la IT Act 2000 y la Sección 65B",
-            "heading": "Admisibilidad bajo la IT Act 2000 y la Sección 65B",
-            "p1": "Conforme a las Secciones 5 y 10A de la Ley de Tecnologías de la Información de la India (Information Technology Act, 2000), los contratos formalizados electrónicamente gozan de pleno reconocimiento legal. Para cumplir con la Sección 65B de la Ley de Pruebas de la India, Nexgn registra automáticamente marcas de tiempo UTC inmutables, direcciones IPv4/IPv6 y cadenas User-Agent del navegador dentro de cada certificado de auditoría."
+            "tocLabel": "IT Act 2000 y Admisibilidad BSA 2023 Art. 63",
+            "heading": "IT Act 2000 y Bharatiya Sakshya Adhiniyam Art. 63",
+            "p1": "Bajo las secciones 5 y 10A de la IT Act 2000 de India, los contratos electrónicos gozan de plena validez legal. Para cumplir con el Artículo 63 del Bharatiya Sakshya Adhiniyam (BSA), 2023 (que reemplaza la Sección 65B anterior), Nexgn registra automáticamente marcas UTC inmutables, direcciones IPv4/IPv6 y User-Agent en cada Certificado SHA-256."
           },
           "esign-ueta-eidas": {
             "tocLabel": "Alineación con US ESIGN, UETA y EU eIDAS",
@@ -455,7 +455,8 @@
   "about": {
     "seo": {
       "title": "Sobre Nosotros | Infraestructura de Acuerdos",
-      "description": "Plataforma unificada creada por el equipo de ingeniería de NoCapCode en India y EE. UU.: firmas digitales seguras, flujos automáticos y bajo impacto."
+      "description": "Plataforma unificada creada por el equipo de ingeniería de NoCapCode en India y EE. UU.: firmas digitales seguras, flujos automáticos y bajo impacto.",
+      "keywords": "acerca de Nexgn, NoCapCode Inc, plataforma de acuerdos moderna, firma electrónica global India EE. UU. Reino Unido Corea Brasil Israel"
     },
     "values": {
       "eng": {
@@ -574,7 +575,8 @@
   "home": {
     "seo": {
       "title": "Firma Electrónica Gratis: Global | Nexgn",
-      "description": "Crea, firma y automatiza contratos legales desde cualquier dispositivo. Cumple con IT Act, ESIGN, UETA y eIDAS con cifrado AES-256. Empieza gratis."
+      "description": "Crea, firma y automatiza contratos legales desde cualquier dispositivo. Cumple con IT Act, ESIGN, UETA y eIDAS con cifrado AES-256. Empieza gratis.",
+      "keywords": "software firma electrónica gratis, plataforma firma digital, ESIGN UETA, eIDAS, India IT Act BSA, Brasil Ley 14.063, Google Drive BYOS"
     },
     "hero": {
       "line1a": "Crea.",
@@ -748,6 +750,26 @@
       "text": "Empieza a firmar documentos de forma más sencilla. Únete a las empresas modernas que envían y firman documentos de forma segura con Nexgn.",
       "primary": "Crea tu cuenta gratuita",
       "secondary": "Iniciar sesión"
+    },
+    "faq": {
+      "eyebrow": "Respuestas Claras",
+      "title": "Preguntas frecuentes antes de cambiar.",
+      "q1": {
+        "q": "¿Qué es Nexgn y en qué se diferencia de plataformas heredadas?",
+        "a": "Nexgn es una plataforma global de firma electrónica desarrollada por NoCapCode Inc. En lugar de impuestos por sobre ni bloqueo en nubes privadas, combina tarifas fijas ($0, $9 o $19/mes para 15 usuarios y sobres ilimitados) con Google Drive BYOS y sellado SHA-256."
+      },
+      "q2": {
+        "q": "¿Dónde son legalmente vinculantes las firmas de Nexgn?",
+        "a": "Los acuerdos de Nexgn cumplen con estándares legales en India (IT Act 2000 y BSA 2023 Art. 63), EE. UU. (ESIGN y UETA), Reino Unido y UE (eIDAS), Corea del Sur (Electronic Signature Act), Brasil (Ley 14.063/2020 Simple/Avanzada), Israel (Ley 5761-2001) y UNCITRAL."
+      },
+      "q3": {
+        "q": "¿Los firmantes necesitan una cuenta o licencia de Nexgn para firmar?",
+        "a": "No. Los destinatarios revisan el documento y registran su consentimiento electrónico directamente en cualquier navegador móvil o de escritorio sin crear cuenta ni pagar."
+      },
+      "q4": {
+        "q": "¿Cómo protegen la privacidad Google Drive BYOS y Nexgn AI?",
+        "a": "Con Bring Your Own Storage (BYOS), los PDF finales y Certificados SHA-256 se sincronizan directamente con su Google Drive. Las funciones opcionales de Nexgn AI operan de forma efímera sin entrenar modelos base."
+      }
     }
   },
   "notfound": {
@@ -759,7 +781,8 @@
   "pricing": {
     "seo": {
       "title": "Precios — Planes Fijos ($0, $9 y $19/mes)",
-      "description": "Tarifas claras sin cobros por sobre: $0 Gratis (19/mes), $9 Starter y $19/mes Business con 15 puestos y sobres ilimitados. Cancela cuando quieras."
+      "description": "Tarifas claras sin cobros por sobre: $0 Gratis (19/mes), $9 Starter y $19/mes Business con 15 puestos y sobres ilimitados. Cancela cuando quieras.",
+      "keywords": "precios Nexgn, plan gratis firma electrónica, plan $9 $19 ilimitado, facturación INR GST, sin cobros por sobre extra"
     },
     "banner": {
       "title": "Detalles de precios"
@@ -808,7 +831,7 @@
         "legacy": "Con la plataforma tradicional “D”",
         "nexgn": "Con Nexgn",
         "estimated": "Tu ahorro anual estimado",
-        "disclaimer": "* Basado en las tarifas estándar por exceso de sobres de proveedores tradicionales.",
+        "disclaimer": "* Compara las tarifas fijas publicadas de Nexgn frente a planes SaaS tradicionales de $25–$45/usuario más cargos por exceso.",
         "cta": "Empieza a ahorrar ahora"
       }
     },
@@ -816,10 +839,14 @@
       "title": "Preguntas frecuentes principales",
       "q1": "¿Mis firmantes necesitan una cuenta de Nexgn para firmar?",
       "a1": "No. Los firmantes reciben un enlace seguro y cifrado por correo electrónico y pueden firmar desde cualquier dispositivo sin crear una cuenta ni pagar un centavo.",
-      "q2": "¿Qué pasa si alcanzo mi límite de sobres en el plan Inicial?",
-      "a2": "Nunca bloqueamos una operación comercial activa a mitad de camino. Recibirás un aviso antes de alcanzar tu límite y podrás cambiar al plan Empresas en cualquier momento para disfrutar de sobres ilimitados.",
-      "q3": "¿Las firmas de Nexgn son legalmente vinculantes?",
-      "a3": "Sí. Cada acuerdo firmado en Nexgn genera un registro criptográfico de auditoría SHA-256 que cumple con la IT Act 2000 de la India, ESIGN Act y UETA de EE. UU., y eIDAS de la UE."
+      "q2": "¿Qué ocurre si alcanzo mi límite mensual en Free o Starter?",
+      "a2": "Nunca bloqueamos una operación en curso ni cobramos excesos sorpresa por sobre. Los nuevos envíos salientes se pausan hasta el reinicio del ciclo o hasta actualizar al instante al plan Business ilimitado.",
+      "q3": "¿Las firmas electrónicas de Nexgn son vinculantes en todo el mundo?",
+      "a3": "Sí. Cada contrato firmado adjunta un Certificado de Auditoría SHA-256 conforme con India (IT Act 2000 y BSA 2023 Art. 63), EE. UU. (ESIGN y UETA), UE/Reino Unido (eIDAS), Corea del Sur, Brasil (Ley 14.063), Israel (Ley 5761-2001) y UNCITRAL.",
+      "q4": "¿Admiten facturación en INR con facturas GST además de USD?",
+      "a4": "Sí. Puede alternar entre INR (₹0 Free, ₹900/mes Starter, ₹1,900/mes Business vía Razorpay con facturas fiscales CGST/SGST o IGST) y USD ($0, $9, $19/mes), ahorrando un 20 % con facturación anual.",
+      "q5": "¿Dónde se guardan mis documentos firmados: en Nexgn o en mi Google Drive?",
+      "a5": "Con Bring Your Own Storage (BYOS), los PDF firmados y Certificados de Auditoría se sincronizan automáticamente en su Google Drive para conservar la propiedad total sin bloqueo del proveedor."
     },
     "free": {
       "name": "Gratis",
@@ -881,7 +908,8 @@
   "helpCenter": {
     "seo": {
       "title": "Centro de Ayuda: Guías, API y Preguntas",
-      "description": "Guías sobre preparación documental, firma sin cuenta, validez IT Act/ESIGN/eIDAS, webhooks REST, resúmenes con IA y almacenamiento Google Drive BYOS."
+      "description": "Guías sobre preparación documental, firma sin cuenta, validez IT Act/ESIGN/eIDAS, webhooks REST, resúmenes con IA y almacenamiento Google Drive BYOS.",
+      "keywords": "centro de ayuda Nexgn, preguntas frecuentes firma electrónica, documentación API REST, Google Drive BYOS"
     },
     "hero": {
       "title": "Centro de ayuda de Nexgn",
@@ -1041,11 +1069,11 @@
       },
       "ab-f1": {
         "q": "¿Cuáles son los límites de sobres en los planes Free y Starter?",
-        "a": "El plan Free permite hasta 19 sobres al mes. El plan Starter (₹900/mes facturado anualmente) permite hasta 49 sobres al mes."
+        "a": "El plan Free ($0/₹0) incluye hasta 19 sobres al mes. El plan Starter ($9 o ₹900/mes con facturación mensual; 20 % de descuento anual) permite hasta 49 sobres al mes."
       },
       "ab-f2": {
         "q": "¿Qué ocurre cuando alcanzo mi límite mensual de sobres?",
-        "a": "Te notificaremos cuando alcances el 80 % de tu capacidad. Una vez alcanzado el límite, se bloqueará temporalmente el envío de nuevas solicitudes hasta que tu ciclo de facturación se restablezca el día 1 del mes, o puedes actualizar al instante al plan Business para obtener sobres ilimitados."
+        "a": "Le avisamos al alcanzar el 80 % de su capacidad y nunca cobramos tarifas por exceso ni bloqueamos acuerdos ya iniciados. Al alcanzar el límite en Free (19) o Starter (49), los nuevos envíos se pausan hasta el día 1 del ciclo o hasta actualizar a Business ilimitado."
       },
       "ab-f3": {
         "q": "¿Cómo actualizo, cambio a un plan inferior o cancelo mi suscripción?",
@@ -1200,6 +1228,13 @@
           "navLabel": "2. Prevención de spam y abusos",
           "title": "2. Spam en solicitudes de firma",
           "content": "Nexgn depende de una elevada reputación de entregabilidad de correo electrónico. No podrá utilizar la plataforma para enviar solicitudes de firma no solicitadas (spam) ni para acosar a personas. Las cuentas que realicen envíos masivos a destinatarios sin su consentimiento serán canceladas de inmediato sin derecho a reembolso."
+        },
+        "enforcement": {
+          "navLabel": "3. Cumplimiento y Reporte de Seguridad",
+          "title": "3. Protecciones Automatizadas, Abuso de API y Apelaciones",
+          "content": "Para proteger los espacios de trabajo, la entregabilidad del correo y la integridad de auditoría, Nexgn aplica controles técnicos en el tráfico web y REST API v2:",
+          "b1": "Los límites de velocidad automáticos y controles antispam detienen envíos abusivos, dominios suplantados o ataques de credenciales sin afectar a cuentas legítimas.",
+          "b2": "Los investigadores autorizados bajo nuestra política de divulgación responsable están exentos. Reporte abusos a help@nexgn.cloud o vulnerabilidades a security@nexgn.cloud."
         }
       },
       "hero": {
@@ -1327,19 +1362,21 @@
     },
     "dpa": {
       "seo": {
-        "title": "Anexo de Tratamiento de Datos (GDPR y DPDP)",
-        "description": "Descarga el Anexo de Tratamiento de Datos prefirmado con garantías de seguridad, plazos de brechas y transferencias bajo GDPR y ley DPDP."
+        "title": "Anexo de Procesamiento de Datos (DPA) | Nexgn",
+        "description": "Descargue el DPA prefirmado de Nexgn para GDPR, UK GDPR, India DPDP Act, Brasil LGPD, Corea PIPA, CCPA y derechos de control BYOS."
       },
       "hero": {
         "eyebrow": "CENTRO LEGAL",
         "title": "Anexo de Tratamiento de Datos\n(DPA)"
       },
       "content": {
-        "headline": "Clientes empresariales de la UE y la India.",
-        "p1": "Para clientes sujetos al Reglamento General de Protección de Datos (GDPR), al UK GDPR o a la Ley de Protección de Datos Personales Digitales de la India (Digital Personal Data Protection Act / DPDP Act), Nexgn ofrece un Anexo de Tratamiento de Datos integral. Este documento detalla nuestros compromisos en materia de seguridad de datos, plazos de notificación de brechas y nuestra base jurídica para transferencias internacionales de datos.",
+        "headline": "Clientes Empresariales Globales, UE, Reino Unido e India.",
+        "p1": "Para organizaciones sujetas al GDPR de la UE, UK GDPR, India DPDP Act, PIPA de Corea del Sur, LGPD de Brasil, CCPA/CPRA de California o Ley de Privacidad de Israel, Nexgn ofrece un DPA prefirmado con salvaguardas técnicas, notificación de brechas y transferencias internacionales.",
         "button": "Descargar DPA prefirmado de Nexgn (PDF)",
         "noteLabel": "Nota:",
-        "noteText": "Descargue el PDF, contrafírmelo a través de Nexgn y consérvelo para sus registros de cumplimiento."
+        "noteText": "Descargue el PDF, contrafírmelo a través de Nexgn y consérvelo para sus registros de cumplimiento.",
+        "p2": "Bajo este DPA, su organización conserva el rol de Responsable del Tratamiento con propiedad directa en Google Drive BYOS, mientras NoCapCode Inc. (Nexgn) actúa como Encargado sujeto a cifrado AES-256-GCM, transporte TLS 1.3, cero entrenamiento de IA y preaviso de 30 días para nuevos subencargados.",
+        "p3": "Para transferencias internacionales desde el EEE, Reino Unido o Suiza, el Anexo incorpora Cláusulas Contractuales Tipo (SCC) de la UE y el Anexo Internacional del Reino Unido junto con cumplimiento DPDP, SLA de notificación de brechas en 72 horas, borrado verificable y contacto DPO directo en privacy@nexgn.cloud."
       }
     },
     "privacy": {
@@ -1398,8 +1435,8 @@
     },
     "refunds": {
       "seo": {
-        "title": "Política de Reembolsos, Prorrateo y Bajas",
-        "description": "Condiciones transparentes sobre cancelación mensual o anual, prorrateo de facturación, reintentos de cobro y solicitudes de reembolso elegibles."
+        "title": "Política de Reembolsos y Cancelación | Nexgn",
+        "description": "Consulte los ciclos de facturación Razorpay/USD, 20 % de ahorro anual, cero cargos por exceso y cancelación de espacio en Nexgn."
       },
       "hero": {
         "eyebrow": "CENTRO LEGAL",
@@ -1410,26 +1447,31 @@
       },
       "policy": {
         "billing": {
-          "navLabel": "1. Facturación de suscripciones (Razorpay)",
-          "title": "1. Ciclos de facturación",
-          "content": "Las suscripciones de Nexgn se facturan por adelantado de forma mensual o anual a través de Razorpay. Al actualizar a un plan de pago, autoriza a Nexgn a efectuar el cargo automático en su método de pago al inicio de cada ciclo de facturación."
+          "navLabel": "1. Facturación (Razorpay y Tarjetas)",
+          "title": "1. Ciclos de Facturación y Facturas Fiscales",
+          "content": "Las suscripciones de Nexgn se cobran por adelantado mensual o anualmente (20 % de descuento anual) en INR mediante Razorpay (con facturas fiscales CGST/SGST o IGST si se aporta GSTIN) o en USD con tarjeta. Al actualizar a Starter o Business autoriza la renovación hasta la cancelación."
         },
         "cancellation": {
-          "navLabel": "2. Cancelaciones y prorrateo",
-          "title": "2. Cancelación de su espacio de trabajo",
-          "content": "Puede cancelar su suscripción en cualquier momento desde la Configuración del espacio de trabajo. Tras la cancelación, su espacio de trabajo conservará sus funciones de pago hasta el final de su ciclo de facturación vigente. Nexgn no ofrece reembolsos prorrateados por meses parciales de servicio."
+          "navLabel": "2. Cancelaciones y Acceso",
+          "title": "2. Cancelación de su Espacio de Trabajo",
+          "content": "Puede cancelar su suscripción en cualquier momento desde Configuración de Facturación sin penalizaciones ni permanencia. Su espacio conservará funciones y acceso API hasta el final del período pagado y pasará luego al plan Free mientras los contratos en Google Drive (BYOS) siguen siendo suyos."
         },
         "overage": {
-          "navLabel": "3. Límites de sobres y exceso de uso",
-          "title": "3. Límites del plan y exceso de uso",
-          "content": "Si utiliza el plan Free (19 sobres) o Starter (49 sobres), se bloqueará el envío de nuevas solicitudes una vez alcanzado su límite. Los límites se restablecen el primer día de su ciclo de facturación. Los sobres no utilizados no se acumulan para el mes siguiente. Para eliminar los límites de inmediato, debe actualizar al plan Business/Enterprises."
+          "navLabel": "3. Límites sin Excesos Sorpresa",
+          "title": "3. Límites y Seguridad de Acuerdos en Curso",
+          "content": "Nexgn cobra $0 en recargos por exceso de sobres. Si alcanza su límite mensual en Free (19) o Starter (49), los enlaces de firma activos continúan sin interrupción y solo se pausan nuevos envíos salientes hasta el día 1 del ciclo o el cambio a Business ilimitado."
+        },
+        "exceptions": {
+          "navLabel": "4. Cargos Duplicados y Disputas",
+          "title": "4. Correcciones Excepcionales de Facturación",
+          "content": "Aunque Nexgn no ofrece reembolsos prorrateados tras cancelaciones voluntarias, los cargos duplicados o errores técnicos verificados se reembolsan íntegramente. Escriba a gateway@nexgn.cloud o help@nexgn.cloud con su referencia de factura en un plazo de 14 días."
         }
       }
     },
     "terms": {
       "seo": {
-        "title": "Términos de Servicio y Modelo BYOS | Legal",
-        "description": "Consulta los Términos de Servicio sobre aceptación de uso, responsabilidades del modelo Bring Your Own Storage, límites de API y responsabilidad."
+        "title": "Términos de Servicio y Modelo BYOS | Nexgn",
+        "description": "Revise los Términos de Servicio sobre modelo BYOS en Google Drive, límites API v2, exclusiones legales globales y avisos de NoCapCode Inc."
       },
       "section": {
         "acceptance": {
@@ -1442,7 +1484,10 @@
           "navLabel": "3. Uso de la API y limitación de frecuencia"
         },
         "liability": {
-          "navLabel": "4. Limitación de responsabilidad y aviso legal"
+          "navLabel": "4. Limitación de Responsabilidad y Exclusiones Legales"
+        },
+        "contact": {
+          "navLabel": "5. Operador y Notificaciones Legales"
         }
       },
       "acceptance": {
@@ -1459,11 +1504,11 @@
       },
       "api": {
         "title": "3. Uso de la API y limitación de frecuencia",
-        "desc": "Para los usuarios de los planes Business o Enterprise que utilicen la API de Nexgn: acepta acceder a la API únicamente conforme a la documentación. Nexgn se reserva el derecho de aplicar límites de frecuencia (p. ej., solicitudes máximas por minuto) para garantizar la estabilidad de la plataforma. Intentar eludir los límites de frecuencia o realizar ingeniería inversa de la API puede dar lugar a la suspensión inmediata de la cuenta."
+        "desc": "Para usuarios de Sandbox, Business o Enterprise con la API REST v2 de Nexgn: acepta respetar los límites publicados en OpenAPI 3.1 (60 req/min en Sandbox gratuito, 300 req/min en Business y cuotas Enterprise) con claves Bearer nxg_test_ o nxg_live_. Evadir cuotas o abusar de webhooks conlleva la revocación inmediata."
       },
       "liability": {
-        "title": "4. Limitación de responsabilidad y aviso legal",
-        "desc": "Nexgn proporciona software para facilitar firmas electrónicas. No prestamos asesoramiento jurídico. Es responsabilidad exclusiva del Usuario asegurarse de que las firmas electrónicas sean legalmente válidas para su jurisdicción específica y tipo de documento (p. ej., determinadas jurisdicciones no admiten firmas electrónicas para testamentos o transmisiones de propiedad). Nexgn declina toda responsabilidad respecto a la exigibilidad de los contratos ejecutados a través de la plataforma."
+        "title": "4. Limitación de Responsabilidad y Exclusiones Legales",
+        "desc": "Nexgn provee software y herramientas criptográficas de auditoría para firmas electrónicas; no brinda asesoramiento legal. El Usuario debe verificar si la firma electrónica cubre exclusiones locales como testamentos, títulos negociables o escrituras inmobiliarias que exijan firma cualificada QES de la UE, certificado ICP-Brasil o Aadhaar eSign en India."
       },
       "hero": {
         "eyebrow": "CENTRO LEGAL",
@@ -1471,6 +1516,10 @@
       },
       "nav": {
         "header": "EN ESTA PÁGINA"
+      },
+      "contact": {
+        "title": "5. Operador y Notificaciones Legales",
+        "desc": "La plataforma Nexgn es operada por NoCapCode Inc. (Jaipur, Rajasthan, India y Santa Fe, NM, EE. UU.). Para avisos legales, privacidad o seguridad, escriba a privacy@nexgn.cloud, security@nexgn.cloud o help@nexgn.cloud."
       }
     }
   },
@@ -1494,7 +1543,16 @@
         "disclaimer": {
           "title": "Aviso legal",
           "text": "Nexgn AI es un asistente, no un abogado. Revisa siempre los documentos originales."
-        }
+        },
+        "briefing": {
+          "summary": "AI Agreement Summary extrae hitos de pago, preavisos de rescisión y cláusulas críticas de contratos extensos antes de firmar—operando de forma opcional sin retención ni entrenamiento de modelos."
+        },
+        "faq": {
+          "q1": "¿AI Agreement Summary entrena modelos con mis contratos?",
+          "a1": "No. El texto solo se procesa si el Administrador lo habilita en entornos sin retención y jamás entrena modelos fundacionales."
+        },
+        "seoTitle": "Resumen Contractual con IA y Revisión | Nexgn",
+        "seoDescription": "Convierta contratos PDF extensos en resúmenes claros de pagos, renovaciones y riesgos legales sin entrenamiento de modelos IA."
       },
       "builder": {
         "navLabel": "Generador de plantillas con AI",
@@ -1511,7 +1569,21 @@
         "loop": {
           "title": "Supervisión humana",
           "desc": "Nada se envía sin tu revisión previa. La AI genera el HTML, pero el administrador mantiene el control total de edición mediante nuestro editor de texto enriquecido antes del envío."
-        }
+        },
+        "briefing": {
+          "summary": "AI Template Builder transforma instrucciones claras —jurisdicción, partes y términos— en borradores HTML estructurados listos para revisión legal dentro del editor de Nexgn."
+        },
+        "spec": {
+          "review": "Flujo de Aprobación",
+          "plan": "Disponibilidad",
+          "privacy": "Privacidad Global"
+        },
+        "faq": {
+          "q1": "¿Se pueden editar los borradores de IA antes de enviarlos?",
+          "a1": "Sí. Cada borrador se abre directamente en su editor para que su equipo revise, ajuste y apruebe cada cláusula primero."
+        },
+        "seoTitle": "Generador de Plantillas de Contratos IA | Nexgn",
+        "seoDescription": "Genere plantillas estructuradas de NDA, consultoría, RRHH y servicios desde lenguaje natural y envíe directo a firma electrónica."
       },
       "hero": {
         "eyebrow": "PRODUCTO",
@@ -1520,6 +1592,11 @@
       },
       "nav": {
         "header": "CATEGORÍAS"
+      },
+      "spec": {
+        "training": "Entrenamiento IA",
+        "retention": "Retención de Prompts",
+        "control": "Control de Admin"
       }
     },
     "core": {
@@ -1553,7 +1630,16 @@
           "viewed": "Visto",
           "signed": "Firmado",
           "completed": "Completado"
-        }
+        },
+        "briefing": {
+          "summary": "Nexgn eSignature permite solicitar, rastrear y completar firmas electrónicas legalmente vinculantes desde cualquier navegador móvil o de escritorio sin que el destinatario cree cuenta ni descargue apps."
+        },
+        "faq": {
+          "q1": "¿Los destinatarios deben registrarse para firmar en Nexgn?",
+          "a1": "No. Solo abren su enlace único, aceptan el consentimiento electrónico y firman dibujando, escribiendo o subiendo su trazo."
+        },
+        "seoTitle": "Firma Electrónica Online Legal y Segura | Nexgn",
+        "seoDescription": "Firme acuerdos electrónicamente conforme a ESIGN, eIDAS, India IT Act, Corea del Sur, Brasil e Israel con sello criptográfico SHA-256."
       },
       "editor": {
         "navLabel": "Editor de documentos",
@@ -1573,7 +1659,17 @@
           "title": "Precisión milimétrica",
           "lead": "Lo que colocas en el editor es exactamente lo que ve el firmante.",
           "desc": "Cada coordenada de campo queda anclada a la geometría de la página del PDF para que las firmas, sellos y entradas de texto se muestren en la posición exacta en monitores 4K, portátiles y pantallas móviles."
-        }
+        },
+        "briefing": {
+          "summary": "El Editor de Documentos convierte archivos PDF en acuerdos interactivos con coordenadas normalizadas (0.0–1.0 xPct/yPct) para alinear campos con exactitud en pantallas 4K y móviles."
+        },
+        "spec": {
+          "coords": "Modelo de Coordenadas",
+          "fields": "Campos Admitidos",
+          "multiPdf": "Fusión Multi-PDF"
+        },
+        "seoTitle": "Editor Interactivo de PDF y Campos | Nexgn",
+        "seoDescription": "Prepare contratos PDF interactivos con firmas, fechas, iniciales, casillas y roles múltiples con coordenadas de alta precisión."
       },
       "templates": {
         "navLabel": "Plantillas",
@@ -1592,7 +1688,18 @@
           "b1": "NDA y confidencialidad",
           "b2": "Cartas de oferta",
           "b3": "Acuerdos con proveedores"
-        }
+        },
+        "briefing": {
+          "summary": "Las Plantillas Reutilizables guardan posiciones, roles de firma y variables una sola vez para emitir contratos recurrentes en segundos desde el panel o vía REST API v2."
+        },
+        "spec": {
+          "availability": "Planes Incluidos",
+          "links": "Enlaces Públicos",
+          "linksVal": "Incluido en Business",
+          "api": "Creación por API"
+        },
+        "seoTitle": "Plantillas de Contratos Reutilizables | Nexgn",
+        "seoDescription": "Estandarice NDA, MSA, cartas de oferta y contratos comerciales con plantillas reutilizables, roles predefinidos y duplicación rápida."
       },
       "workflows": {
         "navLabel": "Flujos de trabajo y programador de acuerdos",
@@ -1605,7 +1712,18 @@
         "reminders": {
           "title": "Recordatorios inteligentes",
           "desc": "Elimina los seguimientos manuales con intervalos de recordatorio automatizados y plazos de vencimiento configurables que notifican a los firmantes pendientes hasta completar el acuerdo."
-        }
+        },
+        "briefing": {
+          "summary": "Los Flujos de Acuerdos automatizan turnos secuenciales, observadores en CC, envíos programados en UTC y recordatorios periódicos sin generar recargos por exceso de sobres."
+        },
+        "spec": {
+          "routing": "Modos de Envío",
+          "reminders": "Seguimiento",
+          "remindersVal": "Recordatorios y Caducidad Automáticos",
+          "events": "Eventos en Vivo"
+        },
+        "seoTitle": "Flujos de Acuerdos, Rutas y Programador | Nexgn",
+        "seoDescription": "Automatice envíos secuenciales multifirmante, programación horaria UTC, recordatorios automáticos y caducidad en Nexgn."
       },
       "hero": {
         "eyebrow": "PRODUCTOS",
@@ -1614,6 +1732,18 @@
       },
       "nav": {
         "header": "EN ESTA PÁGINA"
+      },
+      "briefing": {
+        "summary": "Los Productos Core de Nexgn combinan firma electrónica en navegador, preparación PDF con coordenadas normalizadas, plantillas reutilizables y enrutamiento secuencial sin exigir cuentas a los firmantes.",
+        "s1Label": "Plan Inicial",
+        "s2Label": "Business Ilimitado",
+        "s3Label": "Sello Forense"
+      },
+      "spec": {
+        "signerAcct": "Cuenta del Firmante",
+        "notRequired": "No Requerida ($0 Gratis)",
+        "seal": "Sellado Forense",
+        "jurisdictions": "Jurisdicciones"
       }
     },
     "trustEvidence": {
@@ -1639,7 +1769,17 @@
           "us": "ESIGN (EE. UU.)",
           "eu": "eIDAS (UE)",
           "in": "IT Act 2000 (India)"
-        }
+        },
+        "briefing": {
+          "summary": "Cada acuerdo completado adjunta un Certificado de Auditoría forense con marcas UTC al milisegundo, red IPv4/IPv6, User-Agent del navegador, consentimiento explícito y hash criptográfico SHA-256."
+        },
+        "spec": {
+          "hash": "Algoritmo de Integridad",
+          "events": "Eventos Auditados",
+          "plans": "Cobertura de Planes"
+        },
+        "seoTitle": "Registro de Auditoría SHA-256 Inmutable | Nexgn",
+        "seoDescription": "Capture sellos UTC, registros IPv4/IPv6, User-Agent y hashes SHA-256 en certificados de auditoría electrónicos válidos en juicio."
       },
       "identity": {
         "navLabel": "Verificación de identidad del firmante",
@@ -1658,7 +1798,17 @@
           "title": "Compromiso de privacidad",
           "desc": "Nexgn no almacena documentos de identidad oficiales sensibles en texto plano: solo guardamos el token criptográfico de verificación. Obtienes la prueba de que el firmante fue verificado sin conservar una copia de su documento."
         },
-        "subtitle": "Combina 2FA TOTP en el espacio de trabajo, códigos OTP por correo/SMS y permisos por rol para auditorías empresariales."
+        "subtitle": "Combina 2FA TOTP en el espacio de trabajo, códigos OTP por correo/SMS y permisos por rol para auditorías empresariales.",
+        "briefing": {
+          "summary": "La Verificación de Identidad escala según el riesgo contractual: combina enlaces tokenizados únicos con verificación opcional OTP por SMS en Business sin acumular copias innecesarias de documentos."
+        },
+        "spec": {
+          "base": "Verificación Base",
+          "otp": "OTP Reforzado",
+          "storage": "Minimización PII"
+        },
+        "seoTitle": "Verificación de Identidad y OTP | Nexgn",
+        "seoDescription": "Verifique firmantes con enlaces tokenizados, códigos SMS/OTP y controles empresariales alineados con leyes globales de firma digital."
       },
       "hero": {
         "eyebrow": "PRODUCTO",
@@ -1689,7 +1839,17 @@
         "logs": {
           "title": "Registros de actividad",
           "desc": "Los administradores pueden ver exactamente quién inició sesión, quién eliminó un archivo y cuándo. Un registro completo de la actividad de la cuenta permite responder preguntas con rapidez y detectar cualquier evento inesperado."
-        }
+        },
+        "briefing": {
+          "summary": "Team Workspace y RBAC incluye hasta 5 usuarios en Starter o 15 en Business ($19/₹1,900/mes fijos) con permisos granulares de Sub-Admin, 2FA TOTP RFC 6238 y bitácoras de actividad."
+        },
+        "spec": {
+          "seats": "Asientos Incluidos",
+          "rbac": "Permisos RBAC",
+          "security": "Seguridad 2FA"
+        },
+        "seoTitle": "Espacios de Equipo, RBAC y Bitácoras | Nexgn",
+        "seoDescription": "Controle quién consulta contratos, edita plantillas o gestiona facturación con roles RBAC granulares y registros de actividad en Nexgn."
       },
       "storage": {
         "navLabel": "Google Drive y almacenamiento",
@@ -1705,7 +1865,17 @@
         "cost": {
           "title": "Ahorro de costes",
           "desc": "Como Nexgn no te cobra por almacenamiento ilimitado en la nube, nuestros planes de suscripción siguen siendo radicalmente asequibles."
-        }
+        },
+        "briefing": {
+          "summary": "VaultLink Bring Your Own Storage (BYOS) conecta directamente su Google Drive corporativo vía OAuth para depositar cada PDF firmado y Certificado SHA-256 bajo su control exclusivo."
+        },
+        "spec": {
+          "byos": "Conector BYOS",
+          "vault": "Bóveda Dedicada",
+          "retry": "Resiliencia de Sincronía"
+        },
+        "seoTitle": "Almacenamiento Google Drive BYOS | Nexgn",
+        "seoDescription": "Conserve cada contrato firmado en su propio Google Drive con Bring Your Own Storage (BYOS) sin bloqueo ni retención de terceros."
       },
       "hero": {
         "eyebrow": "PRODUCTO",
@@ -1737,7 +1907,17 @@
           "title": "Plan gratuito",
           "desc": "Velocidad y coste cero. Envía tus primeros acuerdos hoy mismo con el plan gratuito.",
           "pill": "19 sobres/mes"
-        }
+        },
+        "briefing": {
+          "summary": "Consultores independientes y freelancers utilizan Nexgn Free ($0/₹0 siempre) para enviar 19 contratos mensuales vinculantes con Certificado SHA-256 y respaldo automático en Google Drive."
+        },
+        "spec": {
+          "cost": "Precio Mensual",
+          "quota": "Volumen Incluido",
+          "storage": "Copia en la Nube"
+        },
+        "seoTitle": "Firma Electrónica Gratis para Freelancers | Nexgn",
+        "seoDescription": "Envíe hasta 19 contratos mensuales gratis en Nexgn: NDA válidos, acuerdos freelance y almacenamiento en Google Drive sin costo."
       },
       "smb": {
         "navLabel": "Pequeñas y medianas empresas (pymes)",
@@ -1749,7 +1929,17 @@
           "w1": "Espacios de trabajo de equipo",
           "w2": "Roles de subadministrador",
           "w3": "Libretas de contactos"
-        }
+        },
+        "briefing": {
+          "summary": "Las PYMES reemplazan PDF dispersos y licencias costosas por plantillas compartidas, 5 a 15 puestos y tarifas planas predecibles en Starter ($9/₹900) o Business ($19/₹1,900)."
+        },
+        "spec": {
+          "starter": "Nivel Starter",
+          "business": "Nivel Business",
+          "features": "Activos Compartidos"
+        },
+        "seoTitle": "Firma Electrónica para PYMES y Equipos | Nexgn",
+        "seoDescription": "Brinde a su PYME plantillas compartidas, 5 a 15 puestos, envíos programados y Google Drive BYOS desde $9/mes (₹900/mes)."
       },
       "enterprise": {
         "navLabel": "Grandes empresas",
@@ -1766,7 +1956,17 @@
           "title": "Plan Business",
           "desc": "Habla con nuestro equipo sobre el plan Business para tu organización.",
           "cta": "Hablar con Ventas"
-        }
+        },
+        "briefing": {
+          "summary": "Organizaciones de alta exigencia operan flujos ilimitados protegidos con 2FA TOTP RFC 6238, RBAC granular, webhooks HMAC-SHA256, DPA prefirmado GDPR/DPDP y opciones SLA a medida."
+        },
+        "spec": {
+          "governance": "Controles de Seguridad",
+          "ai": "Gobernanza de IA",
+          "infra": "Cumplimiento Infra"
+        },
+        "seoTitle": "Gobernanza y Seguridad Enterprise | Nexgn",
+        "seoDescription": "Escale firmas empresariales con sobres ilimitados, 15 asientos, RBAC, webhooks HMAC, almacenamiento propio BYOS y opciones SLA."
       },
       "hero": {
         "eyebrow": "SOLUCIONES",
@@ -1793,7 +1993,17 @@
         "api": {
           "title": "API y adelanto para desarrolladores",
           "desc": "¿Estás creando tu propia aplicación? Integra nuestros flujos de firma directamente en tu SaaS mediante la API de Nexgn."
-        }
+        },
+        "briefing": {
+          "summary": "Las startups SaaS comienzan gratis con 19 sobres mensuales y Sandbox API nxg_test_ sin límite, escalando limpiamente al plan Business ($19/₹1,900/mes por 15 usuarios) con firma embebida en React."
+        },
+        "spec": {
+          "entry": "Plan Free Startup",
+          "api": "Stack Técnico",
+          "billing": "Pagos Globales"
+        },
+        "seoTitle": "Firma Electrónica para Startups SaaS | Nexgn",
+        "seoDescription": "Escale MSA comerciales, SAFEs e integraciones REST API con tarifas planas ($0 / $9 / $19) sin cobros sorpresa por cada sobre."
       },
       "realEstate": {
         "navLabel": "Inmobiliaria y gestión de propiedades",
@@ -1809,7 +2019,17 @@
         "editor": {
           "title": "Muestra del editor de documentos",
           "desc": "Los contratos inmobiliarios tienen decenas de campos de iniciales. Arrastra widgets de firma y fecha a cada página, incluso en un contrato de 40 páginas."
-        }
+        },
+        "briefing": {
+          "summary": "Corredores e inmobiliarias ejecutan contratos de arrendamiento, anexos e inspecciones en secuencia entre inquilino, asesor y propietario directamente desde el móvil en obra o visita."
+        },
+        "spec": {
+          "routing": "Orden Secuencial",
+          "fields": "Contratos Extensos",
+          "storage": "Carpetas por Inmueble"
+        },
+        "seoTitle": "Software de Firma para Inmobiliarias | Nexgn",
+        "seoDescription": "Gestione contratos de alquiler, anexos y corretaje secuencial desde dispositivos móviles con certificado de auditoría SHA-256 al instante."
       },
       "agencies": {
         "navLabel": "Agencias y consultoría",
@@ -1825,7 +2045,17 @@
         "sync": {
           "title": "Sincronización en la nube",
           "desc": "Mantén los contratos de clientes exactamente donde viven sus archivos. Las SOW firmadas llegan directamente a la carpeta de Google Drive de cada cliente."
-        }
+        },
+        "briefing": {
+          "summary": "Consultoras y agencias centralizan MSA, propuestas SOW y NDA de colaboradores bajo un espacio multimarcas en Business con entrega automática en carpetas de clientes en Google Drive."
+        },
+        "spec": {
+          "brand": "Marca Propia",
+          "docs": "Flujos de Agencia",
+          "seats": "Tarifa por Equipo"
+        },
+        "seoTitle": "Firma Electrónica para Agencias | Nexgn",
+        "seoDescription": "Envíe propuestas SOW, igualas y NDA de clientes con marca propia desde un espacio multiasiento sin cargos por sobre extra."
       },
       "hero": {
         "eyebrow": "SOLUCIONES",
@@ -1858,7 +2088,17 @@
           "i3": "Envío masivo a toda una promoción de contratación"
         },
         "painLabel": "PROBLEMA",
-        "fixLabel": "SOLUCIÓN NEXGN"
+        "fixLabel": "SOLUCIÓN NEXGN",
+        "briefing": {
+          "summary": "Los equipos de RRHH estandarizan ofertas laborales, NDA y políticas internas con firma móvil sin registro para candidatos y archivo directo en carpetas de Google Drive."
+        },
+        "spec": {
+          "useCases": "Plantillas Base",
+          "archival": "Sincronía Drive",
+          "seats": "Costo Departamental"
+        },
+        "seoTitle": "Firma Electrónica para Equipos de RRHH | Nexgn",
+        "seoDescription": "Acelere incorporaciones con plantillas de ofertas laborales, NDA y políticas sincronizadas directo en su carpeta de Google Drive."
       },
       "sales": {
         "navLabel": "Ventas",
@@ -1878,7 +2118,17 @@
           "s4": "Completar"
         },
         "painLabel": "PROBLEMA",
-        "fixLabel": "SOLUCIÓN NEXGN"
+        "fixLabel": "SOLUCIÓN NEXGN",
+        "briefing": {
+          "summary": "Los equipos comerciales cierran MSA, órdenes de pedido y renovaciones el mismo día porque los clientes firman desde cualquier móvil sin contraseñas mientras CRM recibe webhooks en tiempo real."
+        },
+        "spec": {
+          "friction": "Fricción del Comprador",
+          "tracking": "Visibilidad del Ciclo",
+          "overages": "Cierre de Trimestre"
+        },
+        "seoTitle": "Firma Electrónica para Ventas y Cierres | Nexgn",
+        "seoDescription": "Envíe cotizaciones, MSA y órdenes comerciales móviles en segundos con alertas instantáneas de lectura y recordatorios automáticos."
       },
       "legal": {
         "navLabel": "Legal",
@@ -1895,7 +2145,17 @@
         "compliance": {
           "title": "Cumplimiento",
           "desc": "Diseñado para cumplir con las leyes de firma electrónica donde haces negocios."
-        }
+        },
+        "briefing": {
+          "summary": "Legal y Cumplimiento obtienen sellos SHA-256 a prueba de alteraciones, registro explícito de consentimiento, DPA prefirmado GDPR/DPDP y control granular RBAC sin contratos CLM de seis cifras."
+        },
+        "spec": {
+          "evidence": "Prueba Forense",
+          "privacy": "Gobernanza de Datos",
+          "laws": "Marcos Legales"
+        },
+        "seoTitle": "Firma Digital Defendible para Legal Ops | Nexgn",
+        "seoDescription": "Equipe a equipos legales con PDF sellados con SHA-256, auditoría a prueba de manipulaciones, roles RBAC y validez jurídica global."
       },
       "hero": {
         "eyebrow": "SOLUCIONES",
@@ -2137,8 +2397,8 @@
   },
   "security": {
     "seo": {
-      "title": "Seguridad Empresarial: AES-256 y Confianza Cero",
-      "description": "Protección empresarial con cifrado AES-256-GCM, TLS 1.3, 2FA TOTP, hash SHA-256 a prueba de cambios y aislamiento en Google Drive BYOS."
+      "title": "Arquitectura de Seguridad — AES-256-GCM | Nexgn",
+      "description": "Explore la seguridad de Nexgn: cifrado TLS 1.3 en tránsito, AES-256-GCM en reposo, certificados de auditoría SHA-256, RBAC y BYOS en Google Drive."
     },
     "hero": {
       "eyebrow": "Centro de Confianza de Nexgn",
@@ -2170,7 +2430,7 @@
       "eyebrow": "Pilares fundamentales de seguridad",
       "encryption": {
         "title": "Cifrado en tránsito y en reposo",
-        "text": "Todas las comunicaciones entre la plataforma Nexgn, los firmantes y sus proveedores de almacenamiento están cifradas en tránsito mediante el estándar de la industria TLS 1.2. Los datos confidenciales de la aplicación, las configuraciones de widgets y los metadatos de usuario están cifrados en reposo mediante protocolos de cifrado AES-256 en nuestras bases de datos en la nube."
+        "text": "Todo el tráfico entre Nexgn, los firmantes y su almacenamiento BYOS se cifra en tránsito con TLS 1.3 (con compatibilidad TLS 1.2+). Los datos de aplicación, campos y tokens se cifran en reposo con AES-256-GCM."
       },
       "zeroTrust": {
         "title": "Arquitectura de acceso Zero-Trust",
@@ -2291,12 +2551,12 @@
     },
     "optional": {
       "title": "Subencargados opcionales o específicos de funciones",
-      "text": "Los subencargados específicos de funciones se habilitan únicamente de forma opcional bajo acuerdos contractuales sin retención.",
+      "text": "Los subencargados específicos de funciones se habilitan únicamente de forma opcional bajo acuerdos contractuales estrictos sin retención.",
       "ai": {
         "name": "Proveedor de IA empresarial sin retención",
-        "purpose": "Resumen de Acuerdos con IA y generación de plantillas (opcional)",
-        "data": "Texto seleccionado por el usuario, procesado de forma efímera sin retención",
-        "location": "Estados Unidos / Nube regional"
+        "purpose": "Resumen de Acuerdos con IA y generación de plantillas (solo opcional)",
+        "data": "Texto seleccionado por el usuario, procesado de forma efímera sin retención ni entrenamiento",
+        "location": "Estados Unidos / Nube empresarial regional"
       }
     },
     "byos": {
@@ -2381,7 +2641,7 @@
       "checks": {
         "c1": "Alojado en infraestructura en la nube de nivel 1 certificada en ISO 27001, SOC 2 Type II y PCI-DSS.",
         "c2": "Certificados de Auditoría admisibles ante tribunales que registran marcas de tiempo UTC, IPv4/IPv6, User-Agent y consentimiento explícito.",
-        "c3": "Cobertura de Anexo de Tratamiento de Datos (DPA) prefirmado para los requisitos de GDPR, UK GDPR y la ley DPDP de la India.",
+        "c3": "Cobertura de Anexo de Procesamiento de Datos (DPA) prefirmado para GDPR, UK GDPR, India DPDP Act, Brasil LGPD, Corea PIPA e Israel.",
         "c4": "Política transparente de notificación previa con 30 días de antelación antes de autorizar cualquier nuevo subencargado externo."
       },
       "certs": {
@@ -2443,7 +2703,7 @@
         "links": {
           "legality": {
             "title": "Guía de Legalidad de Firma Electrónica",
-            "desc": "Mapeos de cumplimiento para ESIGN y UETA de EE. UU., eIDAS de la UE/Reino Unido, IT Act 2000 de la India (Sec. 65B) y UNCITRAL.",
+            "desc": "Cumplimiento para India IT Act y BSA Art. 63, US ESIGN y UETA, UE/Reino Unido eIDAS, Corea del Sur ESA, Brasil Ley 14.063, Israel y UNCITRAL.",
             "cta": "Ver marcos legales"
           },
           "center": {
@@ -2455,6 +2715,9 @@
             "title": "Registro de Subencargados",
             "desc": "Proveedores autorizados de infraestructura, pagos y envío, además de notificaciones de cambios con 30 días de antelación.",
             "cta": "Ver subencargados"
+          },
+          "aiEthics": {
+            "title": "Ética y Gobernanza de IA"
           }
         }
       },
@@ -2527,7 +2790,8 @@
       "leadBefore": "Contacte con nuestro equipo de seguridad en",
       "leadBetween": "o con nuestro equipo de privacidad en",
       "btn": "Contactar con Seguridad y Legal"
-    }
+    },
+    "listName": "Pilares de Documentación del Centro de Confianza de Nexgn"
   },
   "vuln": {
     "seo": {
@@ -3523,7 +3787,7 @@
         "items": {
           "rest": {
             "title": "API REST JSON y SDKs para Node/React:",
-            "desc": "Lanzamiento del entorno sandbox con claves de prueba (`sk_test_`) junto con sesiones embebidas de un solo uso para integraciones SaaS."
+            "desc": "Lanzamiento del entorno sandbox con claves de prueba (`nxg_test_`) junto con sesiones embebidas de un solo uso para integraciones SaaS."
           },
           "sha256": {
             "title": "Sellado criptográfico de auditoría:",
@@ -3540,6 +3804,808 @@
       "leftCta": "Explorar la hoja de ruta",
       "rightPrompt": "¿Construyendo flujos automatizados?",
       "rightCta": "Explorar API y Webhooks"
+    }
+  },
+  "careersPage": {
+    "hero": {
+      "eyebrow": "CARRERAS",
+      "title": "Carreras en Nexgn",
+      "lead": "Únase al equipo que simplifica la firma electrónica global, la privacidad BYOS y la automatización contractual en India, EE. UU. y hubs remotos."
+    },
+    "nav": {
+      "header": "EMPRESA"
+    },
+    "briefing": {
+      "summary": "Nexgn (operado por NoCapCode Inc.) es un equipo remoto de ingeniería y tecnología legal que construye infraestructura de firma electrónica rápida entre Jaipur, India y Santa Fe, NM, EE. UU.",
+      "s1Label": "Sedes Técnicas",
+      "s1Value": "Jaipur, IN · Santa Fe, US · Remoto",
+      "s2Label": "Stack Principal",
+      "s2Value": "React 19 · Node.js · MongoDB · OpenAPI",
+      "s3Label": "Canal Directo",
+      "s3Value": "help@nexgn.cloud"
+    },
+    "mission": {
+      "navLabel": "Por qué construir aquí",
+      "title": "Equipo compacto. Alta propiedad técnica.",
+      "subtitle": "Construyendo infraestructura documental justa y privada desde Jaipur, India y Santa Fe, NM.",
+      "craft": {
+        "title": "Cómo trabajamos en NoCapCode / Nexgn",
+        "desc": "Creemos que el software crítico debe ser ágil, transparente en precios y respetuoso con la propiedad de archivos del cliente en India, EE. UU., Reino Unido, Europa, Corea del Sur, Brasil e Israel.",
+        "c1": "Ingeniería ágil de producto",
+        "c2": "Rigor legal internacional",
+        "c3": "Sedes India y EE. UU."
+      },
+      "stack": {
+        "title": "Stack técnico y enfoque de ingeniería",
+        "desc": "Nuestra arquitectura combina React 19 + Rsbuild, lienzos PDF virtualizados con pdf.js, API REST en Node.js, MongoDB Atlas, cifrado AES-256-GCM, sellado SHA-256, OAuth para Google Drive BYOS e inferencia de IA sin retención."
+      },
+      "cta": "Preséntate vía Contacto"
+    },
+    "connect": {
+      "navLabel": "Contacto directo",
+      "title": "Presentaciones directas de talento",
+      "subtitle": "Sin procesos burocráticos: comparta su trabajo directamente con producto e ingeniería.",
+      "info": {
+        "title": "Siempre abiertos a talento excepcional",
+        "desc": "¿Le interesa colaborar en sistemas TypeScript/React, seguridad documental u operaciones globales? Escriba a help@nexgn.cloud o envíe su portafolio desde Contacto."
+      },
+      "process": {
+        "title": "Cómo evaluamos candidaturas",
+        "desc": "Envíe enlaces reales a repositorios publicados, arquitecturas en producción, informes de seguridad o diseño en lugar de cartas genéricas. Revisión directa desde Jaipur y Santa Fe."
+      }
+    },
+    "seo": {
+      "title": "Carreras en Nexgn — Ingeniería y Operaciones",
+      "description": "Conecta con el equipo técnico detrás de Nexgn (NoCapCode Inc.) en Jaipur y Santa Fe creando software de firma electrónica centrado en la privacidad.",
+      "keywords": "carreras Nexgn, empleos NoCapCode, ingeniería remota Jaipur, equipo SaaS Santa Fe"
+    }
+  },
+  "partnersPage": {
+    "hero": {
+      "eyebrow": "SOCIOS",
+      "title": "Programa de Socios Nexgn",
+      "lead": "Colabore con Nexgn mediante integraciones SaaS API, implementaciones para agencias y despliegues BYOS globales."
+    },
+    "nav": {
+      "header": "ALIANZAS"
+    },
+    "briefing": {
+      "summary": "El Programa de Socios permite a ISV SaaS, consultoras legales y agencias integrar firmas electrónicas vía REST API v2 o gestionar espacios de clientes con facturación clara en INR y USD.",
+      "s1Label": "Modalidades",
+      "s1Value": "API SaaS · Agencias · Código de Canje",
+      "s2Label": "Facturación",
+      "s2Value": "Tarjetas USD · INR Razorpay con GST",
+      "s3Label": "Sandbox",
+      "s3Value": "Claves nxg_test_ Gratis Ilimitadas"
+    },
+    "programs": {
+      "navLabel": "Modalidades",
+      "title": "Socios Tecnológicos, Agencias y Regionales",
+      "subtitle": "Integre las API REST de Nexgn o incorpore clientes globales con códigos de canje transparentes.",
+      "tracks": {
+        "title": "Formas de asociarse con Nexgn",
+        "desc": "Desde plataformas SaaS con firma embebida mediante REST API hasta agencias que gestionan espacios con Google Drive BYOS y activación rápida, mantenemos tarifas simples en todo el mundo.",
+        "t1": "Socios SaaS e ISV API",
+        "t2": "Consultoras y Agencias Legales",
+        "t3": "Canal de Códigos de Canje"
+      },
+      "cta": "Solicitar ingreso como Socio"
+    },
+    "regions": {
+      "navLabel": "Alcance Global",
+      "title": "Cobertura Transfronteriza de Acuerdos",
+      "subtitle": "Diseñado para despliegues en India, EE. UU., Reino Unido, UE, Corea del Sur, Brasil e Israel.",
+      "support": {
+        "title": "Preparación Multirregión",
+        "desc": "Despliegue Nexgn en INR (con factura GST) o USD entre equipos internacionales con interfaces nativas en Inglés, Español e हिन्दी."
+      },
+      "cta": "Explorar Portal de Desarrolladores"
+    },
+    "seo": {
+      "title": "Programa de Socios Nexgn — API SaaS y Agencias",
+      "description": "Asóciese con Nexgn para integrar flujos de firma electrónica con Google Drive BYOS en India, EE. UU., Reino Unido, UE, Corea del Sur y Brasil.",
+      "keywords": "socios Nexgn, programa afiliados firma electrónica, partner API SaaS"
+    }
+  },
+  "aiEthicsPage": {
+    "hero": {
+      "eyebrow": "CENTRO DE CONFIANZA",
+      "title": "Ética y Gobernanza de IA",
+      "lead": "Estándares de IA responsable basados en cero entrenamiento de modelos, procesamiento efímero, privacidad global y revisión humana obligatoria."
+    },
+    "nav": {
+      "header": "GOBERNANZA"
+    },
+    "briefing": {
+      "summary": "Nexgn AI es estrictamente opcional, se ejecuta dentro de límites efímeros sin retención y nunca entrena modelos públicos o base con contratos, firmas o plantillas de clientes.",
+      "s1Label": "Entrenamiento",
+      "s1Value": "0 % Uso de Datos del Cliente",
+      "s2Label": "Control Admin",
+      "s2Value": "Desactivación Global Instantánea",
+      "s3Label": "Sellado Legal",
+      "s3Value": "SHA-256 Determinista Independiente"
+    },
+    "training": {
+      "navLabel": "Cero Entrenamiento",
+      "title": "Cero Entrenamiento con Acuerdos de Clientes",
+      "subtitle": "Sus contratos y plantillas confidenciales jamás entran en conjuntos de entrenamiento externos.",
+      "commitments": {
+        "title": "Salvaguardas Contractuales de Privacidad",
+        "desc": "Al redactar con AI Template Builder o resumir con AI Summary, el texto se procesa de forma transitoria en sesiones aisladas exclusivamente para responder a esa solicitud.",
+        "b1": "Cero entrenamiento: el texto contractual y los metadatos de firmantes nunca entrenan modelos fundacionales.",
+        "b2": "Privacidad global: diseñado conforme a GDPR UE/RU, DPDP Act 2023 de India, CCPA, PIPA de Corea, LGPD de Brasil e Israel.",
+        "b3": "Control total del espacio: adopte flujos completos de firma electrónica con o sin funciones de IA."
+      },
+      "banner": "El sellado criptográfico SHA-256 y las pistas de auditoría forense son deterministas y totalmente independientes de borradores generativos."
+    },
+    "oversight": {
+      "navLabel": "Supervisión Humana",
+      "title": "Revisión Humana Obligatoria y Transparencia",
+      "subtitle": "Los borradores de IA aceleran la preparación mientras las personas conservan la autoridad jurídica final.",
+      "review": {
+        "title": "Verificación Previa a la Firma",
+        "desc": "Cada plantilla o resumen generado por IA se muestra para edición humana explícita en el Editor de Documentos antes de enviarse a firma."
+      },
+      "cta": "Leer Centro de Privacidad de Nexgn"
+    },
+    "seo": {
+      "title": "Ética de IA y Privacidad Contractual | Nexgn",
+      "description": "Descubra cómo Nexgn protege contratos confidenciales con cero entrenamiento de IA, procesamiento efímero, supervisión humana y GDPR/DPDP.",
+      "keywords": "ética IA firma electrónica, cero entrenamiento IA contratos, privacidad IA GDPR DPDP PIPA LGPD"
+    }
+  },
+  "roadmapPage": {
+    "seo": {
+      "title": "Hoja de Ruta Pública — Futuro de Acuerdos | Nexgn",
+      "description": "Siga lo que Nexgn desarrolla ahora, planifica pronto y explora a futuro en cumplimiento DPDP, VaultLink, SSO empresarial y API v2.",
+      "listName": "Elementos de la Hoja de Ruta de Nexgn",
+      "keywords": "hoja de ruta Nexgn, DPDP firma electrónica, VaultLink OneDrive Dropbox, Enterprise SSO SAML, Aadhaar eSign"
+    },
+    "breadcrumb": {
+      "home": "Inicio",
+      "roadmap": "Hoja de Ruta"
+    },
+    "hero": {
+      "eyebrow": "HOJA DE RUTA PÚBLICA",
+      "title": "Construyendo el futuro de los acuerdos.",
+      "lead": "Siga lo que nuestro equipo técnico construye ahora, planifica próximamente y explora a futuro. Vote prioridades o envíe solicitudes directamente a Producto.",
+      "primaryCta": "Solicitar función",
+      "secondaryCta": "Ver lanzamientos publicados"
+    },
+    "boardAria": "Tablero de hoja de ruta del producto",
+    "areas": {
+      "ALL": "Todas las Áreas",
+      "COMPLIANCE": "Cumplimiento y Seguridad",
+      "VAULTLINK": "Almacenamiento VaultLink",
+      "WORKFLOWS": "Flujos y Plantillas",
+      "ENTERPRISE": "Empresas y SSO",
+      "DEVELOPERS": "Desarrolladores y API",
+      "INTEGRATIONS": "Integraciones"
+    },
+    "areaTags": {
+      "COMPLIANCE": "CUMPLIMIENTO",
+      "VAULTLINK": "VAULTLINK",
+      "WORKFLOWS": "FLUJOS",
+      "ENTERPRISE": "EMPRESAS",
+      "DEVELOPERS": "DESARROLLADORES",
+      "INTEGRATIONS": "INTEGRACIONES"
+    },
+    "sort": {
+      "upvoted": "Más Votadas",
+      "recent": "Actualización Reciente",
+      "shipped": "Publicado"
+    },
+    "shippedUi": {
+      "badge": "Lanzamientos Publicados",
+      "heading": "Entregado recientemente en producción",
+      "cta": "Abrir historial completo"
+    },
+    "shipped": {
+      "v2-0-0": {
+        "title": "VaultLink BYOS, Estudio Unificado y Facturación INR/GST",
+        "summary": "Almacenamiento OAuth Google Drive, plantillas IA sin retención y renderizado PDF de 100+ páginas."
+      },
+      "v1-4-0": {
+        "title": "Centro de Control de 7 Pestañas y Directorio CSV",
+        "summary": "Panel lateral de auditoría SHA-256, contactos E.164 y firma optimizada en iOS Safari."
+      },
+      "v1-2-0": {
+        "title": "Enrutamiento Google Drive, TOTP 2FA y Sub-Admin RBAC",
+        "summary": "Roles granulares por espacio, autenticación 2FA y webhooks HMAC-SHA256."
+      }
+    },
+    "columns": {
+      "NOW": {
+        "badge": "AHORA",
+        "timeframe": "En Desarrollo Activo",
+        "caption": "Activamente en ingeniería y QA."
+      },
+      "NEXT": {
+        "badge": "PRONTO",
+        "timeframe": "Planificado · 3–6 meses",
+        "caption": "Definido para próximos sprints."
+      },
+      "LATER": {
+        "badge": "FUTURO",
+        "timeframe": "Exploratorio · 6–12+ meses",
+        "caption": "En investigación y validación con clientes."
+      }
+    },
+    "emptyCol": "Ningún elemento en {{stage}} coincide con este filtro.",
+    "items": {
+      "dpdp-toolkit": {
+        "plan": "Todos los Planes",
+        "meta": "India y Global",
+        "title": "Kit de Cumplimiento DPDP Act 2025",
+        "desc": "Superposiciones de consentimiento automatizadas, registros de finalidad y herramientas para titulares diseñadas para las reglas DPDP 2025 de India."
+      },
+      "vaultlink-onedrive-dropbox": {
+        "plan": "Todos los Planes",
+        "title": "VaultLink: Conectores Dropbox y Microsoft OneDrive",
+        "desc": "Ampliamos Bring Your Own Storage más allá de Google Drive para que equipos de Microsoft 365 y Dropbox archiven PDF firmados de forma nativa."
+      },
+      "dev-sandbox-mode": {
+        "plan": "Todos los Planes",
+        "meta": "API v2",
+        "title": "Modo Sandbox Avanzado para Desarrolladores",
+        "desc": "Entorno de pruebas sin cuota con PDF con marca de agua, firmantes simulados y simulación de reintentos webhook (200, 429, 500)."
+      },
+      "mobile-signer-polish": {
+        "plan": "Todos los Planes",
+        "title": "Mejora de Experiencia Móvil para Firmantes",
+        "desc": "Asistente táctil guiado, autocompletado SMS/OTP y zoom fluido en PDF móviles para destinatarios sin cuenta."
+      },
+      "enterprise-sso-saml": {
+        "plan": "Enterprise",
+        "title": "Enterprise SSO y SAML 2.0",
+        "desc": "Inicio de sesión único y aprovisionamiento SCIM directo para administradores de Okta, Microsoft Entra ID y Google Workspace."
+      },
+      "bulk-send-csv": {
+        "plan": "Business+",
+        "meta": "RRHH y Ventas",
+        "title": "Envío Masivo mediante CSV",
+        "desc": "Cargue un archivo CSV de hasta 500 destinatarios sobre cualquier plantilla para emitir y rastrear 500 firmas en un solo lote."
+      },
+      "native-app-integrations": {
+        "plan": "Starter+",
+        "title": "Integraciones Nativas (Slack, Zapier, HubSpot y Zoho CRM)",
+        "desc": "Dispare contratos desde oportunidades CRM, reciba alertas en Slack y automatice acciones en más de 5,000 aplicaciones."
+      },
+      "partner-reseller-portal": {
+        "plan": "Business",
+        "title": "Portal para Socios y Agencias Revendedoras",
+        "desc": "Panel multiespacio dedicado para consultoras, integradores de operaciones legales e ISV tecnológicos gestionando clientes."
+      },
+      "aadhaar-esign-epramaan": {
+        "plan": "India Enterprise",
+        "title": "Integración Aadhaar eSign y e-Pramaan",
+        "desc": "Soporte ASP/eSign nativo para sectores gubernamentales, banca e instrumentos estatutarios de la India que requieran firma Aadhaar."
+      },
+      "byob-aws-gcs-azure": {
+        "plan": "Personalizado",
+        "title": "Enterprise Bring Your Own Bucket (AWS S3 / GCS / Azure Blob)",
+        "desc": "Archivado directo en buckets cloud gestionados por el cliente con claves KMS propias (CMEK) para empresas reguladas."
+      },
+      "multi-language-translation": {
+        "plan": "Business+",
+        "title": "Traducción Automática Multilenguaje",
+        "desc": "Localización automática de la interfaz de firma en más de 15 idiomas conservando inmutable el texto legal del contrato."
+      }
+    },
+    "disclaimer": "Nuestra hoja de ruta refleja la dirección actual del producto con fines informativos. Las prioridades y plazos pueden evolucionar según comentarios y normativas.",
+    "modal": {
+      "eyebrow": "DIRECTO A PRODUCTO",
+      "title": "Solicitar una Nueva Función",
+      "closeAria": "Cerrar ventana",
+      "areaLabel": "Área de Producto",
+      "emailLabel": "Correo laboral *",
+      "titleLabel": "Título de la función *",
+      "titlePh": "ej. Archivo automático en SharePoint al completar",
+      "detailsLabel": "Contexto del flujo e impacto *",
+      "detailsPh": "Describa su flujo de equipo, requisito normativo o beneficio esperado...",
+      "invalid": "Por favor ingrese un correo válido, título y detalles del flujo.",
+      "error": "No se pudo enviar ahora. Escriba a help@nexgn.cloud.",
+      "done": "¡Solicitud registrada directamente para el equipo de Producto!",
+      "cancel": "Cerrar",
+      "sending": "Enviando...",
+      "submit": "Enviar solicitud"
+    }
+  },
+  "labsPage": {
+    "seo": {
+      "title": "Nexgn Labs — IA Experimental de Acuerdos | Nexgn",
+      "description": "Explore experimentos de Nexgn Labs: Chat Documental (RAG IA), Negociador de Cláusulas IA, Enlaces por WhatsApp y Escudo de Redacción PII.",
+      "listName": "Experimentos de Nexgn Labs",
+      "keywords": "Nexgn Labs, Chat Documental RAG IA, Negociador Cláusulas IA, enlaces firma WhatsApp, redacción PII"
+    },
+    "breadcrumb": {
+      "home": "Inicio",
+      "labs": "Nexgn Labs"
+    },
+    "hero": {
+      "eyebrow": "NEXGN LABS · CONSEJO ASESOR DE CLIENTES",
+      "title": "Nexgn Labs",
+      "lead": "Nuestro laboratorio de pruebas para IA sin retención y nuevos flujos contractuales. Pruebe capacidades experimentales antes de su lanzamiento general.",
+      "primaryCta": "Abrir Labs en su espacio",
+      "secondaryCta": "Unirse al consejo asesor"
+    },
+    "notice": {
+      "strong": "Vista Previa Experimental:",
+      "body": "Las funciones de Labs están en desarrollo activo, son estrictamente opcionales y pueden cambiar sin aviso. Revise siempre salidas de IA con asesoría legal humana cualificada.",
+      "link": "Garantía de IA sin Retención"
+    },
+    "gridAria": "Experimentos de Labs",
+    "experiments": {
+      "rag-chat": {
+        "category": "INTELIGENCIA IA",
+        "stage": "BETA",
+        "title": "Chat Documental (RAG IA)",
+        "desc": "Asistente conversacional integrado en el visor contractual. Haga preguntas en lenguaje natural sobre contratos de más de 50 páginas con citas exactas de cláusula, descartadas al cerrar la pestaña.",
+        "privacy": "Cero Retención · Requiere Activación Admin"
+      },
+      "clause-negotiator": {
+        "category": "INTELIGENCIA IA",
+        "stage": "ALFA",
+        "title": "Negociador de Cláusulas con IA",
+        "desc": "Resalte cualquier cláusula ambigua o restrictiva al preparar el envío para generar tres contrapropuestas calibradas —Amigable, Moderada o Estricta— listas para insertar en un clic.",
+        "privacy": "Cero Retención · Requiere Activación Admin"
+      },
+      "whatsapp-signing": {
+        "category": "DISTRIBUCIÓN",
+        "stage": "BETA",
+        "title": "Enlaces de Firma por WhatsApp",
+        "desc": "Omita bandejas de correo saturadas. Envíe enlaces cifrados de un solo uso directamente al WhatsApp del destinatario con confirmación de entrega instantánea para ventas, inmuebles y RRHH.",
+        "privacy": "Cero Retención · Requiere Activación Admin"
+      },
+      "pii-redaction": {
+        "category": "PRIVACIDAD Y CUMPLIMIENTO",
+        "stage": "CONCEPTO",
+        "title": "Escudo Inteligente de Redacción PII",
+        "desc": "Detecte y oculte automáticamente identificadores personales sensibles antes de compartir borradores internos, alineando a Legal y RRHH con la minimización de datos.",
+        "privacy": "Cero Retención · Requiere Activación Admin"
+      }
+    },
+    "card": {
+      "requestAccess": "Solicitar acceso anticipado",
+      "upvote": "Votar interés"
+    },
+    "how": {
+      "heading": "¿Cómo funciona Nexgn Labs?",
+      "steps": {
+        "s1": {
+          "step": "Paso 01",
+          "title": "Solo activación del Administrador",
+          "desc": "Cada experimento permanece apagado por defecto. Los administradores controlan su activación por organización desde Ajustes de Seguridad."
+        },
+        "s2": {
+          "step": "Paso 02",
+          "title": "Privacidad Efímera",
+          "desc": "Todos los experimentos cumplen exactamente el mismo compromiso contractual de cero entrenamiento y cero retención de Nexgn."
+        },
+        "s3": {
+          "step": "Paso 03",
+          "title": "Graduación o Retiro",
+          "descBefore": "Las funciones validadas pasan a la plataforma principal (anunciadas en ",
+          "descAfter": "); las que no cumplen criterios se retiran con 30 días de aviso."
+        }
+      }
+    },
+    "cab": {
+      "eyebrow": "DA FORMA A LA PLATAFORMA",
+      "title": "Únase al Consejo Asesor de Clientes de Nexgn.",
+      "lead": "Obtenga acceso privado a versiones Alfa, sesiones directas con ingeniería e influencia prioritaria en nuestra hoja de ruta empresarial.",
+      "emailPh": "Correo laboral",
+      "emailLabel": "Correo laboral",
+      "companyPh": "Empresa y cargo",
+      "companyLabel": "Empresa y cargo",
+      "featurePh": "¿Qué funciones de Labs le interesan más?",
+      "featureLabel": "¿Qué funciones de Labs le interesan más?",
+      "sending": "Enviando solicitud...",
+      "submit": "Solicitar acceso anticipado",
+      "invalid": "Por favor ingrese un correo válido, empresa y cargo, e interés en Labs.",
+      "error": "No se pudo enviar ahora. Escriba directamente a help@nexgn.cloud.",
+      "done": "¡Solicitud recibida! Nuestro equipo de Producto le contactará pronto."
+    }
+  },
+  "developers": {
+    "hub": {
+      "seo": {
+        "title": "Portal de Desarrolladores — API REST v2 | Nexgn",
+        "description": "Integre firmas electrónicas vinculantes, enrutamiento multi-PDF, certificados SHA-256 y almacenamiento Google Drive VaultLink en minutos.",
+        "keywords": "API v2 Nexgn, OpenAPI 3.1 firma electrónica, SDK Node.js, firma embebida React, sandbox gratis"
+      },
+      "hero": {
+        "eyebrow": "DESARROLLADORES · API v2",
+        "title": "Infraestructura contractual para desarrolladores.",
+        "subtitle": "Integre firmas electrónicas vinculantes, Certificados de Auditoría y almacenamiento VaultLink en minutos."
+      },
+      "nav": {
+        "header": "DESARROLLADORES"
+      },
+      "s1": {
+        "nav": "Inicio Rápido",
+        "title": "Inicio Rápido REST API v2",
+        "subtitle": "De cero a un acuerdo sellado en 3 llamadas.",
+        "p1Before": "Autentíquese bajo TLS 1.3 con",
+        "p1Mid": "para pruebas ilimitadas gratuitas en Sandbox o",
+        "p1After": "para entornos de producción.",
+        "sandboxTag": "Sandbox",
+        "prodTag": "Producción",
+        "flowTitle": "Flujo de Integración en 3 Pasos",
+        "step2": "Embeber o Enviar",
+        "btnRef": "Leer Referencia API",
+        "btnSandbox": "Abrir Sandbox Gratis",
+        "btnLlms": "Especificación Markdown IA"
+      },
+      "s2": {
+        "nav": "Plataforma Central",
+        "title": "Capacidades Clave para Desarrolladores",
+        "subtitle": "Primitivas integradas sin bloqueos comerciales para acceso API.",
+        "c1": {
+          "title": "REST API v2",
+          "desc": "Endpoints JSON limpios, reintentos con Idempotency-Key y coordenadas PDF independientes de resolución.",
+          "cta": "Referencia API"
+        },
+        "c2": {
+          "title": "Firma Embebida",
+          "desc": "Mantenga a sus usuarios dentro de su portal con tokens de origen restringido de 15 minutos.",
+          "cta": "Demo Interactiva"
+        },
+        "c3": {
+          "title": "Webhooks en Tiempo Real",
+          "desc": "Notificaciones HTTP firmadas para eventos de vista, firma, cierre y archivo VaultLink.",
+          "cta": "Guía Webhooks"
+        },
+        "c4": {
+          "title": "Almacenamiento VaultLink",
+          "desc": "Archive los PDF ejecutados y Certificados SHA-256 directo en el Google Drive del cliente.",
+          "cta": "Docs Almacenamiento"
+        },
+        "banner": "Todos los sobres completados usan cifrado AES-256-GCM en reposo y Certificados SHA-256 inmutables."
+      },
+      "s3": {
+        "nav": "Límites y Planes",
+        "title": "Límites de Frecuencia y Acceso",
+        "subtitle": "Cuotas claras desde el Sandbox gratuito hasta Enterprise.",
+        "p1": "El modo Sandbox es totalmente gratuito e ilimitado en cada cuenta. Las claves de producción se desbloquean nativamente en Business sin contratos mínimos.",
+        "th1": "Capacidad",
+        "th2": "Sandbox Gratis (₹0)",
+        "th3": "Business (₹1,900/mes)",
+        "th4": "Enterprise"
+      },
+      "s4": {
+        "nav": "SDKs, Sandbox y Estado",
+        "title": "Ecosistema y Soporte Técnico",
+        "subtitle": "SDKs oficiales, colecciones Postman y contacto con ingeniería.",
+        "c1": {
+          "title": "SDKs Oficiales",
+          "desc": "Paquetes TypeScript nativos @nexgn/node y @nexgn/react.",
+          "cta": "Explorar SDKs"
+        },
+        "c2": {
+          "title": "Espacio Público Postman",
+          "desc": "Bifurque solicitudes v2 preconfiguradas y variables Sandbox.",
+          "cta": "Abrir Postman"
+        },
+        "c3": {
+          "title": "Generar Clave Test",
+          "desc": "Cree un token nxg_test_ en Ajustes → API e Integraciones.",
+          "cta": "Ir a Ajustes"
+        },
+        "cta": "Explorar Kits Iniciales y Comunidad"
+      }
+    },
+    "apiRef": {
+      "seo": {
+        "title": "Referencia REST API v2 — OpenAPI 3.1 | Nexgn",
+        "description": "Documentación completa de REST API v2: acuerdos, tokens embebidos, plantillas, Google Drive VaultLink BYOS y webhooks HMAC.",
+        "keywords": "Nexgn REST API v2, OpenAPI 3.1 JSON, endpoints firma electrónica, coordenadas xPct yPct"
+      },
+      "hero": {
+        "eyebrow": "REFERENCIA API · v2",
+        "title": "Referencia REST API",
+        "subtitle": "Endpoints JSON para acuerdos, sesiones embebidas, plantillas, contactos, VaultLink y webhooks."
+      },
+      "nav": {
+        "header": "REFERENCIA API"
+      },
+      "groups": {
+        "ALL": "Todos",
+        "AGREEMENTS (/v2/agreements)": "Acuerdos",
+        "EMBEDDED SIGNING (/v2/embedded)": "Embebido",
+        "TEMPLATES (/v2/templates)": "Plantillas",
+        "DIRECTORY (/v2/contacts)": "Contactos",
+        "VAULTLINK (/v2/vaultlink)": "VaultLink",
+        "WEBHOOKS (/v2/webhooks)": "Webhooks"
+      },
+      "s1": {
+        "nav": "Auth y Coordenadas",
+        "title": "Autenticación y Coordenadas PDF",
+        "subtitle": "Tokens Bearer y posicionamiento independiente de resolución.",
+        "baseTitle": "URL Base y Cabecera Bearer",
+        "p1Before": "Envíe solicitudes a",
+        "p1Mid1": "con su clave",
+        "p1Mid2": "o",
+        "p1Mid3": ". Incluya la cabecera",
+        "p1After": "en llamadas POST para reintentos seguros.",
+        "btnOpenApi": "Descargar openapi.json",
+        "btnPostman": "Abrir Espacio Postman",
+        "btnLlms": "Especificación Markdown IA",
+        "coordTitle": "Sistema de Coordenadas PDF Normalizado"
+      },
+      "s2": {
+        "nav": "Endpoints Principales",
+        "title": "Endpoints REST API v2",
+        "subtitle": "Inspeccione esquemas, ejemplos y pruebe respuestas en Sandbox.",
+        "searchPh": "Buscar endpoints (ej. embedded, webhook, contacts)...",
+        "searchAria": "Filtrar endpoints"
+      },
+      "s3": {
+        "nav": "Errores y Cuotas",
+        "title": "Errores Estándar",
+        "subtitle": "Códigos HTTP predecibles con requestId legible por máquinas.",
+        "th1": "Código",
+        "th2": "Estado",
+        "th3": "Manejo",
+        "note": "¿Necesita simular errores 429 o 500 sin gastar sobres? Use el Modo Sandbox.",
+        "cta": "Siguiente: Configurar Webhooks en Tiempo Real"
+      }
+    },
+    "embedded": {
+      "seo": {
+        "title": "Firma Embebida — Marca Blanca en React | Nexgn",
+        "description": "Incruste firmas electrónicas compatibles con ESIGN, eIDAS e India IT Act en su aplicación React o web mediante tokens de 15 minutos.",
+        "keywords": "SDK firma embebida React, iframe firma electrónica, API marca blanca eSignature"
+      },
+      "hero": {
+        "eyebrow": "FIRMA EMBEBIDA",
+        "title": "Mantenga al firmante en su producto.",
+        "subtitle": "Incruste flujos de marca blanca vía @nexgn/react o iframe usando tokens únicos de 15 minutos."
+      },
+      "nav": {
+        "header": "EMBEBIDO"
+      },
+      "s1": {
+        "nav": "Flujo de Firma",
+        "title": "Secuencia en 4 Pasos",
+        "subtitle": "Acompañe al usuario dentro de su app desde el alta hasta la firma.",
+        "p1Before": "Configure",
+        "p1After": "al crear el acuerdo para omitir correos externos y ceder la UX a su aplicación.",
+        "step2": "Emitir Token 15m",
+        "step3": "Montar <NexgnSigner />",
+        "step4": "Webhook + VaultLink",
+        "btnSpec": "Ver Especificación Embebida",
+        "btnWebhooks": "Configurar Webhooks"
+      },
+      "s2": {
+        "nav": "Demo y Código",
+        "title": "Demo Interactiva y Ejemplos",
+        "subtitle": "Pruebe temas, colores de acento, superposiciones de consentimiento y callbacks DOM.",
+        "codeTitle": "Código de Integración"
+      },
+      "s3": {
+        "nav": "Seguridad y Marca Blanca",
+        "title": "Bloqueo de Origen y Paridad Legal",
+        "subtitle": "Idéntica validez ESIGN, eIDAS e India IT Act dentro de su iframe.",
+        "f1": "Lista permitida estricta frame-ancestors por Origen",
+        "f2": "Tokens de Sesión Únicos de 15 Minutos",
+        "f3": "Paridad con Certificado de Auditoría SHA-256",
+        "cta": "Verificar Cierre vía Webhooks"
+      }
+    },
+    "webhooks": {
+      "seo": {
+        "title": "Webhooks en Tiempo Real y Seguridad HMAC | Nexgn",
+        "description": "Reciba notificaciones HTTP POST firmadas con HMAC-SHA256 para eventos de envío, vista, firma, cierre y respaldo VaultLink.",
+        "keywords": "webhooks v2 Nexgn, verificación HMAC-SHA256, webhook agreement.completed"
+      },
+      "hero": {
+        "eyebrow": "WEBHOOKS · v2",
+        "title": "Webhooks de acuerdos en tiempo real.",
+        "subtitle": "Eventos HTTP POST firmados para envío, vista, firma, cierre, rechazo y respaldo VaultLink."
+      },
+      "nav": {
+        "header": "WEBHOOKS"
+      },
+      "cats": {
+        "ALL": "Todos los Eventos",
+        "Agreement Lifecycle": "Ciclo de Acuerdos",
+        "VaultLink Storage": "Almacenamiento VaultLink"
+      },
+      "s1": {
+        "nav": "Catálogo de Eventos",
+        "title": "Eventos Webhook",
+        "subtitle": "Notificaciones HTTP POST firmadas en cada cambio de estado.",
+        "noteBefore": "Los endpoints legados",
+        "noteMid": "se retiran el 31 de diciembre de 2026. Actualice sus receptores a",
+        "noteAfter": "a continuación.",
+        "th1": "Evento",
+        "th2": "Disparador",
+        "th3": "Acción Típica"
+      },
+      "s2": {
+        "nav": "Payload y HMAC",
+        "title": "Esquema de Carga y Verificación",
+        "subtitle": "Valide siempre X-Nexgn-Signature mediante HMAC-SHA256 en tiempo constante.",
+        "p1Before": "Cabeceras enviadas en cada entrega:",
+        "p1Mid": "y",
+        "p1After": "Rechace marcas temporales mayores a 5 minutos.",
+        "verifyTitle": "Verificar Firma",
+        "payloadTitle": "Carga de Ejemplo (agreement.completed)"
+      },
+      "s3": {
+        "nav": "Reintentos y Seguridad",
+        "title": "Garantías de Entrega",
+        "subtitle": "Retroceso exponencial, idempotencia y protección SSRF.",
+        "i1": "Devuelva HTTP 2xx en menos de 5 segundos; los fallos se reintentan 6 veces (1m -> 5m -> 30m -> 2h -> 6h -> 18h).",
+        "i2": "Deduplique entregas de forma segura usando X-Nexgn-Delivery-Id.",
+        "i3": "Solo HTTPS público (TLS 1.2+); los rangos IP privados y loopback están bloqueados contra SSRF.",
+        "cta": "Simular Fallos Webhook en Sandbox"
+      }
+    },
+    "sdks": {
+      "seo": {
+        "title": "SDKs, Postman y Especificación OpenAPI 3.1 | Nexgn",
+        "description": "Librerías oficiales en Node.js y React, colección pública en Postman y especificación descargable OpenAPI 3.1 JSON.",
+        "keywords": "@nexgn/node, @nexgn/react, colección Postman firma electrónica, OpenAPI 3.1"
+      },
+      "hero": {
+        "eyebrow": "SDKS Y HERRAMIENTAS",
+        "title": "SDKs oficiales y colecciones API.",
+        "subtitle": "Librerías tipadas para Node.js y React, más nuestro espacio mantenido en Postman y OpenAPI."
+      },
+      "nav": {
+        "header": "LIBRERÍAS"
+      },
+      "s1": {
+        "title": "SDKs Oficiales de JavaScript",
+        "subtitle": "Librerías TypeScript con reintentos automáticos y validación HMAC integrada.",
+        "nodeTitle": "@nexgn/node (Backend · ESM/CJS · Node 18+)",
+        "reactTitle": "@nexgn/react (Frontend · <18 KB gzip · React 18/19)",
+        "btnSandbox": "Explorar Sandbox",
+        "btnGithub": "Docs en GitHub",
+        "btnRef": "Referencia API",
+        "btnEmbedded": "Guía Embebida",
+        "btnDemo": "Demo en Vivo"
+      },
+      "s2": {
+        "nav": "Postman y OpenAPI",
+        "title": "Espacio Público Postman",
+        "subtitle": "Bifurque nuestra colección REST v2 preconfigurada con variables Sandbox.",
+        "p1": "Evite configurar cabeceras manuales. Importe nuestra colección pública en Postman o genere clientes tipados con OpenAPI 3.1.",
+        "btnPostman": "Abrir Espacio Postman",
+        "btnOpenApi": "Descargar Especificación OpenAPI 3.1 (JSON)"
+      },
+      "s3": {
+        "nav": "Python, Go y PHP",
+        "title": "Próximos SDKs por Lenguaje",
+        "subtitle": "Vote qué librería nativa lanzaremos a continuación.",
+        "badge": "Planificado",
+        "pythonDesc": "Cliente asíncrono Python 3.10+ con tipos Pydantic.",
+        "goDesc": "SDK idiomático Go 1.22+ compatible con context.",
+        "phpDesc": "Paquete Composer PHP 8.2+ compatible con PSR-18.",
+        "notify": "Notificarme",
+        "notified": "Notificado ✓",
+        "note": "¿Necesita otro lenguaje hoy? Genere un cliente tipado directo desde nuestro archivo openapi.json."
+      }
+    },
+    "sandbox": {
+      "seo": {
+        "title": "Sandbox de Desarrollador Gratis Ilimitado | Nexgn",
+        "description": "Pruebe flujos ilimitados con marcas de agua usando claves nxg_test_, OTP de prueba 123456 y simulador de errores webhook.",
+        "keywords": "sandbox gratis firma electrónica, clave nxg_test, simulador webhook, OTP pruebas CI/CD"
+      },
+      "hero": {
+        "eyebrow": "ENTORNO SANDBOX",
+        "title": "Pruebe sin gastar ni un sobre.",
+        "subtitle": "Acuerdos ilimitados con marca de agua, OTP de prueba 123456 y reintentos webhook sintéticos gratis."
+      },
+      "nav": {
+        "header": "SANDBOX"
+      },
+      "s1": {
+        "nav": "Sandbox vs Producción",
+        "title": "Sandbox frente a Producción Real",
+        "subtitle": "Tráfico de pruebas aislado a coste ₹0 sin consumo de sobres.",
+        "p1": "Cada espacio Nexgn —incluido el plan Free— incluye pruebas Sandbox ilimitadas. Los prefijos de clave aíslan los PDF de prueba automáticamente.",
+        "th1": "Capacidad",
+        "th2": "Sandbox (nxg_test_)",
+        "th3": "Producción (nxg_live_)",
+        "btnKey": "Generar Clave Sandbox Gratis",
+        "btnTry": "Probar Endpoints en Docs"
+      },
+      "s2": {
+        "nav": "Valores Mágicos QA",
+        "title": "Valores Deterministas para QA y CI",
+        "subtitle": "Simule códigos OTP, rechazos y vencimientos automáticamente.",
+        "checkTitle": "Lista de Inicio Rápido",
+        "step1": "Genere una clave nxg_test_ en Ajustes → API e Integraciones.",
+        "step2": "Pase los valores deterministas inferiores en sus suites de Playwright o Jest.",
+        "step3": "Cambie a nxg_live_ para pasar directamente a producción.",
+        "magicTitle": "Entradas Mágicas Copiables"
+      },
+      "s3": {
+        "nav": "Pasar a Producción",
+        "title": "Pase a Producción sin Cambiar Código",
+        "subtitle": "Un único cambio de variable de entorno pasa de pruebas a producción.",
+        "p1Before": "Sandbox y Producción comparten",
+        "p1Mid": "Reemplace",
+        "p1After": "por su clave de Business o Enterprise",
+        "p1End": ".",
+        "cta": "Abrir Referencia API v2"
+      }
+    },
+    "community": {
+      "seo": {
+        "title": "Comunidad de Desarrolladores y Starters | Nexgn",
+        "description": "Conéctese con ingenieros de Nexgn en GitHub Discussions y Discord, clone kits Next.js/Express y reserve sesiones Office Hours.",
+        "keywords": "Comunidad Desarrolladores Nexgn, starter Next.js firma electrónica, Discord Nexgn"
+      },
+      "hero": {
+        "eyebrow": "COMUNIDAD TÉCNICA",
+        "title": "Construya junto a ingenieros de Nexgn.",
+        "subtitle": "Colabore en GitHub Discussions y Discord, clone kits iniciales abiertos o únase a nuestras Office Hours mensuales."
+      },
+      "nav": {
+        "header": "COMUNIDAD"
+      },
+      "s1": {
+        "nav": "Canales Comunitarios",
+        "title": "Canales Oficiales de Constructores",
+        "subtitle": "Resuelva dudas de esquema directamente con el equipo de ingeniería de Nexgn.",
+        "c1": {
+          "title": "Debates y Starters",
+          "desc": "Consultas de SDK, mejoras de docs y repositorios iniciales listos para producción.",
+          "cta": "Visitar GitHub"
+        },
+        "c2": {
+          "title": "Discord de Nexgn Builders",
+          "desc": "Canales en vivo: #api-v2, #embedded-signing, #webhooks y #show-and-tell.",
+          "cta": "Unirse a Discord"
+        },
+        "c3": {
+          "title": "Artículos de Ingeniería",
+          "desc": "Renderizado pdfjs-dist virtualizado, cálculo de coordenadas y seguridad VaultLink.",
+          "cta": "Blog Técnico"
+        }
+      },
+      "s2": {
+        "nav": "Kits Iniciales",
+        "title": "Kits Iniciales de Código Abierto",
+        "subtitle": "Clone flujos funcionales en Next.js, Express y Node.",
+        "cloneCta": "Clonar Kit",
+        "kits": {
+          "hr-offer-portal": {
+            "title": "Portal de Ofertas RRHH y Onboarding",
+            "desc": "Autocompleta una plantilla de carta de oferta, incrusta la firma y archiva en Google Drive."
+          },
+          "real-estate-lease": {
+            "title": "Flujo Secuencial Inmobiliario",
+            "desc": "Demuestra firma secuencial en 3 pasos (Inquilino -> Corredor CC -> Propietario) con alertas automáticas."
+          },
+          "freelance-sow-razorpay": {
+            "title": "Disparador SOW Freelance y Razorpay",
+            "desc": "Escucha agreement.completed para generar automáticamente un enlace de cobro al firmarse el alcance."
+          }
+        }
+      },
+      "s3": {
+        "nav": "Office Hours y Seguridad",
+        "title": "Office Hours y Programa de Seguridad",
+        "subtitle": "Consultoría de arquitectura directa y divulgación responsable.",
+        "officeTitle": "Office Hours Mensuales de Ingeniería",
+        "officeDesc": "Sesión técnica en vivo de 45 minutos para revisiones de arquitectura y webhooks.",
+        "emailPh": "desarrollador@empresa.com",
+        "emailAria": "Correo de desarrollador para office hours",
+        "sending": "Reservando...",
+        "submit": "Reservar plaza",
+        "invalid": "Ingrese un correo válido.",
+        "error": "No se pudo enviar ahora. Escriba a help@nexgn.cloud.",
+        "done": "¡Reservado! Invitación enviada.",
+        "secTitle": "Investigadores de Seguridad",
+        "secDesc": "Reporte vulnerabilidades de manera responsable a nuestro equipo de Ingeniería de Seguridad.",
+        "secCta": "Programa de Divulgación Responsable"
+      }
     }
   }
 }
