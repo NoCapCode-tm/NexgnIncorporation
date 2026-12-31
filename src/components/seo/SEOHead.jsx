@@ -1,8 +1,8 @@
-import React from 'react';
+import React, { useLayoutEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useLocation, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { buildProductOffers, SOFTWARE_APP_ID } from '../../utils/productSchema';
+import { buildSaaSOffer, SOFTWARE_APP_ID } from '../../utils/productSchema';
 
 const BASE_URL = 'https://nexgn.cloud';
 const DEFAULT_IMAGE = `${BASE_URL}/brand/og-image.png`;
@@ -37,11 +37,6 @@ export const buildOrganizationNode = () => ({
   slogan: 'Create. Sign. Automate. Trust.',
   url: BASE_URL,
   publishingPrinciples: `${BASE_URL}/en/trust`,
-  brand: {
-    '@type': 'Brand',
-    name: 'Nexgn',
-    logo: `${BASE_URL}/android-chrome-512x512.png`,
-  },
   logo: {
     '@type': 'ImageObject',
     url: `${BASE_URL}/android-chrome-512x512.png`,
@@ -171,7 +166,14 @@ export const buildSoftwareApplicationNode = (lng = 'en') => ({
   releaseNotes: `${BASE_URL}/${lng}/changelog`,
   publisher: { '@id': ORGANIZATION_ID },
   provider: { '@id': ORGANIZATION_ID },
-  offers: buildProductOffers(`${BASE_URL}/${lng}/pricing`, 'USD'),
+  offers: buildSaaSOffer({
+    name: 'Nexgn Free',
+    description: '19 monthly envelopes, 1 seat, AES-256-GCM encryption, external SHA-256 verification, and Google Drive BYOS.',
+    price: '0',
+    currency: 'USD',
+    url: `${BASE_URL}/${lng}/pricing`,
+    lng,
+  }),
 });
 
 export const buildWebSiteNode = (lng = 'en') => ({
@@ -356,6 +358,15 @@ export const SEOHead = ({
   const markdownAlternateUrl = `${BASE_URL}${routePath}.md`;
   const isDeveloperRoute = cleanUrl === '/developers' || cleanUrl.startsWith('/developers/');
 
+  // Remove any static or prerendered JSON-LD script once React runtime schema mounts,
+  // preventing Googlebot's rendered DOM from merging duplicate @id / Brand / Offer fields.
+  useLayoutEffect(() => {
+    if (typeof document === 'undefined') return;
+    document
+      .querySelectorAll('script[type="application/ld+json"]:not([data-nexgn-ld="runtime"])')
+      .forEach((el) => el.remove());
+  }, [canonicalUrl, currentLang, noindex]);
+
   return (
     <Helmet>
       <html lang={currentLang} />
@@ -413,7 +424,9 @@ export const SEOHead = ({
       <meta name="twitter:image" content={resolvedImage} />
       <meta name="twitter:image:alt" content={fullTitle} />
 
-      <script type="application/ld+json">{JSON.stringify(generateFinalSchema())}</script>
+      <script type="application/ld+json" data-nexgn-ld="runtime">
+        {JSON.stringify(generateFinalSchema())}
+      </script>
     </Helmet>
   );
 };

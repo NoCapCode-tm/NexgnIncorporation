@@ -255,13 +255,21 @@ const applyHeadFallbacks = async (html, pathname, info) => {
   const pageName = info.secTitle || info.h1;
 
   // Hoist any React 19 <script type="application/ld+json"> tags rendered in <body> cleanly into <head>
+  // and tag runtime scripts as prerendered so runtime client mount strips old copies cleanly.
   rest = rest.replace(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>\s*/gi, (tag) => {
     head += `  ${tag.trim()}\n`;
     return '';
   });
+  head = head.replace(/data-nexgn-ld=["']runtime["']/gi, 'data-nexgn-ld="prerender"');
   // Deduplicate static fallback JSON-LD from Step 1 / public/index.html once Helmet's full @graph is present
   if (head.includes('https://nexgn.cloud/#organization') && head.includes('"@graph"')) {
     head = head.replace(/<script\b[^>]*data-static-(?:org|page)=["']true["'][^>]*>[\s\S]*?<\/script>\s*/gi, '');
+  }
+  const allLd = head.match(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>\s*/gi) || [];
+  if (allLd.length > 1) {
+    const keeper = [...allLd].reverse().find((t) => /"@graph"/.test(t)) || allLd[allLd.length - 1];
+    head = head.replace(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>\s*/gi, '');
+    head += `  ${keeper.trim()}\n`;
   }
 
   // Hub URLs (/products/<slug>, /solutions/<slug>) share one hub component; only fall back to the section's
@@ -553,7 +561,19 @@ const loadStaticFallbackInputs = async () => {
   return { translations, blogsData, compData };
 };
 
-const buildStaticPageSchema = (pathname, lng, fullTitle, cleanDesc) => {
+const extractStaticOrgNode = (shellHtml) => {
+  const m = shellHtml.match(/<script\b[^>]*data-static-org=["']true["'][^>]*>([\s\S]*?)<\/script>/i);
+  if (!m) return null;
+  try {
+    const parsed = JSON.parse(m[1]);
+    delete parsed['@context'];
+    return parsed;
+  } catch {
+    return null;
+  }
+};
+
+const buildStaticPageSchema = (pathname, lng, fullTitle, cleanDesc, staticOrgNode = null) => {
   const canonical = `${SITE}${pathname}`;
   const parts = pathname.split('/').filter(Boolean);
   const subPath = parts.length > 1 ? `/${parts.slice(1).join('/')}` : '';
@@ -569,6 +589,7 @@ const buildStaticPageSchema = (pathname, lng, fullTitle, cleanDesc) => {
     });
   }
   const graph = [
+    ...(staticOrgNode ? [staticOrgNode] : []),
     {
       '@type': 'WebSite',
       '@id': `${SITE}/#website`,
@@ -644,7 +665,8 @@ const enrichStaticShell = (shellHtml, pathname, meta) => {
   const rawWithBrand = /nexgn/i.test(meta.title || '') ? meta.title : `${meta.title} | Nexgn`;
   const fullTitle = clipTitle(rawWithBrand, 60);
   const cleanDesc = clip(meta.description || '');
-  const staticSchema = buildStaticPageSchema(pathname, lng, fullTitle, cleanDesc);
+  const staticOrgNode = extractStaticOrgNode(shellHtml);
+  const staticSchema = buildStaticPageSchema(pathname, lng, fullTitle, cleanDesc, staticOrgNode);
 
   let html = shellHtml;
   html = html.replace(/<html(?:\s+lang="[^"]*")?/, `<html lang="${lng}"`);
@@ -655,7 +677,7 @@ const enrichStaticShell = (shellHtml, pathname, meta) => {
   html = html.replace(/<link\b[^>]*rel=["']canonical["'][^>]*>\s*/gi, '');
   html = html.replace(/<link\b[^>]*rel=["']alternate["'][^>]*type=["']text\/markdown["'][^>]*>\s*/gi, '');
   html = html.replace(/<link\b[^>]*rel=["']alternate["'][^>]*hreflang=[^>]*>\s*/gi, '');
-  html = html.replace(/<script\b[^>]*data-static-page=["']true["'][^>]*>[\s\S]*?<\/script>\s*/gi, '');
+  html = html.replace(/<script\b[^>]*data-static-(?:org|page)=["']true["'][^>]*>[\s\S]*?<\/script>\s*/gi, '');
 
   const ogLocale = lng === 'es' ? 'es_ES' : lng === 'hi' ? 'hi_IN' : 'en_US';
   const altLinks = LOCALES.map(

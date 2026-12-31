@@ -3,6 +3,8 @@ const LANG_PREFIX = /^\/(en|es|hi)(?=\/|$)/;
 
 export const ORGANIZATION_ID = `${SITE}/#organization`;
 export const SOFTWARE_APP_ID = `${SITE}/#software`;
+export const BRAND_ID = `${SITE}/#brand`;
+export const SUPPORTED_COUNTRIES = ['IN', 'US', 'GB', 'DE', 'KR', 'BR', 'IL'];
 
 /* Reusable UnitPriceSpecification helper (Schema.org v30.1). */
 export const buildPricingUnitSpec = ({
@@ -16,6 +18,37 @@ export const buildPricingUnitSpec = ({
   billingDuration: 1,
   unitCode: billing === 'yearly' ? 'ANN' : 'MON',
   unitText: billing === 'yearly' ? 'year' : 'month',
+});
+
+/* Honest non-return policy for cloud SaaS subscriptions (cancel anytime, zero prorated refunds; billing errors corrected within 14 days). */
+export const buildMerchantReturnPolicy = (lng = 'en') => ({
+  '@type': 'MerchantReturnPolicy',
+  applicableCountry: SUPPORTED_COUNTRIES,
+  returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
+  merchantReturnLink: `${SITE}/${lng}/legal/refunds`,
+});
+
+/* Shared SaaS Offer builder used across Product schema and Pricing.jsx. */
+export const buildSaaSOffer = ({
+  name,
+  description,
+  sku,
+  price,
+  currency = 'USD',
+  billing = 'monthly',
+  url,
+  lng = 'en',
+}) => ({
+  '@type': 'Offer',
+  name,
+  description,
+  ...(sku ? { sku } : {}),
+  price: String(price),
+  priceCurrency: currency,
+  availability: 'https://schema.org/OnlineOnly',
+  priceSpecification: buildPricingUnitSpec({ price, currency, billing }),
+  hasMerchantReturnPolicy: buildMerchantReturnPolicy(lng),
+  url,
 });
 
 /* Converts UI spec pairs ({ label, value } or { name, value }) into PropertyValue triples. */
@@ -34,43 +67,40 @@ export const buildPropertyValueList = (specs = []) =>
     .filter(Boolean);
 
 /* Plan offers shown on /pricing (Free, Starter, Business). Keep in sync with Pricing.jsx. */
-export const buildProductOffers = (pricingUrl = `${SITE}/en/pricing`, currency = 'USD') => {
+export const buildProductOffers = (pricingUrl = `${SITE}/en/pricing`, currency = 'USD', lng = 'en') => {
   const pricing = {
-    free: currency === 'INR' ? '0' : '0',
+    free: '0',
     starter: currency === 'INR' ? '900' : '9',
     business: currency === 'INR' ? '1900' : '19',
   };
   return [
-    {
-      '@type': 'Offer',
+    buildSaaSOffer({
       name: 'Nexgn Free',
       description: '19 monthly envelopes, 1 seat, AES-256-GCM encryption, external SHA-256 hash verification, and Google Drive BYOS.',
+      sku: `nexgn-free-${currency.toLowerCase()}`,
       price: pricing.free,
-      priceCurrency: currency,
-      availability: 'https://schema.org/OnlineOnly',
-      priceSpecification: buildPricingUnitSpec({ price: pricing.free, currency }),
+      currency,
       url: pricingUrl,
-    },
-    {
-      '@type': 'Offer',
+      lng,
+    }),
+    buildSaaSOffer({
       name: 'Nexgn Starter',
       description: '49 monthly envelopes, 5 team seats, 10GB Dedicated Vault (Beta) or Google Drive BYOS, templates, and auto-reminders.',
+      sku: `nexgn-starter-${currency.toLowerCase()}`,
       price: pricing.starter,
-      priceCurrency: currency,
-      availability: 'https://schema.org/OnlineOnly',
-      priceSpecification: buildPricingUnitSpec({ price: pricing.starter, currency }),
+      currency,
       url: pricingUrl,
-    },
-    {
-      '@type': 'Offer',
+      lng,
+    }),
+    buildSaaSOffer({
       name: 'Nexgn Business',
       description: 'Unlimited monthly envelopes, 15 team seats, 50GB Dedicated Vault (Beta) or Google Drive BYOS, Nexgn AI, RBAC, and REST API v2 webhooks.',
+      sku: `nexgn-business-${currency.toLowerCase()}`,
       price: pricing.business,
-      priceCurrency: currency,
-      availability: 'https://schema.org/OnlineOnly',
-      priceSpecification: buildPricingUnitSpec({ price: pricing.business, currency }),
+      currency,
       url: pricingUrl,
-    },
+      lng,
+    }),
   ];
 };
 
@@ -78,11 +108,12 @@ export const buildOfferCatalogNode = ({
   url = `${SITE}/en/pricing`,
   name = 'Nexgn eSignature Plans',
   offers = null,
+  lng = 'en',
 }) => ({
   '@type': 'OfferCatalog',
   '@id': `${url}#offercatalog`,
   name,
-  itemListElement: offers || buildProductOffers(url, 'USD'),
+  itemListElement: offers || buildProductOffers(url, 'USD', lng),
 });
 
 /**
@@ -97,6 +128,7 @@ export const buildProductNode = ({
   pricingUrl = `${SITE}/en/pricing`,
   specs = null,
   category = 'Business software > Electronic signature',
+  lng = 'en',
 }) => {
   const properties = buildPropertyValueList(specs);
   return {
@@ -106,11 +138,10 @@ export const buildProductNode = ({
     description,
     url,
     image: `${SITE}/android-chrome-512x512.png`,
-    brand: { '@type': 'Brand', name: 'Nexgn' },
+    brand: { '@type': 'Brand', '@id': BRAND_ID, name: 'Nexgn' },
     manufacturer: { '@id': ORGANIZATION_ID },
     category,
-    isRelatedTo: { '@id': SOFTWARE_APP_ID },
-    offers: offers || buildProductOffers(pricingUrl),
+    offers: offers || buildProductOffers(pricingUrl, 'USD', lng),
     ...(properties.length ? { additionalProperty: properties } : {}),
   };
 };
@@ -189,6 +220,7 @@ export const buildProductSchema = ({ pathname, lng = 'en', sections = [], hubTit
       description,
       pricingUrl: `${SITE}/${lng}/pricing`,
       specs: section?.briefing?.specs || null,
+      lng,
     }),
   };
 };

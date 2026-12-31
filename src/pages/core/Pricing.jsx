@@ -12,8 +12,8 @@ import {
 } from '../../components/seo/SEOHead';
 import {
   buildOfferCatalogNode,
-  buildPricingUnitSpec,
   buildProductNode,
+  buildSaaSOffer,
 } from '../../utils/productSchema';
 import CtaBanner from '../../components/common/CtaBanner';
 import usePricingAnimations from '../../hooks/usePricingAnimations';
@@ -273,17 +273,16 @@ const Pricing = () => {
 
   const planOffers = PLANS.map((plan) => {
     const { perMonth } = priceInfo(plan.price[currency], billing);
-    return {
-      '@type': 'Offer',
+    return buildSaaSOffer({
       name: `Nexgn ${tr(`plans.${plan.key}.name`, plan.name)}`,
       description: tr(`plans.${plan.key}.desc`, plan.desc),
       sku: `nexgn-${plan.key}-${currency.toLowerCase()}-${billing}`,
       price: String(perMonth),
-      priceCurrency: currency,
-      availability: 'https://schema.org/OnlineOnly',
-      priceSpecification: buildPricingUnitSpec({ price: perMonth, currency, billing }),
+      currency,
+      billing,
       url: `${SIGNUP_URL}?plan=${plan.key}`,
-    };
+      lng: currentLng,
+    });
   });
 
   // Full Structured Data Graph (WebPage + BreadcrumbList + SoftwareApplication + OfferCatalog + Product + FAQPage)

@@ -263,6 +263,10 @@ const main = async () => {
 
       const ldBlocks = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
       if (ldBlocks.length > 0) stats.pagesWithJsonLd += 1;
+      if (ldBlocks.length !== 1) {
+        errors.push(`${pathname}: expected strictly 1 JSON-LD script block, found ${ldBlocks.length}`);
+      }
+      const seenEntityIds = new Set();
       for (const blk of ldBlocks) {
         let parsed;
         try {
@@ -273,6 +277,20 @@ const main = async () => {
         }
         if (parsed['@context'] !== 'https://schema.org') {
           errors.push(`${pathname}: JSON-LD missing "@context": "https://schema.org"`);
+        }
+        const topNodes = Array.isArray(parsed['@graph']) ? parsed['@graph'] : [parsed];
+        for (const topNode of topNodes) {
+          const eid = topNode?.['@id'];
+          if (eid) {
+            if (seenEntityIds.has(eid)) {
+              errors.push(`${pathname}: duplicate schema @id "${eid}" across JSON-LD blocks`);
+            }
+            seenEntityIds.add(eid);
+          }
+          const topTypes = Array.isArray(topNode?.['@type']) ? topNode['@type'] : [topNode?.['@type']];
+          if (topTypes.includes('Organization') && topNode?.brand) {
+            errors.push(`${pathname}: Organization node must not carry duplicate nested brand property`);
+          }
         }
         for (const node of collectSchemaNodes(parsed)) {
           const types = Array.isArray(node['@type']) ? node['@type'] : [node['@type']];

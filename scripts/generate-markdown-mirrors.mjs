@@ -206,25 +206,34 @@ const resolveRouteMeta = (subPath, tr, blogsData, compData) => {
     '/products/document-editor': 'products.core.editor',
     '/products/templates': 'products.core.templates',
     '/products/workflows': 'products.core.workflows',
-    '/products/ai-summary': 'products.intel.summary',
-    '/products/ai-builder': 'products.intel.builder',
-    '/products/audit-trail': 'products.trust.audit',
-    '/products/identity-assurance': 'products.trust.identity',
+    '/products/ai-summary': 'products.intelligence.summary',
+    '/products/ai-builder': 'products.intelligence.builder',
+    '/products/audit-trail': 'products.trustEvidence.audit',
+    '/products/identity-assurance': 'products.trustEvidence.identity',
     '/products/workspace': 'products.workspace.team',
     '/products/cloud-storage': 'products.workspace.storage',
+    '/solutions/hr': 'solutions.teams.hr',
+    '/solutions/sales': 'solutions.teams.sales',
+    '/solutions/legal': 'solutions.teams.legal',
+    '/solutions/startups': 'solutions.industries.startups',
+    '/solutions/real-estate': 'solutions.industries.realEstate',
+    '/solutions/agencies': 'solutions.industries.agencies',
+    '/solutions/individuals': 'solutions.size.individuals',
+    '/solutions/smb': 'solutions.size.smb',
+    '/solutions/enterprise': 'solutions.size.enterprise',
     '/developers': 'developers.hub.seo',
-    '/developers/api-reference': 'developers.apiref.seo',
+    '/developers/api-reference': 'developers.apiRef.seo',
     '/developers/embedded': 'developers.embedded.seo',
     '/developers/webhooks': 'developers.webhooks.seo',
     '/developers/sdks': 'developers.sdks.seo',
     '/developers/sandbox': 'developers.sandbox.seo',
     '/developers/community': 'developers.community.seo',
     '/trust': 'trustCenter.seo',
-    '/trust/security': 'securityPage.seo',
-    '/trust/legality': 'legalityPage.seo',
-    '/trust/privacy': 'privacyCenter.seo',
+    '/trust/security': 'security.seo',
+    '/trust/legality': 'legality.seo',
+    '/trust/privacy': 'privacy.seo',
     '/trust/subprocessors': 'subprocessors.seo',
-    '/trust/vulnerability-disclosure': 'vulnDisclosure.seo',
+    '/trust/vulnerability-disclosure': 'vuln.seo',
     '/trust/ai-ethics': 'aiEthicsPage.seo',
     '/sustainability': 'sustainability.seo',
     '/about': 'about.seo',
@@ -232,10 +241,10 @@ const resolveRouteMeta = (subPath, tr, blogsData, compData) => {
     '/partners': 'partnersPage.seo',
     '/contact': 'contact.seo',
     '/blog': 'blog.seo',
-    '/help': 'help.seo',
+    '/help': 'helpCenter.seo',
     '/changelog': 'changelog.seo',
-    '/roadmap': 'roadmap.seo',
-    '/labs': 'labs.seo',
+    '/roadmap': 'roadmapPage.seo',
+    '/labs': 'labsPage.seo',
     '/legal/terms': 'legal.terms.seo',
     '/legal/privacy-policy': 'legal.privacy.seo',
     '/legal/cookie-policy': 'legal.cookies.seo',
@@ -254,6 +263,30 @@ const resolveRouteMeta = (subPath, tr, blogsData, compData) => {
         description: description || getPath(tr, 'home.seo.description') || '',
       };
     }
+  }
+
+  if (subPath.startsWith('/products/')) {
+    const hubFallback = subPath.includes('ai-')
+      ? 'products.intelligence.seo'
+      : subPath.includes('audit') || subPath.includes('identity')
+        ? 'products.trustEvidence.seo'
+        : subPath.includes('workspace') || subPath.includes('cloud-storage')
+          ? 'products.workspace.seo'
+          : 'products.core.seo';
+    const title = getPath(tr, `${hubFallback}.title`);
+    const description = getPath(tr, `${hubFallback}.description`);
+    if (title || description) return { title: `${subPath.split('/').pop()} — ${title}`, description: description || '' };
+  }
+  if (subPath.startsWith('/solutions/')) {
+    const slug = subPath.split('/')[2];
+    const hubKey = ['hr', 'sales', 'legal'].includes(slug)
+      ? 'solutions.teams.seo'
+      : ['startups', 'real-estate', 'agencies'].includes(slug)
+        ? 'solutions.industries.seo'
+        : 'solutions.size.seo';
+    const title = getPath(tr, `${hubKey}.title`);
+    const description = getPath(tr, `${hubKey}.description`);
+    if (title || description) return { title: `${slug.toUpperCase()} — ${title}`, description: description || '' };
   }
 
   const label = subPath.split('/').filter(Boolean).map((p) => p.replace(/-/g, ' ')).join(' — ');
