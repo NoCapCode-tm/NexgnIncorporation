@@ -2889,6 +2889,7 @@
     }
   },
   "common": {
+    "beta": "Beta",
     "impact": {
       "paper": "Estimated paper sheets saved",
       "hours": "Admin Hours Reclaimed",

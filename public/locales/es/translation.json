@@ -2889,6 +2889,7 @@
     }
   },
   "common": {
+    "beta": "Beta",
     "impact": {
       "paper": "Hojas de papel ahorradas (est.)",
       "hours": "Horas administrativas recuperadas",

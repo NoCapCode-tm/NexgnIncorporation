@@ -461,6 +461,9 @@ const Pricing = () => {
                             </span>
                             <span>
                               {t(`home.pricing.${plan.key}.features.f${fIdx + 1}`, f.label)}
+                              {/dedicated\s+vault/i.test(f.label) && (
+                                <span className={styles.featureBeta}>{t('common.beta', 'Beta')}</span>
+                              )}
                               {!f.on && (
                                 <span className={styles.srOnly}>
                                   {' '}

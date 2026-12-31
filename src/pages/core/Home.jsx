@@ -988,6 +988,9 @@ const Home = () => {
                             </span>
                             <span>
                               {tr(`pricing.${plan.key}.f${fIdx + 1}`, f.label)}
+                              {/dedicated\s+vault/i.test(f.label) && (
+                                <span className={styles.featureBeta}>{t('common.beta', 'Beta')}</span>
+                              )}
                               {!f.on && <span className={styles.srOnly}> ({tr('pricing.notIncluded', 'not included')})</span>}
                             </span>
                           </li>
