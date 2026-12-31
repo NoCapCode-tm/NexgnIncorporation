@@ -83,7 +83,7 @@ const PrivacyPolicy = () => {
             items={[
               { text: tr('telemetry.bullet1', 'IPv4 and IPv6 network addresses.'), icon: <FiGlobe /> },
               {
-                text: tr('telemetry.bullet2', 'Cryptographic UTC timestamps of viewing and signing actions.'),
+                text: tr('telemetry.bullet2', 'Server-recorded UTC timestamps of viewing and signing actions.'),
                 icon: <FiClock />,
               },
               {
@@ -95,7 +95,7 @@ const PrivacyPolicy = () => {
           <LegalCallout icon={<FiInfo />} eyebrow={tr('telemetry.note.eyebrow', 'NOTE')}>
             {tr(
               'telemetry.note.desc',
-              'This data is permanently embedded into the cryptographic Audit Certificate and stored in the Data Controller’s connected storage.'
+              'This data is permanently recorded in the Audit Certificate alongside the PDF’s external SHA-256 document hash and stored in the Data Controller’s connected storage.'
             )}
           </LegalCallout>
         </>

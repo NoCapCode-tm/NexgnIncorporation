@@ -32,7 +32,7 @@ Promoting code from staging/CI to production uses the same `/v2` URL and swaps o
 | **Get Agreement & Audit Trail** | `GET /v2/agreements/{id}` | Returns signer states, placed fields, SHA-256 checksum, UTC audit trail events, and VaultLink target status. |
 | **Create Embedded Session** | `POST /v2/embedded/sessions` | Mints a single-use, 15-minute TTL `signingToken` strictly locked to `signerEmail` and whitelisted `allowedOrigin` (`frame-ancestors`). |
 | **Instantiate Template** | `POST /v2/templates/{id}/agreements` | Creates and dispatches an agreement from a saved template by mapping template role names and merge variables. |
-| **Download Sealed PDF + Cert** | `GET /v2/agreements/{id}/certificate` | Returns short-lived pre-signed download URLs for the SHA-256 sealed PDF and forensic Audit Certificate. |
+| **Download Completed PDF + Cert** | `GET /v2/agreements/{id}/certificate` | Returns short-lived pre-signed download URLs for the completed PDF binary and standalone SHA-256 Audit Certificate. |
 | **VaultLink Config & Sync Logs** | `GET /v2/vaultlink/config` · `GET /v2/vaultlink/logs` | Inspects Google Drive BYOS vs Nexgn Dedicated Vault status and retries buffered archival transfers (`POST /v2/vaultlink/retry/{jobId}`). |
 
 ---

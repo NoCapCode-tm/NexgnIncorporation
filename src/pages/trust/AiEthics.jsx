@@ -50,7 +50,7 @@ const AiEthics = () => {
             <ProductDarkBanner icon={<FiLock />}>
               {tr(
                 'training.banner',
-                'Cryptographic SHA-256 sealing and forensic audit trails remain deterministic and completely independent from generative AI drafts.'
+                'SHA-256 document hashing and audit trails remain deterministic and completely independent from generative AI drafts.'
               )}
             </ProductDarkBanner>
           </>

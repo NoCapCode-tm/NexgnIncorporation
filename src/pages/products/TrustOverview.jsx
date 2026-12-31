@@ -25,7 +25,7 @@ const TrustOverview = () => {
   const seoTitle = tr('seo.title', 'Trust, Audit Trail & Evidence | Nexgn');
   const seoDescription = tr(
     'seo.description',
-    'Every Nexgn agreement carries a tamper-evident audit certificate and tiered signer identity checks, built for Enterprise IT, Legal Ops and Compliance teams.'
+    'Every Nexgn agreement carries an Audit Certificate with an externally verifiable SHA-256 document hash and tiered signer identity checks, built for Enterprise IT, Legal Ops and Compliance teams.'
   );
 
   const sections = useMemo(
@@ -40,15 +40,15 @@ const TrustOverview = () => {
           'products.trustEvidence.audit.subtitle',
           'Every agreement leaves an irrefutable trail.'
         ),
-        seoTitle: t('products.trustEvidence.audit.seoTitle', 'SHA-256 Tamper-Evident eSignature Audit Trail | Nexgn'),
+        seoTitle: t('products.trustEvidence.audit.seoTitle', 'SHA-256 Hash Verifiable eSignature Audit Trail | Nexgn'),
         seoDescription: t(
           'products.trustEvidence.audit.seoDescription',
-          'Capture UTC timestamps, IPv4/IPv6 logs, User-Agent history, and SHA-256 document hashes in court-ready electronic signature audit certificates.'
+          'Capture UTC timestamps, IPv4/IPv6 logs, User-Agent history, and externally verifiable SHA-256 document hashes in electronic signature Audit Certificates.'
         ),
         briefing: {
           summary: t(
             'products.trustEvidence.audit.briefing.summary',
-            'Every executed Nexgn agreement appends a forensic Audit Certificate capturing millisecond UTC timestamps, signer IPv4/IPv6 network telemetry, browser User-Agent context, explicit consent records, and a deterministic SHA-256 checksum.'
+            'Every executed Nexgn agreement provides a Certificate of Completion capturing UTC timestamps, signer IPv4/IPv6 network telemetry, browser User-Agent context, explicit consent records, and an external SHA-256 checksum (rather than an embedded PDF PKI signature).'
           ),
           specs: [
             { label: t('products.trustEvidence.audit.spec.hash', 'Integrity Algorithm'), value: 'Deterministic SHA-256 Digest' },
@@ -64,14 +64,14 @@ const TrustOverview = () => {
               <ProductText>
                 {t(
                   'products.trustEvidence.audit.certificate.desc',
-                  'Every completed agreement carries an Audit Certificate. It records who signed, from where, on which device and at what exact moment, and seals the document with a hash so any later change can be detected.'
+                  'Every completed agreement provides a Certificate of Completion recording who signed, from where, on which device, and the PDF’s SHA-256 document hash so you can verify file integrity externally.'
                 )}
               </ProductText>
               <FeatureCardsGrid
                 columns={4}
                 items={[
                   {
-                    label: t('products.trustEvidence.audit.certificate.hash', 'Cryptographic SHA-256 Hash'),
+                    label: t('products.trustEvidence.audit.certificate.hash', 'External SHA-256 Hash Check'),
                     icon: <FiHash />,
                   },
                   {

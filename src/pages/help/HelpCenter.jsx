@@ -57,7 +57,7 @@ const HELP_CATEGORIES = [
       {
         id: 'cp-r3',
         q: 'Can I edit a document after it has been sent?',
-        a: 'No. To preserve the cryptographic integrity and legal validity of the agreement, a document cannot be edited once dispatched. You must void the envelope and send a corrected version.',
+        a: 'No. To preserve the audit integrity and legal validity of the agreement, a document cannot be edited inside Nexgn once dispatched. You must void the envelope and send a corrected version.',
       },
     ],
   },
@@ -85,7 +85,7 @@ const HELP_CATEGORIES = [
       {
         id: 'se-f4',
         q: 'How does the signer receive the final executed document?',
-        a: 'Once all parties have signed, all participants automatically receive an email containing a secure link to download the finalized PDF and its attached Audit Certificate.',
+        a: 'Once all parties have signed, all participants automatically receive an email with separate secure links to download the finalized signed PDF and the Audit Certificate as two separate files (delivered separately by default, with an optional merge rule in NexVault Routing & Naming Rules for Google Drive storage).',
       },
     ],
     rare: [
@@ -107,7 +107,7 @@ const HELP_CATEGORIES = [
       {
         id: 'se-r4',
         q: 'Can a signer change their signature after completing the document?',
-        a: 'No. Once the "Complete" button is pressed, the document is immediately sealed with a SHA-256 cryptographic hash. Changes cannot be made without breaking the document\'s legal integrity.',
+        a: 'No. Once the "Complete" button is pressed, Nexgn records the signed PDF’s SHA-256 checksum in the completion record and Certificate. Later file modifications will fail an external SHA-256 hash comparison.',
       },
     ],
   },
@@ -125,7 +125,7 @@ const HELP_CATEGORIES = [
       {
         id: 'sc-f2',
         q: 'What is an Audit Certificate?',
-        a: 'An Audit Certificate is an irrefutable, cryptographically sealed page appended to your final contract. It logs the explicit details of the transaction, providing stronger legal evidence than a traditional wet-ink signature.',
+        a: 'An Audit Certificate is a downloadable completion record paired with your executed PDF. It logs signer consent, UTC timestamps, IP addresses, captured electronic signature images, and the PDF’s SHA-256 document hash for external verification.',
       },
       {
         id: 'sc-f3',
@@ -139,8 +139,8 @@ const HELP_CATEGORIES = [
       },
       {
         id: 'sc-f5',
-        q: 'What happens if a document is tampered with after signing?',
-        a: 'Every completed agreement is sealed with a tamper-evident SHA-256 hash. If a single pixel or character is altered after execution, the cryptographic seal breaks, immediately voiding the document.',
+        q: 'How can I verify that a signed PDF has not been altered?',
+        a: 'Completed PDFs do not carry an embedded cryptographic PDF signature (so PDF readers will not show a signature warning panel). Instead, Nexgn records the completed PDF’s SHA-256 document hash in the Certificate of Completion and agreement record—you can verify integrity externally by running a SHA-256 checksum on the PDF and comparing it with the recorded hash.',
       },
     ],
     rare: [

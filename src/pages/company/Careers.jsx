@@ -51,7 +51,7 @@ const Careers = () => {
               <ProductText>
                 {tr(
                   'mission.stack.desc',
-                  'Our production architecture spans React 19 + Rsbuild SSR/prerendering, virtualized pdf.js document canvases, Node.js REST APIs, MongoDB Atlas, AES-256-GCM cryptography, SHA-256 completion sealing, Google Drive BYOS OAuth sync, and zero-retention AI pipelines.'
+                  'Our production architecture spans React 19 + Rsbuild SSR/prerendering, virtualized pdf.js document canvases, Node.js REST APIs, MongoDB Atlas, AES-256-GCM cryptography, deterministic SHA-256 document hashing, Google Drive BYOS OAuth sync, and zero-retention AI pipelines.'
                 )}
               </ProductText>
             </ProductSubSection>

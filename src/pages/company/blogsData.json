@@ -127,7 +127,7 @@
       "category": "Security",
       "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
       "intro": [
-        "When sensitive agreements cross organizational boundaries, transport encryption alone is never enough. Every document processed through Nexgn passes through a multi-stage cryptographic pipeline designed to guarantee both confidentiality and tamper-evidence.",
+        "When sensitive agreements cross organizational boundaries, transport encryption alone is never enough. Every document processed through Nexgn passes through an encryption and SHA-256 integrity-hashing pipeline designed to safeguard confidentiality and support external verification.",
         "Here is how our security engineering team architected zero-trust envelope handling from the ground up."
       ],
       "sections": [
@@ -142,10 +142,10 @@
         },
         {
           "id": "tamper-evident-sealing",
-          "tocLabel": "Tamper-Evident SHA-256 Digital Seals",
-          "heading": "Tamper-Evident SHA-256 Digital Seals",
+          "tocLabel": "External SHA-256 Integrity Verification",
+          "heading": "External SHA-256 Integrity Verification",
           "paragraphs": [
-            "Upon final signature execution, Nexgn computes a deterministic SHA-256 checksum across the flattened PDF and its forensic audit certificate. Any subsequent alteration to the file immediately breaks the hash match during verification."
+            "Upon final signature execution, Nexgn computes a deterministic SHA-256 checksum across the flattened PDF and records it in the Audit Certificate and completion metadata. Nexgn does not embed a cryptographic PKI signature inside the PDF; instead, anyone can verify file integrity externally by computing the PDF’s SHA-256 hash and matching it against the recorded digest."
           ]
         }
       ]
@@ -382,7 +382,7 @@
       "slug": "press-3",
       "typeLabel": "Press Release",
       "title": "Nexgn Introduces Zero-Trust SHA-256 & TOTP Security Updates",
-      "excerpt": "Enhanced cryptographic sealing and RFC 6238 two-factor authentication set a new benchmark for court-admissible digital agreements.",
+      "excerpt": "Deterministic SHA-256 checksum verification and RFC 6238 two-factor authentication strengthen auditable electronic agreements.",
       "author": "Noar Z.",
       "authorRole": "CTO & VP Engineering",
       "authorAvatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80",
@@ -392,7 +392,7 @@
       "category": "Press Release",
       "image": "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=1200&q=80",
       "intro": [
-        "Nexgn has rolled out mandatory SHA-256 tamper-evident sealing and workspace-wide TOTP two-factor authentication across all plans."
+        "Nexgn has rolled out automatic SHA-256 document hash recording and workspace-wide TOTP two-factor authentication across all plans."
       ],
       "sections": [
         {

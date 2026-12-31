@@ -270,4 +270,6 @@ Disallow: /reset-password
 Disallow: /*?*
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
+# Machine-Readable Agent Discovery (ARD 1.0 & XML Sitemap)
+Agentmap: https://nexgn.cloud/.well-known/ai-catalog.json
 Sitemap: https://nexgn.cloud/sitemap.xml

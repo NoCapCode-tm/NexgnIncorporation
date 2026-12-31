@@ -149,12 +149,12 @@ const TeamsOverview = () => {
         seoTitle: t(`${k}.legal.seoTitle`, 'Defensible eSignatures for Legal Compliance Teams | Nexgn'),
         seoDescription: t(
           `${k}.legal.seoDescription`,
-          'Equip legal ops teams with SHA-256 sealed PDFs, tamper-evident audit logs, RBAC roles, and global eSignature enforceability.'
+          'Equip legal ops teams with SHA-256 verifiable PDFs, append-only audit logs, RBAC roles, and global eSignature enforceability.'
         ),
         briefing: {
           summary: t(
             `${k}.legal.briefing.summary`,
-            'Legal & Compliance teams gain tamper-evident SHA-256 seals, explicit signer consent logging, pre-signed GDPR/DPDP Data Processing Addenda, and granular RBAC access controls without six-figure CLM contracts.'
+            'Legal & Compliance teams gain externally verifiable SHA-256 document hashes, explicit signer consent logging, pre-signed GDPR/DPDP Data Processing Addenda, and granular RBAC access controls without six-figure CLM contracts.'
           ),
           specs: [
             { label: t(`${k}.legal.spec.evidence`, 'Forensic Record'), value: 'UTC Time · IPv4/IPv6 · User-Agent · SHA-256' },
@@ -166,7 +166,7 @@ const TeamsOverview = () => {
           <>
             <ProductSubSection title={t(`${k}.legal.evidence.title`, 'Evidence Deep Dive')}>
               <ProductText>
-                {t(`${k}.legal.evidence.desc`, 'Every signature is backed by a tamper-evident record that stands up in review.')}
+                {t(`${k}.legal.evidence.desc`, 'Every electronic signature is backed by an append-only audit record and external SHA-256 document hash.')}
               </ProductText>
               <FeatureCardsGrid
                 columns={4}

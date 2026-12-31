@@ -1,10 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { FiArrowRight, FiCheck, FiCheckCircle, FiCommand, FiEdit2, FiFileText, FiStar, FiX } from 'react-icons/fi';
+import { FiArrowRight, FiCheck, FiCheckCircle, FiCommand, FiEdit2, FiFileText, FiPlus, FiStar, FiX } from 'react-icons/fi';
 import { PiHandFist } from 'react-icons/pi';
-import { SEOHead } from '../../components/seo/SEOHead';
-import { buildProductNode } from '../../utils/productSchema';
+import {
+  SEOHead,
+  buildBreadcrumbs,
+  buildSoftwareApplicationNode,
+  buildSpeakableNode,
+  ORGANIZATION_ID,
+  WEBSITE_ID,
+} from '../../components/seo/SEOHead';
+import { buildProductNode, SOFTWARE_APP_ID } from '../../utils/productSchema';
 import CtaBanner from '../../components/common/CtaBanner';
 import ImpactStats from '../../components/common/ImpactStats';
 import useHomeAnimations from '../../hooks/useHomeAnimations';
@@ -422,26 +429,94 @@ const CURRENCIES = {
   USD: { locale: 'en-US' },
 };
 
+const HOME_FAQ_CATEGORIES = [
+  { key: 'all', label: 'All Topics' },
+  { key: 'pricing', label: 'Pricing & Storage' },
+  { key: 'legal', label: 'Legal & Security' },
+  { key: 'workflow', label: 'Workflow & Signers' },
+  { key: 'developers', label: 'Developers & API' },
+];
+
 const HOME_FAQS = [
   {
     key: 'q1',
+    category: 'pricing',
     q: 'What is Nexgn and how does it differ from legacy eSignature tools?',
-    a: 'Nexgn is a global electronic signature and contract workflow platform built by NoCapCode Inc. Instead of per-envelope taxes or siloed storage lock-in, Nexgn pairs flat pricing ($0, $9, or $19/mo for 15 seats and unlimited envelopes) with Google Drive BYOS and SHA-256 sealing.',
+    a: 'Nexgn is a global electronic signature and contract workflow platform built by NoCapCode Inc. Instead of per-envelope taxes or siloed storage lock-in, Nexgn pairs flat pricing ($0, $9, or $19/mo for 15 seats and unlimited envelopes) with Google Drive BYOS and external SHA-256 document hash verification.',
+    linkText: 'Compare Nexgn vs DocuSign',
+    linkTo: '/alternatives/docusign',
   },
   {
     key: 'q2',
+    category: 'legal',
     q: 'Where are Nexgn electronic signatures legally binding?',
     a: 'Nexgn agreements satisfy statutory electronic signature standards across India (IT Act 2000 & BSA 2023 Sec. 63), the US (ESIGN & UETA), the UK & EU (eIDAS), South Korea (Electronic Signature Act), Brazil (Law 14.063/2020 Simple/Advanced), Israel (Law 5761-2001), and UNCITRAL jurisdictions.',
+    linkText: 'View Global Legality Guide',
+    linkTo: '/trust/legality',
   },
   {
     key: 'q3',
+    category: 'workflow',
     q: 'Do signers need a Nexgn account or paid license to sign?',
     a: 'No. Recipients review the agreement and capture explicit electronic consent directly in any mobile or desktop browser without creating an account, downloading an app, or paying any fees.',
+    linkText: 'Explore Signing Experience',
+    linkTo: '/products/esignature',
   },
   {
     key: 'q4',
+    category: 'pricing',
     q: 'How do Google Drive BYOS and Nexgn AI protect document privacy?',
-    a: 'With Bring Your Own Storage (BYOS), finalized PDFs and SHA-256 Audit Certificates sync straight to your Google Drive rather than staying locked in third-party buckets. Opt-in Nexgn AI summaries and drafts run ephemerally and never train foundational AI models.',
+    a: 'With Bring Your Own Storage (BYOS), finalized PDFs and SHA-256 Audit Certificates sync straight to your Google Drive rather than staying locked in third-party buckets—while Starter (10 GB) and Business (50 GB) also offer opt-in Nexgn Dedicated Storage (Beta). Opt-in Nexgn AI summaries and drafts run ephemerally and never train foundational AI models.',
+    linkText: 'Explore Google Drive & Storage',
+    linkTo: '/products/cloud-storage',
+  },
+  {
+    key: 'q5',
+    category: 'legal',
+    q: 'How are Audit Certificates delivered and how do I verify PDF integrity?',
+    a: 'Each completed agreement generates a court-admissible Certificate of Completion capturing UTC timestamps, signer IPv4/IPv6 addresses, browser User-Agent context, explicit consent records, and an external SHA-256 document hash (with no embedded PDF PKI signature). By default, the signed PDF and Audit Certificate are delivered as two separate files, with an optional Google Drive merge setting in NexVault Routing & Naming Rules.',
+    linkText: 'Inspect Security Architecture',
+    linkTo: '/trust/security',
+  },
+  {
+    key: 'q6',
+    category: 'pricing',
+    q: 'How many monthly envelopes and team seats are included in each plan?',
+    a: 'Free ($0 / ₹0) includes 19 monthly envelopes and 1 seat; Starter ($9 / ₹900/mo) includes 49 monthly envelopes, 5 team seats, reusable templates, smart reminders, and 10 GB Dedicated Vault (Beta); Business ($19 / ₹1,900/mo) includes unlimited monthly envelopes, 15 seats, 50 GB Dedicated Vault (Beta), SMS OTP, Nexgn AI, and REST API/webhooks—with 20% off yearly billing and GST/Export LUT invoicing.',
+    linkText: 'Compare Plans & ROI Calculator',
+    linkTo: '/pricing',
+  },
+  {
+    key: 'q7',
+    category: 'workflow',
+    q: 'Can I automate multi-signer order, reminders, and reusable templates?',
+    a: 'Yes. Combine multiple PDFs, drag-and-drop fields across parallel or sequential signing steps, queue scheduled dispatches across timezones, trigger automatic reminders, and share self-service reusable template links for recurring NDAs or onboarding packets.',
+    linkText: 'Explore Workflow Automation',
+    linkTo: '/products/automation',
+  },
+  {
+    key: 'q8',
+    category: 'legal',
+    q: 'What workspace security controls protect against unauthorized access?',
+    a: 'Workspaces support mandatory TOTP Two-Factor Authentication (2FA), active brute-force lockouts, granular RBAC permissions for Sub-Admins, TLS 1.3 transport encryption, and AES-256-GCM encryption at rest with active session tracking.',
+    linkText: 'Visit Nexgn Trust Center',
+    linkTo: '/trust',
+  },
+  {
+    key: 'q9',
+    category: 'developers',
+    q: 'Does Nexgn include a REST API, webhooks, and embedded signing for apps?',
+    a: 'Yes. The Business plan includes Nexgn REST API v2 endpoints, HMAC-SHA256 webhook events, embedded iframe signing ceremonies, and a free Sandbox testing environment without separate high-tier enterprise API surcharges.',
+    linkText: 'Read Developer API Docs',
+    linkTo: '/developers',
+  },
+  {
+    key: 'q10',
+    category: 'workflow',
+    q: 'Is there any storage lock-in if our team cancels or exports documents?',
+    a: 'Never. Because Google Drive BYOS routes executed PDFs and SHA-256 Audit Certificates straight into folders your organization already owns, every contract remains under your direct workspace permissions even if you downgrade or switch plans.',
+    linkText: 'See Sustainability & Data Model',
+    linkTo: '/sustainability',
   },
 ];
 
@@ -472,6 +547,8 @@ const Home = () => {
   const [activeTab, setActiveTab] = useState(FLOW[0].key);
   const [billing, setBilling] = useState('monthly');
   const [currency, setCurrency] = useState('USD');
+  const [faqCategory, setFaqCategory] = useState('all');
+  const [openFaqKey, setOpenFaqKey] = useState(HOME_FAQS[0].key);
   const tabRefs = useRef([]);
   const rootRef = useRef(null);
   const flowReady = useRef(false);
@@ -548,6 +625,20 @@ const Home = () => {
     'free eSignature software, electronic signature platform, digital signature India IT Act BSA, US ESIGN UETA, UK eIDAS, South Korea Electronic Signature Act, Brazil Law 14.063 ICP-Brasil, Israel Electronic Signature Law, Google Drive BYOS contracts'
   );
 
+  const visibleFaqs =
+    faqCategory === 'all'
+      ? HOME_FAQS
+      : HOME_FAQS.filter((item) => item.category === faqCategory);
+
+  const selectFaqCategory = (nextCat) => {
+    setFaqCategory(nextCat);
+    const matching =
+      nextCat === 'all' ? HOME_FAQS : HOME_FAQS.filter((item) => item.category === nextCat);
+    if (matching.length && !matching.some((item) => item.key === openFaqKey)) {
+      setOpenFaqKey(matching[0].key);
+    }
+  };
+
   const homeUrl = `https://nexgn.cloud/${currentLng}`;
   const schema = {
     '@graph': [
@@ -558,16 +649,52 @@ const Home = () => {
         name: seoTitle,
         description: seoDescription,
         inLanguage: currentLng,
-        isPartOf: { '@id': 'https://nexgn.cloud/#website' },
-        about: { '@id': 'https://nexgn.cloud/#organization' },
-        mainEntity: { '@id': `${homeUrl}#product` },
+        isPartOf: { '@id': WEBSITE_ID },
+        about: { '@id': ORGANIZATION_ID },
+        primaryImageOfPage: {
+          '@type': 'ImageObject',
+          url: 'https://nexgn.cloud/brand/og-image.png',
+        },
+        mainEntity: { '@id': SOFTWARE_APP_ID },
+        speakable: buildSpeakableNode(['#home-title', '#clear-answers']),
+        significantLink: [
+          `https://nexgn.cloud/${currentLng}/products`,
+          `https://nexgn.cloud/${currentLng}/pricing`,
+          `https://nexgn.cloud/${currentLng}/trust/legality`,
+          `https://nexgn.cloud/${currentLng}/alternatives`,
+          `https://nexgn.cloud/${currentLng}/developers`,
+          `https://nexgn.cloud/${currentLng}/help`,
+        ],
       },
+      buildBreadcrumbs(currentLng, [
+        { name: t('nav.home', 'Home'), url: '/' },
+      ]),
+      buildSoftwareApplicationNode(currentLng),
       buildProductNode({
         url: homeUrl,
         name: 'Nexgn eSignature',
         description: seoDescription,
         pricingUrl: `https://nexgn.cloud/${currentLng}/pricing`,
+        specs: [
+          { label: 'Monthly Volume', value: '19 (Free), 49 (Starter), Unlimited (Business)' },
+          { label: 'Storage Architecture', value: 'Google Drive BYOS + Dedicated Vault Beta (10GB/50GB)' },
+          { label: 'Integrity Verification', value: 'External SHA-256 Hash + UTC Audit Certificate (2 files)' },
+          { label: 'Encryption', value: 'TLS 1.3 in Transit · AES-256-GCM at Rest' },
+          { label: 'AI Data Policy', value: 'Opt-in Only · Zero Model Training' },
+        ],
       }),
+      {
+        '@type': 'FAQPage',
+        '@id': `${homeUrl}#faq`,
+        mainEntity: HOME_FAQS.map((item) => ({
+          '@type': 'Question',
+          name: tr(`faq.${item.key}.q`, item.q),
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: tr(`faq.${item.key}.a`, item.a),
+          },
+        })),
+      },
     ],
   };
 
@@ -1079,26 +1206,118 @@ const Home = () => {
         </div>
       </section>
 
-      {/* ============ 6C. QUICK ANSWERS / AEO SUMMARY ============ */}
-      <section className={`${styles.section} ${styles.faqBand}`} aria-labelledby="home-faq-heading">
+      {/* ============ 6C. CLEAR ANSWERS / CONNECTED FAQ & AEO SECTION ============ */}
+      <section
+        id="clear-answers"
+        className={`${styles.section} ${styles.faqBand}`}
+        aria-labelledby="home-faq-heading"
+      >
         <div className={styles.container}>
-          <div className={styles.head}>
-            <p className={styles.eyebrow} data-a="up">
-              {tr('faq.eyebrow', 'Clear Answers')}
-            </p>
-            <h2 id="home-faq-heading" className={styles.title} data-a="title">
-              <Words text={tr('faq.title', 'Common questions before switching.')} />
-            </h2>
-          </div>
+          <div className={styles.faqLayout}>
+            <div className={styles.faqSide}>
+              <p className={`${styles.eyebrow} ${styles.faqEyebrow}`} data-a="up">
+                {tr('faq.eyebrow', 'Clear Answers')}
+              </p>
+              <h2 id="home-faq-heading" className={`${styles.title} ${styles.faqTitle}`} data-a="title">
+                <Words text={tr('faq.title1', 'Common questions before')} />{' '}
+                <Words text={tr('faq.title2', 'switching.')} className={styles.red} />
+              </h2>
+              <p className={styles.faqLead} data-a="up">
+                {tr(
+                  'faq.lead',
+                  'Everything legal, IT, and operations teams verify across workflows, pricing, storage ownership, and SHA-256 audit evidence.'
+                )}
+              </p>
 
-          <ul className={styles.faqGrid}>
-            {HOME_FAQS.map((item) => (
-              <li key={item.key} className={styles.faqCard} data-a="up">
-                <h3 className={styles.faqQ}>{tr(`faq.${item.key}.q`, item.q)}</h3>
-                <p className={styles.faqA}>{tr(`faq.${item.key}.a`, item.a)}</p>
-              </li>
-            ))}
-          </ul>
+              <div
+                className={styles.faqTabs}
+                role="tablist"
+                aria-label={tr('faq.filterLabel', 'Filter questions by topic')}
+                data-a="up"
+              >
+                {HOME_FAQ_CATEGORIES.map((cat) => {
+                  const selected = faqCategory === cat.key;
+                  return (
+                    <button
+                      key={cat.key}
+                      type="button"
+                      role="tab"
+                      aria-selected={selected}
+                      className={`${styles.faqTab} ${selected ? styles.faqTabActive : ''}`}
+                      onClick={() => selectFaqCategory(cat.key)}
+                    >
+                      {tr(`faq.tabs.${cat.key}`, cat.label)}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className={styles.faqShortcuts} data-a="up">
+                <Link to={`/${currentLng}/help`} className={styles.faqShortcutLink}>
+                  <span>{tr('faq.allHelp', 'Browse all Help Center guides')}</span>
+                  <FiArrowRight aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+
+            <div className={styles.faqMain} data-a="up">
+              <div className={styles.faqAccordion}>
+                {visibleFaqs.map((item) => {
+                  const isOpen = openFaqKey === item.key;
+                  const numLabel = String(HOME_FAQS.findIndex((f) => f.key === item.key) + 1).padStart(2, '0');
+                  const panelId = `home-faq-panel-${item.key}`;
+                  return (
+                    <div
+                      key={item.key}
+                      className={styles.faqItem}
+                      data-open={isOpen ? 'true' : 'false'}
+                    >
+                      <h3 className={styles.faqQHeading}>
+                        <button
+                          type="button"
+                          id={`home-faq-trigger-${item.key}`}
+                          className={styles.faqTrigger}
+                          aria-expanded={isOpen}
+                          aria-controls={panelId}
+                          onClick={() => setOpenFaqKey(isOpen ? '' : item.key)}
+                        >
+                          <span className={styles.faqIndex} aria-hidden="true">
+                            {numLabel}
+                          </span>
+                          <span className={styles.faqQText}>{tr(`faq.${item.key}.q`, item.q)}</span>
+                          <span className={styles.faqPlusWrap} aria-hidden="true">
+                            <FiPlus className={styles.faqPlusIcon} />
+                          </span>
+                        </button>
+                      </h3>
+
+                      <div
+                        id={panelId}
+                        role="region"
+                        aria-labelledby={`home-faq-trigger-${item.key}`}
+                        className={styles.faqAnswerClip}
+                        data-open={isOpen ? 'true' : 'false'}
+                      >
+                        <div className={styles.faqAnswerInner}>
+                          <p className={styles.faqA}>{tr(`faq.${item.key}.a`, item.a)}</p>
+                          {item.linkTo && (
+                            <Link
+                              to={`/${currentLng}${item.linkTo}`}
+                              className={styles.faqDeepLink}
+                              tabIndex={isOpen ? undefined : -1}
+                            >
+                              <span>{tr(`faq.${item.key}.linkText`, item.linkText)}</span>
+                              <FiArrowRight aria-hidden="true" />
+                            </Link>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 

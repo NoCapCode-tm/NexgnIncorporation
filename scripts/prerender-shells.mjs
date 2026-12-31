@@ -16,6 +16,7 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
 import { generateOgImagesBatch, getOgImageUrl } from './generate-og-images.mjs';
+import { generateMarkdownMirrors, loadCompetitors, resolveRouteMeta } from './generate-markdown-mirrors.mjs';
 
 const DIST = path.resolve('dist');
 const SITE = 'https://nexgn.cloud';
@@ -154,13 +155,21 @@ const normalizeHead = (html, pathname) => {
     meta[key] = attr(keep, 'content') ?? '';
   }
 
-  // --- canonical + hreflang: replace with this URL's own
+  // --- canonical + hreflang + AXO/Markdown discovery links: replace with this URL's own
   head = head.replace(/<link\b[^>]*rel=["']canonical["'][^>]*>\s*/gi, '');
   head = head.replace(/<link\b[^>]*rel=["']alternate["'][^>]*hreflang=[^>]*>\s*/gi, '');
+  head = head.replace(/<link\b[^>]*rel=["']alternate["'][^>]*type=["']text\/markdown["'][^>]*>\s*/gi, '');
+  head = head.replace(/<link\b[^>]*rel=["']alternate["'][^>]*type=["']application\/openapi\+json["'][^>]*>\s*/gi, '');
+  head = head.replace(/<link\b[^>]*rel=["']ai-catalog["'][^>]*>\s*/gi, '');
   const canonical = `${SITE}${pathname}`;
   const rest2 = pathname.split('/').slice(2).join('/');
   const alt = (lng) => `${SITE}/${lng}${rest2 ? `/${rest2}` : ''}`;
   let links = `  <link rel="canonical" href="${esc(canonical)}" />\n`;
+  links += `  <link rel="ai-catalog" href="${SITE}/.well-known/ai-catalog.json" />\n`;
+  links += `  <link rel="alternate" type="text/markdown" href="${esc(`${canonical}.md`)}" />\n`;
+  if (/^\/(?:en|es|hi)\/developers(?:\/|$)/.test(pathname)) {
+    links += `  <link rel="alternate" type="application/openapi+json" href="${SITE}/openapi.json" />\n`;
+  }
   if (LOCALES.includes(pathname.split('/')[1])) {
     for (const lng of LOCALES) links += `  <link rel="alternate" hreflang="${lng}" href="${esc(alt(lng))}" />\n`;
     links += `  <link rel="alternate" hreflang="x-default" href="${esc(alt('en'))}" />\n`;
@@ -250,9 +259,9 @@ const applyHeadFallbacks = async (html, pathname, info) => {
     head += `  ${tag.trim()}\n`;
     return '';
   });
-  // Deduplicate static fallback Organization JSON-LD from public/index.html once Helmet's @graph is present
+  // Deduplicate static fallback JSON-LD from Step 1 / public/index.html once Helmet's full @graph is present
   if (head.includes('https://nexgn.cloud/#organization') && head.includes('"@graph"')) {
-    head = head.replace(/<script\b[^>]*data-static-org=["']true["'][^>]*>[\s\S]*?<\/script>\s*/gi, '');
+    head = head.replace(/<script\b[^>]*data-static-(?:org|page)=["']true["'][^>]*>[\s\S]*?<\/script>\s*/gi, '');
   }
 
   // Hub URLs (/products/<slug>, /solutions/<slug>) share one hub component; only fall back to the section's
@@ -520,9 +529,167 @@ const snapshotPages = async (pathnames, shell) => {
   return { ok: ok.length, failed, noH1, noSchema, fallbackUsed, errorPages, seo, ogItems, rootHtml };
 };
 
+const loadStaticFallbackInputs = async () => {
+  const translations = {};
+  for (const lng of LOCALES) {
+    try {
+      translations[lng] = JSON.parse(await fs.readFile(path.resolve('public', 'locales', lng, 'translation.json'), 'utf8'));
+    } catch {
+      translations[lng] = {};
+    }
+  }
+  let blogsData = {};
+  try {
+    blogsData = JSON.parse(await fs.readFile(path.resolve('src', 'pages', 'company', 'blogsData.json'), 'utf8'));
+  } catch {
+    blogsData = {};
+  }
+  let compData = { COMPETITORS: [] };
+  try {
+    compData = await loadCompetitors();
+  } catch {
+    compData = { COMPETITORS: [] };
+  }
+  return { translations, blogsData, compData };
+};
+
+const buildStaticPageSchema = (pathname, lng, fullTitle, cleanDesc) => {
+  const canonical = `${SITE}${pathname}`;
+  const parts = pathname.split('/').filter(Boolean);
+  const subPath = parts.length > 1 ? `/${parts.slice(1).join('/')}` : '';
+  const breadcrumbItems = [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/${lng}` },
+  ];
+  if (subPath) {
+    breadcrumbItems.push({
+      '@type': 'ListItem',
+      position: 2,
+      name: fullTitle.replace(/\s*\|\s*Nexgn.*$/i, ''),
+      item: canonical,
+    });
+  }
+  const graph = [
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE}/#website`,
+      url: SITE,
+      name: 'Nexgn',
+      inLanguage: lng,
+      publisher: { '@id': `${SITE}/#organization` },
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: { '@type': 'EntryPoint', urlTemplate: `${SITE}/${lng}/help?q={search_term_string}` },
+        'query-input': 'required name=search_term_string',
+      },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${canonical}#webpage`,
+      url: canonical,
+      name: fullTitle,
+      description: cleanDesc,
+      inLanguage: lng,
+      isPartOf: { '@id': `${SITE}/#website` },
+      publisher: { '@id': `${SITE}/#organization` },
+      speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', 'header p'] },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: breadcrumbItems,
+    },
+  ];
+  if (subPath === '' || subPath === '/pricing' || subPath.startsWith('/products')) {
+    graph.push({
+      '@type': ['WebApplication', 'SoftwareApplication'],
+      '@id': `${SITE}/#software`,
+      name: 'Nexgn eSignature & Agreement Platform',
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web, Windows, macOS, Linux, iOS, Android',
+      isAccessibleForFree: true,
+      url: 'https://sign.nexgn.cloud/',
+      publisher: { '@id': `${SITE}/#organization` },
+    });
+  }
+  if (subPath.startsWith('/developers')) {
+    graph.push({
+      '@type': 'WebAPI',
+      '@id': `${canonical}#webapi`,
+      name: 'Nexgn REST API v2',
+      documentation: `${SITE}/en/developers/api-reference`,
+      termsOfService: `${SITE}/en/legal/terms`,
+      sameAs: `${SITE}/openapi.json`,
+      provider: { '@id': `${SITE}/#organization` },
+    });
+  }
+  return { '@context': 'https://schema.org', '@graph': graph };
+};
+
+const clipTitle = (raw, max = 60) => {
+  const clean = String(raw || 'Nexgn').replace(/\s+/g, ' ').trim();
+  if (clean.length <= max) return clean;
+  const suffix = ' | Nexgn';
+  const base = clean.replace(/\s*\|\s*Nexgn.*$/i, '').trim();
+  const limit = max - suffix.length;
+  const cut = base.slice(0, limit);
+  const sp = cut.lastIndexOf(' ');
+  const shortened = (sp > Math.floor(limit * 0.5) ? cut.slice(0, sp) : cut).replace(/[\s.,;:—–-]+$/u, '');
+  return `${shortened}${suffix}`;
+};
+
+const enrichStaticShell = (shellHtml, pathname, meta) => {
+  const parts = pathname.split('/').filter(Boolean);
+  const lng = LOCALES.includes(parts[0]) ? parts[0] : 'en';
+  const restPath = parts.length > 1 ? `/${parts.slice(1).join('/')}` : '';
+  const canonical = `${SITE}${pathname}`;
+  const rawWithBrand = /nexgn/i.test(meta.title || '') ? meta.title : `${meta.title} | Nexgn`;
+  const fullTitle = clipTitle(rawWithBrand, 60);
+  const cleanDesc = clip(meta.description || '');
+  const staticSchema = buildStaticPageSchema(pathname, lng, fullTitle, cleanDesc);
+
+  let html = shellHtml;
+  html = html.replace(/<html(?:\s+lang="[^"]*")?/, `<html lang="${lng}"`);
+  html = html.replace(/<title\b[^>]*>[\s\S]*?<\/title>\s*/gi, '');
+  html = html.replace(/<meta\b[^>]*name=["'](?:title|description)["'][^>]*>\s*/gi, '');
+  html = html.replace(/<meta\b[^>]*property=["'](?:og:url|og:title|og:description|og:locale)["'][^>]*>\s*/gi, '');
+  html = html.replace(/<meta\b[^>]*name=["'](?:twitter:url|twitter:title|twitter:description|twitter:image:alt)["'][^>]*>\s*/gi, '');
+  html = html.replace(/<link\b[^>]*rel=["']canonical["'][^>]*>\s*/gi, '');
+  html = html.replace(/<link\b[^>]*rel=["']alternate["'][^>]*type=["']text\/markdown["'][^>]*>\s*/gi, '');
+  html = html.replace(/<link\b[^>]*rel=["']alternate["'][^>]*hreflang=[^>]*>\s*/gi, '');
+  html = html.replace(/<script\b[^>]*data-static-page=["']true["'][^>]*>[\s\S]*?<\/script>\s*/gi, '');
+
+  const ogLocale = lng === 'es' ? 'es_ES' : lng === 'hi' ? 'hi_IN' : 'en_US';
+  const altLinks = LOCALES.map(
+    (l) => `  <link rel="alternate" hreflang="${l}" href="${esc(`${SITE}/${l}${restPath}`)}" />`
+  ).join('\n');
+  const headAdditions = [
+    `  <title>${esc(fullTitle)}</title>`,
+    `  <meta name="title" content="${esc(fullTitle)}" />`,
+    cleanDesc ? `  <meta name="description" content="${esc(cleanDesc)}" />` : '',
+    `  <link rel="canonical" href="${esc(canonical)}" />`,
+    `  <link rel="alternate" type="text/markdown" href="${esc(`${canonical}.md`)}" />`,
+    altLinks,
+    `  <link rel="alternate" hreflang="x-default" href="${esc(`${SITE}/en${restPath}`)}" />`,
+    `  <meta property="og:url" content="${esc(canonical)}" />`,
+    `  <meta property="og:locale" content="${ogLocale}" />`,
+    `  <meta property="og:title" content="${esc(fullTitle)}" />`,
+    cleanDesc ? `  <meta property="og:description" content="${esc(cleanDesc)}" />` : '',
+    `  <meta name="twitter:url" content="${esc(canonical)}" />`,
+    `  <meta name="twitter:title" content="${esc(fullTitle)}" />`,
+    cleanDesc ? `  <meta name="twitter:description" content="${esc(cleanDesc)}" />` : '',
+    `  <meta name="twitter:image:alt" content="${esc(fullTitle)}" />`,
+    `  <script type="application/ld+json" data-static-page="true">${JSON.stringify(staticSchema).replace(/</g, '\\u003c')}</script>`,
+  ]
+    .filter(Boolean)
+    .join('\n');
+
+  html = html.replace('</head>', `${headAdditions}\n</head>`);
+  return disableEmailObfuscation(html);
+};
+
 const main = async () => {
   const shell = await fs.readFile(path.join(DIST, 'index.html'), 'utf8');
   const xml = await readSitemap();
+  const staticInputs = await loadStaticFallbackInputs();
 
   const urls = [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => m[1]);
   let written = 0;
@@ -537,12 +704,12 @@ const main = async () => {
     }
     if (!pathname || /\.(txt|md|xml)$/i.test(pathname)) continue; // "/" is dist/index.html; skip non-HTML GEO docs (/llms*.txt, /llms/*.md)
 
-    const lng = pathname.split('/')[1];
-    const canonical = `${SITE}${pathname}`;
-
-    let html = shell;
-    if (/^(en|es|hi)$/.test(lng)) html = html.replace(/<html(?:\s+lang="[^"]*")?/, `<html lang="${lng}"`);
-    html = html.replace('</head>', `  <link rel="canonical" href="${canonical}" />\n</head>`);
+    const parts = pathname.split('/').filter(Boolean);
+    const lng = LOCALES.includes(parts[0]) ? parts[0] : 'en';
+    const subPath = parts.length > 1 ? `/${parts.slice(1).join('/')}` : '';
+    const tr = staticInputs.translations[lng] || staticInputs.translations.en || {};
+    const routeMeta = resolveRouteMeta(subPath, tr, staticInputs.blogsData, staticInputs.compData);
+    const html = enrichStaticShell(shell, pathname, routeMeta);
 
     // /en/pricing -> dist/en/pricing.html ; /en -> dist/en.html
     const file = path.join(DIST, `${pathname}.html`);
@@ -553,11 +720,10 @@ const main = async () => {
   }
 
   // Unknown URLs still need the app shell (the router shows the NotFound page), and GitHub Pages
-  // 404 responses must carry noindex so crawlers never index missing URLs.
+  // 404 responses must carry strict noindex (strip any inherited index directive from index.html).
+  const stripped404 = shell.replace(/<meta\b[^>]*name=["']robots["'][^>]*>\s*/gi, '');
   const shell404 = disableEmailObfuscation(
-    /content=["']noindex/i.test(shell)
-      ? shell
-      : shell.replace('</head>', '  <meta name="robots" content="noindex, follow" />\n</head>')
+    stripped404.replace('</head>', '  <meta name="robots" content="noindex, follow" />\n</head>')
   );
   await fs.writeFile(path.join(DIST, '404.html'), shell404);
 
@@ -565,9 +731,16 @@ const main = async () => {
 
   if (snap.ogItems?.length) await generateOgImagesBatch(snap.ogItems, DIST);
 
-  // "/" is a duplicate of /en: ship the rendered /en content (so it has an <h1>, text and links) with the
-  // canonical pointing at /en. Written last, because the snapshot server serves dist/index.html.
-  if (snap.rootHtml) await fs.writeFile(path.join(DIST, 'index.html'), snap.rootHtml);
+  // "/" is a duplicate of /en: ship the rendered /en content with canonical pointing at /en.
+  // If Chromium did not run locally, still upgrade dist/index.html with canonical + hreflang + /en.md.
+  if (snap.rootHtml) {
+    await fs.writeFile(path.join(DIST, 'index.html'), snap.rootHtml);
+  } else {
+    const fallbackRootMeta = resolveRouteMeta('', staticInputs.translations.en || {}, staticInputs.blogsData, staticInputs.compData);
+    await fs.writeFile(path.join(DIST, 'index.html'), enrichStaticShell(shell, ROOT_SOURCE, fallbackRootMeta));
+  }
+
+  await generateMarkdownMirrors(DIST);
 
   // SEO length report (Ahrefs: title > 60, description < 110 or > 160 characters)
   const lines = [];

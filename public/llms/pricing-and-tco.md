@@ -10,7 +10,7 @@ Traditional vendors lock organizations into restrictive annual caps (e.g., 100 e
 
 | Subscription Tier | Monthly Price | Monthly Envelopes | Team Seats | Included Storage & Core Capabilities |
 | :--- | :--- | :--- | :--- | :--- |
-| **Free** | **$0 / mo** (`₹0`) | 19 Envelopes / mo | 1 Seat | AES-256-GCM encryption, SHA-256 sealing, zero signer accounts |
+| **Free** | **$0 / mo** (`₹0`) | 19 Envelopes / mo | 1 Seat | AES-256-GCM encryption, external SHA-256 hash check, zero signer accounts |
 | **Starter** | **$9 / mo** (`₹900 / mo`) | 49 Envelopes / mo | Up to 5 Seats | Automated reminders, multi-signer routing, reusable templates, 10 GB vault or Google Drive BYOS |
 | **Business** | **$19 / mo** (`₹1,900 / mo`) | **UNLIMITED** | Up to 15 Seats | Unlimited volume, granular RBAC, Nexgn AI tools, 50 GB vault or Google Drive BYOS, REST API & HMAC webhooks |
 

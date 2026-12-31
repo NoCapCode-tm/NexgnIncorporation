@@ -1,0 +1,31 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://api.nexgn.cloud/v2",
+      "service-desc": [
+        {
+          "href": "https://nexgn.cloud/openapi.json",
+          "type": "application/vnd.oai.openapi+json;version=3.1"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://nexgn.cloud/en/developers/api-reference",
+          "type": "text/html"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://status.nexgn.cloud",
+          "type": "text/html"
+        }
+      ],
+      "describedby": [
+        {
+          "href": "https://nexgn.cloud/llms/api-and-webhooks.md",
+          "type": "text/markdown"
+        }
+      ]
+    }
+  ]
+}

@@ -3,8 +3,18 @@ import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FiArrowRight, FiCheck, FiX } from 'react-icons/fi';
 import gsap from 'gsap';
-import { SEOHead, buildBreadcrumbs, ORGANIZATION_ID } from '../../components/seo/SEOHead';
-import { buildProductNode } from '../../utils/productSchema';
+import {
+  SEOHead,
+  buildBreadcrumbs,
+  buildSoftwareApplicationNode,
+  buildSpeakableNode,
+  ORGANIZATION_ID,
+} from '../../components/seo/SEOHead';
+import {
+  buildOfferCatalogNode,
+  buildPricingUnitSpec,
+  buildProductNode,
+} from '../../utils/productSchema';
 import CtaBanner from '../../components/common/CtaBanner';
 import usePricingAnimations from '../../hooks/usePricingAnimations';
 import styles from './Pricing.module.css';
@@ -159,7 +169,7 @@ const FAQS = [
   },
   {
     q: 'Are Nexgn electronic signatures legally binding worldwide?',
-    a: 'Yes. Every completed agreement appends a cryptographic SHA-256 Audit Certificate aligned with India (IT Act 2000 & BSA 2023 Sec. 63), US (ESIGN & UETA), UK & EU (eIDAS), South Korea (Electronic Signature Act), Brazil (Law 14.063 Simple/Advanced), Israel (Law 5761-2001), and UNCITRAL frameworks.',
+    a: 'Yes. Every completed agreement generates a SHA-256 Audit Certificate for external document hash verification aligned with India (IT Act 2000 & BSA 2023 Sec. 63), US (ESIGN & UETA), UK & EU (eIDAS), South Korea (Electronic Signature Act), Brazil (Law 14.063 Simple/Advanced), Israel (Law 5761-2001), and UNCITRAL frameworks.',
   },
   {
     q: 'Do you support INR billing with GST invoices alongside USD?',
@@ -261,7 +271,22 @@ const Pricing = () => {
   );
   const pageUrl = `https://nexgn.cloud/${currentLng}/pricing`;
 
-  // Full Structured Data Graph (WebPage + BreadcrumbList + Product + FAQPage)
+  const planOffers = PLANS.map((plan) => {
+    const { perMonth } = priceInfo(plan.price[currency], billing);
+    return {
+      '@type': 'Offer',
+      name: `Nexgn ${tr(`plans.${plan.key}.name`, plan.name)}`,
+      description: tr(`plans.${plan.key}.desc`, plan.desc),
+      sku: `nexgn-${plan.key}-${currency.toLowerCase()}-${billing}`,
+      price: String(perMonth),
+      priceCurrency: currency,
+      availability: 'https://schema.org/OnlineOnly',
+      priceSpecification: buildPricingUnitSpec({ price: perMonth, currency, billing }),
+      url: `${SIGNUP_URL}?plan=${plan.key}`,
+    };
+  });
+
+  // Full Structured Data Graph (WebPage + BreadcrumbList + SoftwareApplication + OfferCatalog + Product + FAQPage)
   const pricingSchema = {
     '@graph': [
       {
@@ -274,27 +299,29 @@ const Pricing = () => {
         isPartOf: { '@id': 'https://nexgn.cloud/#website' },
         about: { '@id': ORGANIZATION_ID },
         mainEntity: { '@id': `${pageUrl}#product` },
+        speakable: buildSpeakableNode(['#pricing-banner-title', '#pricing-main-heading']),
       },
       buildBreadcrumbs(currentLng, [
         { name: t('nav.home', 'Home'), url: '/' },
         { name: t('nav.pricing', 'Pricing'), url: '/pricing' },
       ]),
+      buildSoftwareApplicationNode(currentLng),
+      buildOfferCatalogNode({
+        url: pageUrl,
+        name: `Nexgn eSignature Plans (${currency})`,
+        offers: planOffers,
+      }),
       buildProductNode({
         url: pageUrl,
         name: 'Nexgn eSignature Platform',
         description: seoDescription,
-        offers: PLANS.map((plan) => {
-          const { perMonth } = priceInfo(plan.price[currency], billing);
-          return {
-            '@type': 'Offer',
-            name: `Nexgn ${tr(`plans.${plan.key}.name`, plan.name)}`,
-            description: tr(`plans.${plan.key}.desc`, plan.desc),
-            price: String(perMonth),
-            priceCurrency: currency,
-            availability: 'https://schema.org/OnlineOnly',
-            url: `${SIGNUP_URL}?plan=${plan.key}`,
-          };
-        }),
+        offers: planOffers,
+        specs: [
+          { label: 'Free Tier', value: '19 envelopes/mo · 1 seat · Google Drive BYOS' },
+          { label: 'Starter Tier', value: '49 envelopes/mo · 5 seats · 10GB Dedicated Vault (Beta) + BYOS' },
+          { label: 'Business Tier', value: 'Unlimited envelopes · 15 seats · 50GB Dedicated Vault (Beta) + BYOS · Nexgn AI · REST API v2' },
+          { label: 'Annual Discount', value: 'Save 20% with annual billing' },
+        ],
       }),
       {
         '@type': 'FAQPage',

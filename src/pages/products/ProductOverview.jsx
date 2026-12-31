@@ -58,7 +58,7 @@ const ProductOverview = () => {
         seoTitle: t('products.core.esignature.seoTitle', 'Online eSignature Platform | Legally Binding | Nexgn'),
         seoDescription: t(
           'products.core.esignature.seoDescription',
-          'Execute legally binding electronic signatures compliant across India, US, UK, EU, South Korea, Brazil, and Israel with SHA-256 audit seals.'
+          'Execute legally binding electronic signatures compliant across India, US, UK, EU, South Korea, Brazil, and Israel with external SHA-256 hash verification.'
         ),
         briefing: {
           summary: t(
@@ -67,7 +67,7 @@ const ProductOverview = () => {
           ),
           specs: [
             { label: t('products.core.spec.signerAcct', 'Signer Account'), value: t('products.core.spec.notRequired', 'Not Required ($0 Free to Sign)') },
-            { label: t('products.core.spec.seal', 'Tamper Proofing'), value: 'SHA-256 + UTC & IP Audit' },
+            { label: t('products.core.spec.seal', 'Integrity Verification'), value: 'External SHA-256 Hash + UTC & IP Audit' },
             { label: t('products.core.spec.jurisdictions', 'Compliance'), value: 'IN · US · UK · EU · KR · BR · IL' },
           ],
           faqs: [

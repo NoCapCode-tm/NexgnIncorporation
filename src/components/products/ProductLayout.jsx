@@ -2,9 +2,22 @@ import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FiArrowRight } from 'react-icons/fi';
-import { SEOHead, buildBreadcrumbs } from '../seo/SEOHead';
+import {
+  SEOHead,
+  buildArticleNode,
+  buildBreadcrumbs,
+  buildSoftwareApplicationNode,
+  buildSpeakableNode,
+  ORGANIZATION_ID,
+} from '../seo/SEOHead';
 import useProductAnimations from '../../hooks/useProductAnimations';
-import { buildProductSchema } from '../../utils/productSchema';
+import {
+  buildOfferCatalogNode,
+  buildProductNode,
+  buildProductSchema,
+  buildPropertyValueList,
+  buildWebApiNode,
+} from '../../utils/productSchema';
 import styles from './ProductLayout.module.css';
 
 const LANGS = ['en', 'es', 'hi'];
@@ -594,6 +607,13 @@ const ProductLayout = ({
       ? resolvedSeoTitle
       : `${resolvedSeoTitle} | Nexgn`);
 
+  const activeSpecs = targetSection?.briefing?.specs || hubBriefing?.specs || null;
+  const activeBriefSummary = targetSection?.briefing?.summary || hubBriefing?.summary || '';
+  const isProductsHub = cleanPageUrl === '/products';
+  const isDevelopersRoute = cleanPageUrl === '/developers' || cleanPageUrl.startsWith('/developers/');
+  const isSolutionsOrPartners =
+    cleanPageUrl.startsWith('/solutions/') || cleanPageUrl === '/partners';
+
   const autoBreadcrumbs = (() => {
     if (Array.isArray(breadcrumbs) && breadcrumbs.length) return breadcrumbs;
     if (!cleanPageUrl || cleanPageUrl === '/') return null;
@@ -616,6 +636,76 @@ const ProductLayout = ({
     return items;
   })();
 
+  const extraNodes = [];
+  let mainEntityId = null;
+
+  if (canonicalUrl) {
+    if (productSchema) {
+      extraNodes.push(productSchema);
+      extraNodes.push(buildSoftwareApplicationNode(currentLng));
+      mainEntityId = `${canonicalUrl}#product`;
+    } else if (isProductsHub) {
+      extraNodes.push(
+        buildProductNode({
+          url: canonicalUrl,
+          name: 'Nexgn Agreement Platform',
+          description: activeBriefSummary || resolvedSeoDescription,
+          pricingUrl: `https://nexgn.cloud/${currentLng}/pricing`,
+          specs: activeSpecs,
+        })
+      );
+      extraNodes.push(buildOfferCatalogNode({ url: `https://nexgn.cloud/${currentLng}/pricing` }));
+      extraNodes.push(buildSoftwareApplicationNode(currentLng));
+      mainEntityId = `${canonicalUrl}#product`;
+    } else if (isDevelopersRoute) {
+      extraNodes.push(
+        buildWebApiNode({
+          url: canonicalUrl,
+          name: fullRenderedTitle || 'Nexgn REST API v2',
+          description: activeBriefSummary || resolvedSeoDescription,
+          specs: activeSpecs,
+        })
+      );
+      extraNodes.push(
+        buildArticleNode({
+          type: 'TechArticle',
+          url: canonicalUrl,
+          headline: fullRenderedTitle || heroTitle,
+          description: resolvedSeoDescription,
+          inLanguage: currentLng,
+          section: 'Developer Documentation',
+        })
+      );
+      mainEntityId = `${canonicalUrl}#webapi`;
+    } else if (isSolutionsOrPartners) {
+      const properties = buildPropertyValueList(activeSpecs);
+      extraNodes.push({
+        '@type': 'Service',
+        '@id': `${canonicalUrl}#service`,
+        name: targetSection?.title || heroTitle,
+        description: activeBriefSummary || resolvedSeoDescription,
+        serviceType: 'Electronic Signature & Agreement Workflow Automation',
+        provider: { '@id': ORGANIZATION_ID },
+        areaServed: 'Worldwide',
+        url: canonicalUrl,
+        ...(properties.length ? { additionalProperty: properties } : {}),
+      });
+      mainEntityId = `${canonicalUrl}#service`;
+    } else {
+      extraNodes.push(
+        buildArticleNode({
+          type: 'TechArticle',
+          url: canonicalUrl,
+          headline: fullRenderedTitle || heroTitle,
+          description: activeBriefSummary || resolvedSeoDescription,
+          inLanguage: currentLng,
+          section: navHeader || 'Platform Documentation',
+        })
+      );
+      mainEntityId = `${canonicalUrl}#article`;
+    }
+  }
+
   const combinedSchema = cleanPageUrl
     ? {
         '@graph': [
@@ -627,12 +717,15 @@ const ProductLayout = ({
             description: resolvedSeoDescription,
             inLanguage: currentLng,
             isPartOf: { '@id': 'https://nexgn.cloud/#website' },
+            publisher: { '@id': ORGANIZATION_ID },
+            speakable: buildSpeakableNode(['h1', 'header p']),
+            ...(mainEntityId ? { mainEntity: { '@id': mainEntityId } } : {}),
             ...(autoBreadcrumbs ? { breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` } } : {}),
           },
           ...(autoBreadcrumbs
             ? [{ ...buildBreadcrumbs(currentLng, autoBreadcrumbs), '@id': `${canonicalUrl}#breadcrumb` }]
             : []),
-          ...(productSchema ? [productSchema] : []),
+          ...extraNodes,
         ],
       }
     : null;

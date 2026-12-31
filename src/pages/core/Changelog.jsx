@@ -152,7 +152,7 @@ const RELEASES = [
         type: 'added',
         isApi: true,
         title: '',
-        desc: 'Launched Nexgn Public Beta with core PDF signature placement, SHA-256 tamper-evident Audit Certificates, and multi-signer email dispatch.',
+        desc: 'Launched Nexgn Public Beta with core PDF signature placement, SHA-256 Audit Certificates for external verification, and multi-signer email dispatch.',
       },
     ],
     links: [{ key: 'docs', label: 'Read Documentation', to: '/products/esignature', arrow: false }],
@@ -190,7 +190,7 @@ const RELEASES = [
     isoDate: '2026-07-02',
     major: false,
     hasShowcase: false,
-    title: 'REST API v2 Sandbox, Embedded Signing & SHA-256 Sealing Engine',
+    title: 'REST API v2 Sandbox, Embedded Signing & SHA-256 Hash Engine',
     items: [
       {
         id: 'rest',
@@ -203,8 +203,8 @@ const RELEASES = [
         id: 'sha256',
         type: 'improved',
         isApi: false,
-        title: 'Cryptographic Audit Sealing:',
-        desc: 'Added deterministic SHA-256 checksum computation over finalized PDFs paired with UTC timestamps and IPv4/IPv6 telemetry.',
+        title: 'External SHA-256 Document Hashing:',
+        desc: 'Added deterministic SHA-256 checksum computation over finalized PDFs paired with UTC timestamps and IPv4/IPv6 telemetry for external hash checks.',
       },
     ],
     links: [{ key: 'docs', label: 'Explore API Reference', to: '/developers/api-reference', arrow: true }],

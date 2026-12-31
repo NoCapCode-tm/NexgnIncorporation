@@ -1,38 +1,93 @@
 const SITE = 'https://nexgn.cloud';
 const LANG_PREFIX = /^\/(en|es|hi)(?=\/|$)/;
 
+export const ORGANIZATION_ID = `${SITE}/#organization`;
+export const SOFTWARE_APP_ID = `${SITE}/#software`;
+
+/* Reusable UnitPriceSpecification helper (Schema.org v30.1). */
+export const buildPricingUnitSpec = ({
+  price,
+  currency = 'USD',
+  billing = 'monthly',
+}) => ({
+  '@type': 'UnitPriceSpecification',
+  price: String(price),
+  priceCurrency: currency,
+  billingDuration: 1,
+  unitCode: billing === 'yearly' ? 'ANN' : 'MON',
+  unitText: billing === 'yearly' ? 'year' : 'month',
+});
+
+/* Converts UI spec pairs ({ label, value } or { name, value }) into PropertyValue triples. */
+export const buildPropertyValueList = (specs = []) =>
+  (Array.isArray(specs) ? specs : [])
+    .map((item) => {
+      const name = String(item?.name ?? item?.label ?? '').trim();
+      const value = String(item?.value ?? '').trim();
+      if (!name || !value) return null;
+      return {
+        '@type': 'PropertyValue',
+        name,
+        value,
+      };
+    })
+    .filter(Boolean);
+
 /* Plan offers shown on /pricing (Free, Starter, Business). Keep in sync with Pricing.jsx. */
-export const buildProductOffers = (pricingUrl) => [
-  {
-    '@type': 'Offer',
-    name: 'Nexgn Free',
-    price: '0',
-    priceCurrency: 'USD',
-    availability: 'https://schema.org/OnlineOnly',
-    url: `${pricingUrl}`,
-  },
-  {
-    '@type': 'Offer',
-    name: 'Nexgn Starter',
-    price: '9',
-    priceCurrency: 'USD',
-    availability: 'https://schema.org/OnlineOnly',
-    url: `${pricingUrl}`,
-  },
-  {
-    '@type': 'Offer',
-    name: 'Nexgn Business',
-    price: '19',
-    priceCurrency: 'USD',
-    availability: 'https://schema.org/OnlineOnly',
-    url: `${pricingUrl}`,
-  },
-];
+export const buildProductOffers = (pricingUrl = `${SITE}/en/pricing`, currency = 'USD') => {
+  const pricing = {
+    free: currency === 'INR' ? '0' : '0',
+    starter: currency === 'INR' ? '900' : '9',
+    business: currency === 'INR' ? '1900' : '19',
+  };
+  return [
+    {
+      '@type': 'Offer',
+      name: 'Nexgn Free',
+      description: '19 monthly envelopes, 1 seat, AES-256-GCM encryption, external SHA-256 hash verification, and Google Drive BYOS.',
+      price: pricing.free,
+      priceCurrency: currency,
+      availability: 'https://schema.org/OnlineOnly',
+      priceSpecification: buildPricingUnitSpec({ price: pricing.free, currency }),
+      url: pricingUrl,
+    },
+    {
+      '@type': 'Offer',
+      name: 'Nexgn Starter',
+      description: '49 monthly envelopes, 5 team seats, 10GB Dedicated Vault (Beta) or Google Drive BYOS, templates, and auto-reminders.',
+      price: pricing.starter,
+      priceCurrency: currency,
+      availability: 'https://schema.org/OnlineOnly',
+      priceSpecification: buildPricingUnitSpec({ price: pricing.starter, currency }),
+      url: pricingUrl,
+    },
+    {
+      '@type': 'Offer',
+      name: 'Nexgn Business',
+      description: 'Unlimited monthly envelopes, 15 team seats, 50GB Dedicated Vault (Beta) or Google Drive BYOS, Nexgn AI, RBAC, and REST API v2 webhooks.',
+      price: pricing.business,
+      priceCurrency: currency,
+      availability: 'https://schema.org/OnlineOnly',
+      priceSpecification: buildPricingUnitSpec({ price: pricing.business, currency }),
+      url: pricingUrl,
+    },
+  ];
+};
+
+export const buildOfferCatalogNode = ({
+  url = `${SITE}/en/pricing`,
+  name = 'Nexgn eSignature Plans',
+  offers = null,
+}) => ({
+  '@type': 'OfferCatalog',
+  '@id': `${url}#offercatalog`,
+  name,
+  itemListElement: offers || buildProductOffers(url, 'USD'),
+});
 
 /**
  * Shared schema.org Product node builder compliant with Google Product Rich Results
- * (uses valid Offer objects with price, priceCurrency, availability, and url rather than
- * SoftwareApplication, which requires user-submitted aggregateRating or review in Google).
+ * (uses valid Offer objects with price, priceCurrency, availability, UnitPriceSpecification, and url).
  */
 export const buildProductNode = ({
   url,
@@ -40,25 +95,72 @@ export const buildProductNode = ({
   description = '',
   offers = null,
   pricingUrl = `${SITE}/en/pricing`,
-}) => ({
-  '@type': 'Product',
-  '@id': `${url}#product`,
-  name: /^nexgn\b/i.test(name) ? name : `Nexgn ${name}`,
-  description,
+  specs = null,
+  category = 'Business software > Electronic signature',
+}) => {
+  const properties = buildPropertyValueList(specs);
+  return {
+    '@type': 'Product',
+    '@id': `${url}#product`,
+    name: /^nexgn\b/i.test(name) ? name : `Nexgn ${name}`,
+    description,
+    url,
+    image: `${SITE}/android-chrome-512x512.png`,
+    brand: { '@type': 'Brand', name: 'Nexgn' },
+    manufacturer: { '@id': ORGANIZATION_ID },
+    category,
+    isRelatedTo: { '@id': SOFTWARE_APP_ID },
+    offers: offers || buildProductOffers(pricingUrl),
+    ...(properties.length ? { additionalProperty: properties } : {}),
+  };
+};
+
+export const buildWebApiNode = ({
   url,
-  image: `${SITE}/android-chrome-512x512.png`,
-  brand: { '@type': 'Brand', name: 'Nexgn' },
-  category: 'Business software > Electronic signature',
-  offers: offers || buildProductOffers(pricingUrl),
+  name = 'Nexgn REST API v2',
+  description = 'OpenAPI 3.1 REST API for programmatic eSignatures, embedded signing sessions, VaultLink BYOS storage, and HMAC-SHA256 webhooks.',
+  documentation = `${SITE}/en/developers/api-reference`,
+  termsOfService = `${SITE}/en/legal/terms`,
+  specs = null,
+}) => {
+  const properties = buildPropertyValueList(specs);
+  return {
+    '@type': 'WebAPI',
+    '@id': `${url}#webapi`,
+    name,
+    description,
+    url,
+    documentation,
+    termsOfService,
+    provider: { '@id': ORGANIZATION_ID },
+    sameAs: `${SITE}/openapi.json`,
+    ...(properties.length ? { additionalProperty: properties } : {}),
+  };
+};
+
+export const buildDefinedTermSetNode = ({
+  url,
+  name,
+  description = '',
+  terms = [],
+}) => ({
+  '@type': 'DefinedTermSet',
+  '@id': `${url}#termset`,
+  name,
+  ...(description ? { description } : {}),
+  hasDefinedTerm: terms
+    .filter((t) => t?.name && t?.description)
+    .map((t) => ({
+      '@type': 'DefinedTerm',
+      name: t.name,
+      description: t.description,
+      inDefinedTermSet: `${url}#termset`,
+    })),
 });
 
 /**
  * schema.org Product for a single /products/<slug> URL (clears Ahrefs "Product page missing Product schema").
  * Returns null for anything that is not a product detail URL (/products itself, /solutions/..., etc.).
- *
- * `sections` are the hub's sections; the one whose id / routeSlug / alias matches the URL slug supplies the
- * name and description. Retired URLs that no longer have their own section (e.g. /products/ai-clause-assistant)
- * fall back to the hub's own title and lead.
  */
 export const buildProductSchema = ({ pathname, lng = 'en', sections = [], hubTitle = '', hubLead = '' }) => {
   const path = (pathname || '').replace(LANG_PREFIX, '').replace(/\/+$/, '');
@@ -86,6 +188,7 @@ export const buildProductSchema = ({ pathname, lng = 'en', sections = [], hubTit
       name: `Nexgn ${name}`.replace(/^Nexgn Nexgn/i, 'Nexgn'),
       description,
       pricingUrl: `${SITE}/${lng}/pricing`,
+      specs: section?.briefing?.specs || null,
     }),
   };
 };

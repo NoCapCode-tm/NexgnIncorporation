@@ -17,7 +17,7 @@ The most significant pain point with DocuSign is the "Envelope Limit." Once a bu
 | Capability / Metric | Nexgn | DocuSign | Adobe Sign |
 | :--- | :--- | :--- | :--- |
 | **Legal Validity (ESIGN, eIDAS, IT Act)** | ✅ Yes (Native) | ✅ Yes | ✅ Yes |
-| **Tamper-Evident SHA-256 Sealing** | ✅ Yes | ✅ Yes | ✅ Yes |
+| **External SHA-256 Document Hash Verification** | ✅ Yes (External hash check; no embedded PDF PKI sig) | ✅ Yes | ✅ Yes |
 | **Unlimited Sending Tier Available** | ✅ Yes (Business Tier) | ❌ No (Capped) | ❌ No (Capped) |
 | **AI Contract Summarization** | ✅ Yes (Native Nexgn AI) | ❌ Paid Add-on | ❌ Paid Add-on |
 | **Signer Friction** | Zero (No account needed) | High (Upsells accounts) | Medium |

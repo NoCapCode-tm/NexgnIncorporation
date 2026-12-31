@@ -106,7 +106,7 @@ const WorkspaceOverview = () => {
           ),
           specs: [
             { label: t(`${k}.storage.spec.byos`, 'BYOS Connector'), value: 'Google Drive OAuth (All Plans)' },
-            { label: t(`${k}.storage.spec.vault`, 'Dedicated Vault Option'), value: '10 GB (Starter) · 50 GB (Business)' },
+            { label: t(`${k}.storage.spec.vault`, 'Dedicated Vault Option'), value: '10 GB (Starter) · 50 GB (Business) · Beta' },
             { label: t(`${k}.storage.spec.retry`, 'Sync Resilience'), value: '7-Day Encrypted Retry Buffer' },
           ],
         },

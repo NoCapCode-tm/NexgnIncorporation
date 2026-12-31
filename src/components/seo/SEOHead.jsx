@@ -2,6 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useLocation, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { buildProductOffers, SOFTWARE_APP_ID } from '../../utils/productSchema';
 
 const BASE_URL = 'https://nexgn.cloud';
 const DEFAULT_IMAGE = `${BASE_URL}/brand/og-image.png`;
@@ -20,6 +21,12 @@ export const getDynamicOgImageUrl = (pathname = '/') => {
 
 export const ORGANIZATION_ID = `${BASE_URL}/#organization`;
 export const WEBSITE_ID = `${BASE_URL}/#website`;
+export { SOFTWARE_APP_ID };
+
+export const buildSpeakableNode = (cssSelector = ['h1', 'header p']) => ({
+  '@type': 'SpeakableSpecification',
+  cssSelector,
+});
 
 export const buildOrganizationNode = () => ({
   '@type': 'Organization',
@@ -27,7 +34,14 @@ export const buildOrganizationNode = () => ({
   name: 'Nexgn',
   alternateName: 'Nexgn Agreement Platform',
   legalName: 'NoCapCode Inc.',
+  slogan: 'Create. Sign. Automate. Trust.',
   url: BASE_URL,
+  publishingPrinciples: `${BASE_URL}/en/trust`,
+  brand: {
+    '@type': 'Brand',
+    name: 'Nexgn',
+    logo: `${BASE_URL}/android-chrome-512x512.png`,
+  },
   logo: {
     '@type': 'ImageObject',
     url: `${BASE_URL}/android-chrome-512x512.png`,
@@ -36,7 +50,7 @@ export const buildOrganizationNode = () => ({
   },
   image: DEFAULT_IMAGE,
   description:
-    'Global electronic signature and Contract Lifecycle Management (CLM) platform engineered with AES-256 encryption, SHA-256 tamper-evident sealing, and Bring Your Own Storage (BYOS) for teams in India, the US, UK, EU, South Korea, Brazil, Israel, and worldwide.',
+    'Global electronic signature and Contract Lifecycle Management (CLM) platform engineered with AES-256 encryption, external SHA-256 hash verification, and Bring Your Own Storage (BYOS) for teams in India, the US, UK, EU, South Korea, Brazil, Israel, and worldwide.',
   foundingDate: '2026',
   areaServed: [
     { '@type': 'Country', name: 'India' },
@@ -89,6 +103,7 @@ export const buildOrganizationNode = () => ({
     'https://x.com/nexgncloud',
     'https://www.instagram.com/nexgn.cloud',
     'https://www.facebook.com/nexgncloud',
+    'https://github.com/NoCapCode-tm',
     'https://www.postman.com/nexgn-public',
     'https://www.g2.com/products/nexgn/reviews',
     'https://www.capterra.com/p/10271618/Nexgn/reviews',
@@ -121,6 +136,42 @@ export const buildOrganizationNode = () => ({
     'SHA-256 Cryptographic Hashing',
     'Bring Your Own Storage (BYOS)',
   ],
+});
+
+export const buildSoftwareApplicationNode = (lng = 'en') => ({
+  '@type': ['WebApplication', 'SoftwareApplication'],
+  '@id': SOFTWARE_APP_ID,
+  name: 'Nexgn eSignature & Agreement Platform',
+  alternateName: 'Nexgn',
+  url: 'https://sign.nexgn.cloud/',
+  installUrl: 'https://sign.nexgn.cloud/signup/',
+  applicationCategory: 'BusinessApplication',
+  applicationSubCategory: 'Electronic Signature & Contract Lifecycle Management',
+  operatingSystem: 'Web, Windows, macOS, Linux, iOS, Android',
+  browserRequirements: 'Requires a modern Chromium, Firefox, Safari, or Edge browser with JavaScript enabled',
+  availableOnDevice: ['Desktop', 'Laptop', 'Tablet', 'Mobile'],
+  isAccessibleForFree: true,
+  screenshot: DEFAULT_IMAGE,
+  countriesSupported: ['IN', 'US', 'GB', 'EU', 'KR', 'BR', 'IL'],
+  availableLanguage: SUPPORTED_LANGS,
+  featureList: [
+    'Legally binding electronic signatures (India IT Act 2000 & BSA 2023, US ESIGN, UETA, UK & EU eIDAS, Korea ESA, Brazil Law 14.063, Israel Law 5761-2001)',
+    'Bring Your Own Storage (BYOS) auto-sync to Google Drive',
+    'AES-256-GCM encryption at rest and TLS 1.3 transport security',
+    'External SHA-256 document hash verification and UTC Audit Certificates',
+    'Resolution-independent 0.0-1.0 normalized PDF field editor',
+    'Sequential and parallel multi-signer workflows with smart reminders',
+    'Zero-retention opt-in AI Agreement Summary and AI Template Builder',
+    'OpenAPI 3.1 REST API v2 and HMAC-SHA256 webhooks',
+  ],
+  softwareHelp: {
+    '@type': 'WebPage',
+    url: `${BASE_URL}/${lng}/help`,
+  },
+  releaseNotes: `${BASE_URL}/${lng}/changelog`,
+  publisher: { '@id': ORGANIZATION_ID },
+  provider: { '@id': ORGANIZATION_ID },
+  offers: buildProductOffers(`${BASE_URL}/${lng}/pricing`, 'USD'),
 });
 
 export const buildWebSiteNode = (lng = 'en') => ({
@@ -278,6 +329,7 @@ export const SEOHead = ({
             inLanguage: currentLang,
             isPartOf: { '@id': WEBSITE_ID },
             publisher: { '@id': ORGANIZATION_ID },
+            speakable: buildSpeakableNode(),
           },
         ],
       };
@@ -301,6 +353,8 @@ export const SEOHead = ({
   const robotsContent = noindex
     ? 'noindex, follow'
     : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+  const markdownAlternateUrl = `${BASE_URL}${routePath}.md`;
+  const isDeveloperRoute = cleanUrl === '/developers' || cleanUrl.startsWith('/developers/');
 
   return (
     <Helmet>
@@ -311,6 +365,11 @@ export const SEOHead = ({
       {keywords && <meta name="keywords" content={keywords} />}
       <meta name="robots" content={robotsContent} />
       {!noindex && <link rel="canonical" href={canonicalUrl} />}
+      {!noindex && <link rel="ai-catalog" href={`${BASE_URL}/.well-known/ai-catalog.json`} />}
+      {!noindex && <link rel="alternate" type="text/markdown" href={markdownAlternateUrl} />}
+      {!noindex && isDeveloperRoute && (
+        <link rel="alternate" type="application/openapi+json" href={`${BASE_URL}/openapi.json`} />
+      )}
       {preloadImage && (
         <link rel="preload" as="image" href={preloadImage} type="image/webp" fetchpriority="high" />
       )}

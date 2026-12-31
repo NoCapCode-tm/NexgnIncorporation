@@ -9,6 +9,10 @@
     "build": "rsbuild build",
     "preview": "rsbuild preview",
     "postbuild": "node scripts/prerender-shells.mjs",
+    "visibility:mirrors": "node scripts/generate-markdown-mirrors.mjs",
+    "visibility:audit": "node scripts/visibility-audit.mjs",
+    "visibility:ping": "node scripts/visibility-ping.mjs",
+    "visibility:ping:dry": "node scripts/visibility-ping.mjs --dry-run",
     "format": "prettier --write src/"
   },
   "keywords": [

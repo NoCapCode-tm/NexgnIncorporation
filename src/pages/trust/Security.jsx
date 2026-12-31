@@ -2,7 +2,8 @@ import React, { useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FiArrowRight, FiCheck, FiClock, FiEdit3, FiGlobe, FiMonitor, FiShield } from 'react-icons/fi';
-import { SEOHead, buildArticleSchema } from '../../components/seo/SEOHead';
+import { SEOHead, buildArticleSchema, buildSpeakableNode } from '../../components/seo/SEOHead';
+import { buildDefinedTermSetNode } from '../../utils/productSchema';
 import useSecurityAnimations from '../../hooks/useSecurityAnimations';
 import styles from './Security.module.css';
 
@@ -82,8 +83,8 @@ const PILLARS = [
   },
   {
     key: 'hashing',
-    title: 'Tamper-Evident Hashing',
-    text: 'Every completed agreement is sealed with a cryptographic SHA-256 document hash. If a single pixel or character of the signed PDF is altered after execution, the hash breaks, immediately voiding the document and alerting all parties to the tampering.',
+    title: 'External SHA-256 Hash Verification',
+    text: 'For every completed agreement, Nexgn computes a SHA-256 document hash recorded on the Certificate of Completion. Signed PDFs do not embed a cryptographic PDF/PKI signature—verify file integrity externally by computing the PDF’s SHA-256 checksum and comparing it against the recorded hash.',
   },
 ].map((p) => ({ ...p, img: findImage(`security-${p.key.toLowerCase()}`) }));
 
@@ -98,7 +99,7 @@ const TELEMETRY = [
     key: 'temporal',
     Icon: FiClock,
     title: 'Temporal Accuracy',
-    text: 'Cryptographically sealed UTC timestamps for document creation, viewing, and signature execution.',
+    text: 'Server-recorded UTC timestamps for document creation, viewing, and signature execution.',
   },
   {
     key: 'intent',
@@ -203,7 +204,7 @@ const Security = () => {
   );
 
   const pageUrl = `https://nexgn.cloud/${currentLng}/trust/security`;
-  const schema = buildArticleSchema({
+  const baseSecuritySchema = buildArticleSchema({
     type: 'TechArticle',
     url: pageUrl,
     name: `${seoTitle} | Nexgn`,
@@ -217,6 +218,26 @@ const Security = () => {
       { name: tr('seo.breadcrumb', 'Security'), url: '/trust/security' },
     ],
   });
+  const schema = {
+    '@graph': [
+      ...baseSecuritySchema['@graph'].map((node) =>
+        node['@type'] === 'WebPage'
+          ? { ...node, speakable: buildSpeakableNode(['h1', 'header p']) }
+          : node
+      ),
+      buildDefinedTermSetNode({
+        url: pageUrl,
+        name: 'Nexgn Cryptographic & Storage Integrity Architecture',
+        description: seoDescription,
+        terms: [
+          { name: 'AES-256-GCM & TLS 1.3', description: 'Authenticated block-level encryption at rest and Perfect Forward Secrecy in transit for envelopes and PII.' },
+          { name: 'External SHA-256 Verification', description: 'Deterministic SHA-256 PDF checksum recorded on the Certificate of Completion rather than an embedded PDF PKI signature.' },
+          { name: 'Two-File Default Audit Delivery', description: 'Signed PDF and Audit Certificate delivered as two separate files by default, with optional Google Drive merge rules in NexVault Routing & Naming Rules.' },
+          { name: 'Google Drive BYOS & TOTP MFA', description: 'Decentralized customer storage routing alongside RFC 6238 TOTP multi-factor authentication and granular RBAC.' },
+        ],
+      }),
+    ],
+  };
 
   return (
     <div className={styles.page} ref={rootRef}>
@@ -225,7 +246,7 @@ const Security = () => {
         description={seoDescription}
         url="/trust/security"
         type="article"
-        articleMeta={{ publishedTime: '2026-06-01', modifiedTime: '2026-12-12', section: 'Security Architecture' }}
+        articleMeta={{ publishedTime: '2026-06-01', modifiedTime: '2027-01-01', section: 'Security Architecture' }}
         schema={schema}
       />
 
@@ -253,7 +274,7 @@ const Security = () => {
             <p className={`${styles.lead} ${styles.leadLight}`} data-s="hr">
               {tr(
                 'hero.text',
-                'Trust is not a feature; it is our foundation. Nexgn employs advanced cryptographic hashing, strict access controls, and a decentralized storage architecture to ensure your agreements remain private, secure, and irrefutable.'
+                'Trust is not a feature; it is our foundation. Nexgn combines external SHA-256 hash verification, strict access controls, and customer-controlled storage to keep your agreements private, verifiable, and well-documented.'
               )}
             </p>
             <div className={styles.actions} data-s="hr">
@@ -354,7 +375,7 @@ const Security = () => {
             <p className={styles.lead} data-s="r">
               {tr(
                 'telemetry.text',
-                'A signature is only as reliable as the evidence that backs it. Nexgn generates a comprehensive, court-admissible Audit Certificate for every completed envelope, automatically appended to the final PDF.'
+                'A signature is only as reliable as the evidence that backs it. Nexgn generates a comprehensive, court-admissible Audit Certificate for every completed envelope—delivered by default alongside the signed PDF as two separate files (with an optional setting in NexVault Routing & Naming Rules to merge them when archiving to Google Drive).'
               )}
             </p>
           </header>

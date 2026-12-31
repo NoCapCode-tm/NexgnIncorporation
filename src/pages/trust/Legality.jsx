@@ -3,7 +3,8 @@ import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FiCheck, FiCheckSquare, FiEdit3, FiLock, FiUser, FiX } from 'react-icons/fi';
 import DottedMap from 'dotted-map';
-import { SEOHead, buildArticleSchema } from '../../components/seo/SEOHead';
+import { SEOHead, buildArticleSchema, buildSpeakableNode } from '../../components/seo/SEOHead';
+import { buildDefinedTermSetNode } from '../../utils/productSchema';
 import useLegalityAnimations from '../../hooks/useLegalityAnimations';
 import styles from './Legality.module.css';
 
@@ -46,7 +47,7 @@ const PILLARS = [
     key: 'integrity',
     Icon: FiLock,
     title: 'Document Integrity',
-    text: 'Upon completion, the document is sealed with a SHA-256 cryptographic hash. Any post-signature tampering instantly breaks the seal and invalidates the file.',
+    text: 'Upon completion, Nexgn records a SHA-256 document hash in the Certificate of Completion. Signed PDFs are verified externally against this hash (not via an embedded PDF/PKI signature).',
   },
 ];
 
@@ -76,8 +77,8 @@ const REGIONS = [
     flagCode: 'eu',
     x: 54.5,
     y: 29.8,
-    laws: 'eIDAS Regulation (EU No. 910/2014 — Standard & Advanced Electronic Signatures, Article 25 non-discrimination).',
-    stance: 'Nexgn enforces explicit signer consent, IPv4/IPv6 identity telemetry, and SHA-256 tamper-evident sealing so agreements remain admissible across all EU member states unless sector law explicitly mandates a Qualified Trust Service Provider (QTSP).',
+    laws: 'eIDAS Regulation (EU No. 910/2014 — Standard Electronic Signatures, Article 25 non-discrimination).',
+    stance: 'Nexgn enforces explicit signer consent, IPv4/IPv6 identity telemetry, and external SHA-256 hash verification so Standard Electronic Signatures remain admissible across EU member states unless sector law explicitly mandates an Advanced or Qualified Trust Service Provider (QTSP).',
   },
   {
     key: 'il',
@@ -86,7 +87,7 @@ const REGIONS = [
     x: 60.5,
     y: 42.2,
     laws: 'Israel Electronic Signature Law, 5761-2001 (Electronic & Secure Electronic Signature evidentiary standards).',
-    stance: 'Nexgn satisfies electronic signature intent, signer association telemetry, and cryptographic SHA-256 post-execution integrity under Israel’s Electronic Signature Law, 5761-2001 for commercial agreements and NDAs.',
+    stance: 'Nexgn satisfies electronic signature intent, signer association telemetry, and external SHA-256 post-execution hash verification under Israel’s Electronic Signature Law, 5761-2001 for commercial agreements and NDAs.',
   },
   {
     key: 'in',
@@ -122,7 +123,7 @@ const REGIONS = [
     x: 83.0,
     y: 73.0,
     laws: 'UNCITRAL Model Law on Electronic Signatures & UNCITRAL Model Law on Electronic Commerce.',
-    stance: 'Adopted across dozens of jurisdictions worldwide—including Singapore, Australia, UAE, Canada, and Japan—these principles recognize electronic contracts backed by demonstrable signer intent and tamper-evident records.',
+    stance: 'Adopted across dozens of jurisdictions worldwide—including Singapore, Australia, UAE, Canada, and Japan—these principles recognize electronic contracts backed by demonstrable signer intent, audit telemetry, and verifiable SHA-256 checksums.',
   },
 ];
 
@@ -143,13 +144,13 @@ const EVIDENCE_ROWS = [
     key: 'time',
     label: 'Exact Timestamp',
     paper: 'Handwritten Date (Easily forged)',
-    digital: 'Cryptographic UTC Server Timestamp',
+    digital: 'Server-Recorded UTC Timestamp',
   },
   {
     key: 'tamper',
-    label: 'Tamper Evidence',
+    label: 'Integrity Verification',
     paper: 'Page replacement is difficult to detect',
-    digital: 'SHA-256 Hash breaks if a single pixel is altered',
+    digital: 'External SHA-256 document hash mismatch reveals any file edit',
   },
 ];
 
@@ -192,7 +193,7 @@ const Legality = () => {
   const seoTitle = tr('seo.title', 'Global eSignature Legality Guide');
   const seoDescription = tr(
     'seo.description',
-    'Nexgn electronic signatures are valid and court-admissible worldwide under ESIGN, UETA, eIDAS, and India IT Act with tamper-evident audit trails.'
+    'Nexgn electronic signatures are valid and court-admissible worldwide under ESIGN, UETA, eIDAS, and India IT Act with verifiable audit trails and external SHA-256 document hashes.'
   );
 
   const seoKeywords = tr(
@@ -201,7 +202,7 @@ const Legality = () => {
   );
 
   const pageUrl = `https://nexgn.cloud/${currentLng}/trust/legality`;
-  const schema = buildArticleSchema({
+  const baseArticle = buildArticleSchema({
     type: 'TechArticle',
     url: pageUrl,
     name: `${seoTitle} | Nexgn`,
@@ -215,6 +216,26 @@ const Legality = () => {
       { name: tr('seo.breadcrumb', 'eSignature Legality'), url: '/trust/legality' },
     ],
   });
+  const schema = {
+    '@graph': [
+      ...baseArticle['@graph'].map((node) =>
+        node['@type'] === 'WebPage'
+          ? { ...node, speakable: buildSpeakableNode(['h1', 'header p']) }
+          : node
+      ),
+      buildDefinedTermSetNode({
+        url: pageUrl,
+        name: 'Global Electronic Signature Legal Frameworks Supported by Nexgn',
+        description: seoDescription,
+        terms: [
+          { name: 'India IT Act 2000 & BSA 2023 Sec. 63', description: 'Electronic signature recognition under Sections 3A, 5, and 10A and electronic evidence admissibility under BSA Section 63 / IEA Section 65B.' },
+          { name: 'US ESIGN Act & UETA', description: 'Enforceable federal and state electronic signatures backed by explicit unchecked electronic record consent prior to signing.' },
+          { name: 'UK & EU eIDAS (Article 25)', description: 'Standard and Advanced Electronic Signatures plus GDPR-aligned Google Drive BYOS workflows.' },
+          { name: 'South Korea ESA, Brazil Law 14.063 & Israel Law 5761-2001', description: 'Regional statutory compatibility across East Asia, Latin America, and Israel with external SHA-256 verification and UTC audit certificates.' },
+        ],
+      }),
+    ],
+  };
 
   return (
     <div className={styles.page} ref={rootRef}>
@@ -252,7 +273,7 @@ const Legality = () => {
             <p className={`${styles.lead} ${styles.leadLight}`} data-l="hr">
               {tr(
                 'hero.text',
-                'Nexgn is designed to meet and exceed the stringent requirements of global electronic signature laws. With cryptographic integrity and comprehensive audit trails, a Nexgn agreement provides stronger legal evidence than a traditional wet-ink signature.'
+                'Nexgn is designed to meet global electronic signature laws. With detailed audit telemetry and externally verifiable SHA-256 document hashes, a Nexgn agreement provides stronger legal evidence than a traditional wet-ink signature.'
               )}
             </p>
             <div className={styles.actions} data-l="hr">

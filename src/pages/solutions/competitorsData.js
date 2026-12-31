@@ -27,7 +27,7 @@ export const NEXGN_BASELINE = {
   apiAccess: 'REST JSON API, Node/React SDKs & HMAC-SHA256 Webhooks on Business + Free Sandbox',
   storageOwnership: 'Bring Your Own Storage (BYOS) — Auto-syncs to your own Google Drive',
   aiPrivacy: 'Opt-in Nexgn AI (Summary, Builder, Clause Review) with Zero Data Retention / Zero Training',
-  securityStack: 'AES-256-GCM at rest, TLS 1.3 in transit, SHA-256 tamper-evident sealing, TOTP 2FA, IPv4/IPv6 UTC audit trail',
+  securityStack: 'AES-256-GCM at rest, TLS 1.3 in transit, external SHA-256 document hash verification, TOTP 2FA, IPv4/IPv6 UTC audit trail',
   sustainabilityPractice: 'Lean React 19 + Rsbuild WebP bundles, zero-polling webhooks, zero-duplication BYOS storage, GHG Protocol alignment',
 };
 
@@ -107,7 +107,7 @@ export const COMPETITORS = [
       },
       {
         q: 'Are Nexgn signatures as legally binding as DocuSign?',
-        a: 'Yes. Both Nexgn and DocuSign comply with US ESIGN/UETA, EU eIDAS (SES), and India’s IT Act 2000, using SHA-256 tamper-evident sealing and UTC/IP audit trails.',
+        a: 'Yes. Both Nexgn and DocuSign comply with US ESIGN/UETA, EU eIDAS (SES), and India’s IT Act 2000. Nexgn backs every agreement with explicit consent logging, UTC/IP audit trails, and an external SHA-256 document hash (note: Nexgn does not embed PKI/PAdES signatures inside the PDF).',
       },
     ],
   },
@@ -367,7 +367,7 @@ export const COMPETITORS = [
     faqs: [
       {
         q: 'Is OneSpan Sign overkill for SaaS & SMB teams?',
-        a: 'Usually yes. OneSpan is built for tier-1 banking procurement, while Nexgn gives startups and mid-market teams SHA-256 sealing, TOTP 2FA, and REST APIs in minutes for $0–$19/mo.',
+        a: 'Usually yes. OneSpan is built for tier-1 banking procurement, while Nexgn gives startups and mid-market teams external SHA-256 document hashing, TOTP 2FA, and REST APIs in minutes for $0–$19/mo.',
       },
     ],
   },

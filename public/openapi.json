@@ -4,7 +4,7 @@
     "title": "Nexgn REST API v2",
     "version": "2.0.0",
     "summary": "Programmable eSignatures, Embedded Signing, VaultLink BYOS, and Webhooks.",
-    "description": "Production & Sandbox JSON REST API for Nexgn. Uses normalized resolution-independent PDF coordinates (0.0 to 1.0), SHA-256 sealing, and HMAC-SHA256 webhooks.",
+    "description": "Production & Sandbox JSON REST API for Nexgn. Uses normalized resolution-independent PDF coordinates (0.0 to 1.0), external SHA-256 document hash verification, and HMAC-SHA256 webhooks.",
     "contact": {
       "name": "Nexgn API Engineering",
       "url": "https://nexgn.cloud/en/developers",
@@ -86,7 +86,7 @@
         "tags": ["Agreements"],
         "operationId": "downloadExecutedAssets",
         "summary": "Download Executed PDF & Audit Certificate",
-        "description": "Returns pre-signed streaming URLs for the sealed PDF and forensic SHA-256 Audit Certificate."
+        "description": "Returns pre-signed streaming URLs for the completed PDF and SHA-256 Audit Certificate (for external hash verification)."
       }
     },
     "/embedded/sessions": {

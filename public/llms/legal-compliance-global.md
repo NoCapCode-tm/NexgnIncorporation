@@ -21,7 +21,7 @@ Nexgn is engineered to satisfy and exceed statutory requirements governing elect
 * **Privacy:** Full GDPR Data Processing Addendum (DPA), DSAR workflows, and BYOS data sovereignty.
 
 ## 5. South Korea: Electronic Signature Act & PIPA
-* **Korean Electronic Signature Act (reformed Digital Signature Act, KISA standards) & Framework Act on Electronic Documents:** Electronic signatures cannot be denied legal effect solely for lack of an accredited certificate in private commercial transactions. Nexgn pairs consent logging and email/SMS OTP identity assurance with SHA-256 sealing.
+* **Korean Electronic Signature Act (reformed Digital Signature Act, KISA standards) & Framework Act on Electronic Documents:** Electronic signatures cannot be denied legal effect solely for lack of an accredited certificate in private commercial transactions. Nexgn pairs consent logging and email/SMS OTP identity assurance with external SHA-256 hash verification.
 * **Privacy (PIPA):** Aligned with South Korea's Personal Information Protection Act (PIPA) through transparent purpose notice, RBAC access controls, and zero-training AI isolation.
 
 ## 6. Brazil: Law No. 14.063/2020, MP 2.200-2/2001 & LGPD
@@ -33,7 +33,7 @@ Nexgn is engineered to satisfy and exceed statutory requirements governing elect
 * **Privacy:** Aligned with Israel's Privacy Protection Law (5741-1981) and Data Security Regulations through TLS 1.3 transport security, TOTP MFA, and data minimization.
 
 ## 8. Global Commerce: UNCITRAL Model Laws
-* Across UNCITRAL Model Law jurisdictions (including Singapore, Australia, UAE, Canada, and Japan), Nexgn's audit trail, attribution metadata, and cryptographic SHA-256 seal provide non-repudiation evidence. Confirm domain-specific statutory exclusions (such as wills, immovable property deeds, or negotiable instruments) with local legal counsel.
+* Across UNCITRAL Model Law jurisdictions (including Singapore, Australia, UAE, Canada, and Japan), Nexgn's audit trail, attribution metadata, and externally verifiable SHA-256 document hash provide evidentiary support. Confirm domain-specific statutory exclusions (such as wills, immovable property deeds, or negotiable instruments) with local legal counsel.
 
-## Cryptographic Non-Repudiation (SHA-256 Seal)
-Upon final signature, Nexgn seals the PDF and forensic audit certificate with a deterministic **SHA-256 cryptographic digest**. Any single-byte post-signature modification invalidates the hash immediately.
+## External Document Integrity Verification (SHA-256 Document Hash)
+Upon final signature, Nexgn computes a deterministic **SHA-256 document hash** over the completed PDF and stores it in the Certificate of Completion and agreement metadata. Completed PDFs do not carry an embedded cryptographic PDF/PKI signature—integrity is verified externally by running a SHA-256 hash check on the PDF file and confirming it matches the hash recorded on the Certificate.

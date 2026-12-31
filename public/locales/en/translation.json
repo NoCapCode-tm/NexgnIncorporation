@@ -113,7 +113,7 @@
         "typeLabel": "Blog",
         "authorRole": "Security & Process Lead",
         "intro": {
-          "p1": "When sensitive agreements cross organizational boundaries, transport encryption alone is never enough. Every document processed through Nexgn passes through a multi-stage cryptographic pipeline designed to guarantee both confidentiality and tamper-evidence.",
+          "p1": "When sensitive agreements cross organizational boundaries, transport encryption alone is never enough. Every document processed through Nexgn passes through an encryption and SHA-256 integrity-hashing pipeline designed to safeguard confidentiality and support external verification.",
           "p2": "Here is how our security engineering team architected zero-trust envelope handling from the ground up."
         },
         "sections": {
@@ -124,9 +124,9 @@
             "p2": "By combining TOTP two-factor authentication (RFC 6238) with granular role-based access control, workspace administrators maintain complete authority over who can prepare, route, or void an envelope."
           },
           "tamper-evident-sealing": {
-            "tocLabel": "Tamper-Evident SHA-256 Digital Seals",
-            "heading": "Tamper-Evident SHA-256 Digital Seals",
-            "p1": "Upon final signature execution, Nexgn computes a deterministic SHA-256 checksum across the flattened PDF and its forensic audit certificate. Any subsequent alteration to the file immediately breaks the hash match during verification."
+            "tocLabel": "External SHA-256 Integrity Verification",
+            "heading": "External SHA-256 Integrity Verification",
+            "p1": "Upon final signature execution, Nexgn computes a deterministic SHA-256 checksum across the flattened PDF and records it in the Audit Certificate and completion metadata. Nexgn does not embed a cryptographic PKI signature inside the PDF; instead, anyone can verify file integrity externally by computing the PDF’s SHA-256 hash and matching it against the recorded digest."
           }
         }
       },
@@ -266,12 +266,12 @@
       },
       "press-3": {
         "title": "Nexgn Introduces Zero-Trust SHA-256 & TOTP Security Updates",
-        "excerpt": "Enhanced cryptographic sealing and RFC 6238 two-factor authentication set a new benchmark for court-admissible digital agreements.",
+        "excerpt": "Deterministic SHA-256 checksum verification and RFC 6238 two-factor authentication strengthen auditable electronic agreements.",
         "readTime": "3 min read",
         "typeLabel": "Press Release",
         "authorRole": "CTO & VP Engineering",
         "intro": {
-          "p1": "Nexgn has rolled out mandatory SHA-256 tamper-evident sealing and workspace-wide TOTP two-factor authentication across all plans."
+          "p1": "Nexgn has rolled out automatic SHA-256 document hash recording and workspace-wide TOTP two-factor authentication across all plans."
         },
         "sections": {
           "court-admissible-telemetry": {
@@ -754,21 +754,67 @@
     "faq": {
       "eyebrow": "Clear Answers",
       "title": "Common questions before switching.",
+      "title1": "Common questions before",
+      "title2": "switching.",
+      "lead": "Everything legal, IT, and operations teams verify across workflows, pricing, storage ownership, and SHA-256 audit evidence.",
+      "filterLabel": "Filter questions by topic",
+      "allHelp": "Browse all Help Center guides",
+      "tabs": {
+        "all": "All Topics",
+        "pricing": "Pricing & Storage",
+        "legal": "Legal & Security",
+        "workflow": "Workflow & Signers",
+        "developers": "Developers & API"
+      },
       "q1": {
         "q": "What is Nexgn and how does it differ from legacy eSignature tools?",
-        "a": "Nexgn is a global electronic signature and contract workflow platform built by NoCapCode Inc. Instead of per-envelope taxes or siloed storage lock-in, Nexgn pairs flat pricing ($0, $9, or $19/mo for 15 seats and unlimited envelopes) with Google Drive BYOS and SHA-256 sealing."
+        "a": "Nexgn is a global electronic signature and contract workflow platform built by NoCapCode Inc. Instead of per-envelope taxes or siloed storage lock-in, Nexgn pairs flat pricing ($0, $9, or $19/mo for 15 seats and unlimited envelopes) with Google Drive BYOS and external SHA-256 document hash verification.",
+        "linkText": "Compare Nexgn vs DocuSign"
       },
       "q2": {
         "q": "Where are Nexgn electronic signatures legally binding?",
-        "a": "Nexgn agreements satisfy statutory electronic signature standards across India (IT Act 2000 & BSA 2023 Sec. 63), the US (ESIGN & UETA), the UK & EU (eIDAS), South Korea (Electronic Signature Act), Brazil (Law 14.063/2020 Simple/Advanced), Israel (Law 5761-2001), and UNCITRAL jurisdictions."
+        "a": "Nexgn agreements satisfy statutory electronic signature standards across India (IT Act 2000 & BSA 2023 Sec. 63), the US (ESIGN & UETA), the UK & EU (eIDAS), South Korea (Electronic Signature Act), Brazil (Law 14.063/2020 Simple/Advanced), Israel (Law 5761-2001), and UNCITRAL jurisdictions.",
+        "linkText": "View Global Legality Guide"
       },
       "q3": {
         "q": "Do signers need a Nexgn account or paid license to sign?",
-        "a": "No. Recipients review the agreement and capture explicit electronic consent directly in any mobile or desktop browser without creating an account, downloading an app, or paying any fees."
+        "a": "No. Recipients review the agreement and capture explicit electronic consent directly in any mobile or desktop browser without creating an account, downloading an app, or paying any fees.",
+        "linkText": "Explore Signing Experience"
       },
       "q4": {
         "q": "How do Google Drive BYOS and Nexgn AI protect document privacy?",
-        "a": "With Bring Your Own Storage (BYOS), finalized PDFs and SHA-256 Audit Certificates sync straight to your Google Drive rather than staying locked in third-party buckets. Opt-in Nexgn AI summaries and drafts run ephemerally and never train foundational AI models."
+        "a": "With Bring Your Own Storage (BYOS), finalized PDFs and SHA-256 Audit Certificates sync straight to your Google Drive rather than staying locked in third-party buckets—while Starter (10 GB) and Business (50 GB) also offer opt-in Nexgn Dedicated Storage (Beta). Opt-in Nexgn AI summaries and drafts run ephemerally and never train foundational AI models.",
+        "linkText": "Explore Google Drive & Storage"
+      },
+      "q5": {
+        "q": "How are Audit Certificates delivered and how do I verify PDF integrity?",
+        "a": "Each completed agreement generates a court-admissible Certificate of Completion capturing UTC timestamps, signer IPv4/IPv6 addresses, browser User-Agent context, explicit consent records, and an external SHA-256 document hash (with no embedded PDF PKI signature). By default, the signed PDF and Audit Certificate are delivered as two separate files, with an optional Google Drive merge setting in NexVault Routing & Naming Rules.",
+        "linkText": "Inspect Security Architecture"
+      },
+      "q6": {
+        "q": "How many monthly envelopes and team seats are included in each plan?",
+        "a": "Free ($0 / ₹0) includes 19 monthly envelopes and 1 seat; Starter ($9 / ₹900/mo) includes 49 monthly envelopes, 5 team seats, reusable templates, smart reminders, and 10 GB Dedicated Vault (Beta); Business ($19 / ₹1,900/mo) includes unlimited monthly envelopes, 15 seats, 50 GB Dedicated Vault (Beta), SMS OTP, Nexgn AI, and REST API/webhooks—with 20% off yearly billing and GST/Export LUT invoicing.",
+        "linkText": "Compare Plans & ROI Calculator"
+      },
+      "q7": {
+        "q": "Can I automate multi-signer order, reminders, and reusable templates?",
+        "a": "Yes. Combine multiple PDFs, drag-and-drop fields across parallel or sequential signing steps, queue scheduled dispatches across timezones, trigger automatic reminders, and share self-service reusable template links for recurring NDAs or onboarding packets.",
+        "linkText": "Explore Workflow Automation"
+      },
+      "q8": {
+        "q": "What workspace security controls protect against unauthorized access?",
+        "a": "Workspaces support mandatory TOTP Two-Factor Authentication (2FA), active brute-force lockouts, granular RBAC permissions for Sub-Admins, TLS 1.3 transport encryption, and AES-256-GCM encryption at rest with active session tracking.",
+        "linkText": "Visit Nexgn Trust Center"
+      },
+      "q9": {
+        "q": "Does Nexgn include a REST API, webhooks, and embedded signing for apps?",
+        "a": "Yes. The Business plan includes Nexgn REST API v2 endpoints, HMAC-SHA256 webhook events, embedded iframe signing ceremonies, and a free Sandbox testing environment without separate high-tier enterprise API surcharges.",
+        "linkText": "Read Developer API Docs"
+      },
+      "q10": {
+        "q": "Is there any storage lock-in if our team cancels or exports documents?",
+        "a": "Never. Because Google Drive BYOS routes executed PDFs and SHA-256 Audit Certificates straight into folders your organization already owns, every contract remains under your direct workspace permissions even if you downgrade or switch plans.",
+        "linkText": "See Sustainability & Data Model"
       }
     }
   },
@@ -842,7 +888,7 @@
       "q2": "What happens if I hit my monthly envelope limit on Free or Starter?",
       "a2": "We never block an in-flight business agreement mid-signing, and we never charge surprise per-envelope overage fees. New outgoing sends pause until your cycle resets or you upgrade seamlessly to Business for unlimited envelopes.",
       "q3": "Are Nexgn electronic signatures legally binding worldwide?",
-      "a3": "Yes. Every completed agreement appends a cryptographic SHA-256 Audit Certificate aligned with India (IT Act 2000 & BSA 2023 Sec. 63), US (ESIGN & UETA), UK & EU (eIDAS), South Korea (Electronic Signature Act), Brazil (Law 14.063 Simple/Advanced), Israel (Law 5761-2001), and UNCITRAL frameworks.",
+      "a3": "Yes. Every completed agreement generates a SHA-256 Audit Certificate for external document hash verification aligned with India (IT Act 2000 & BSA 2023 Sec. 63), US (ESIGN & UETA), UK & EU (eIDAS), South Korea (Electronic Signature Act), Brazil (Law 14.063 Simple/Advanced), Israel (Law 5761-2001), and UNCITRAL frameworks.",
       "q4": "Do you support INR billing with GST invoices alongside USD?",
       "a4": "Yes. Toggle between INR (₹0 Free, ₹900/mo Starter, ₹1,900/mo Business via Razorpay with automated CGST/SGST or IGST tax invoices) and USD ($0, $9, $19/mo), plus save 20% with annual billing.",
       "q5": "Where are my signed documents stored—on Nexgn servers or my Google Drive?",
@@ -997,7 +1043,7 @@
       },
       "cp-r3": {
         "q": "Can I edit a document after it has been sent?",
-        "a": "No. To preserve the cryptographic integrity and legal validity of the agreement, a document cannot be edited once dispatched. You must void the envelope and send a corrected version."
+        "a": "No. To preserve the audit integrity and legal validity of the agreement, a document cannot be edited inside Nexgn once dispatched. You must void the envelope and send a corrected version."
       },
       "se-f1": {
         "q": "Does the person signing need a Nexgn account?",
@@ -1013,7 +1059,7 @@
       },
       "se-f4": {
         "q": "How does the signer receive the final executed document?",
-        "a": "Once all parties have signed, all participants automatically receive an email containing a secure link to download the finalized PDF and its attached Audit Certificate."
+        "a": "Once all parties have signed, all participants automatically receive an email with separate secure links to download the finalized signed PDF and the Audit Certificate as two separate files (delivered separately by default, with an optional merge rule in NexVault Routing & Naming Rules for Google Drive storage)."
       },
       "se-r1": {
         "q": "How does the \"Consent Overlay\" work before signing?",
@@ -1029,7 +1075,7 @@
       },
       "se-r4": {
         "q": "Can a signer change their signature after completing the document?",
-        "a": "No. Once the \"Complete\" button is pressed, the document is immediately sealed with a SHA-256 cryptographic hash. Changes cannot be made without breaking the document's legal integrity."
+        "a": "No. Once the \"Complete\" button is pressed, Nexgn records the signed PDF’s SHA-256 checksum in the completion record and Certificate. Later file modifications will fail an external SHA-256 hash comparison."
       },
       "sc-f1": {
         "q": "Are Nexgn signatures legally binding?",
@@ -1037,7 +1083,7 @@
       },
       "sc-f2": {
         "q": "What is an Audit Certificate?",
-        "a": "An Audit Certificate is an irrefutable, cryptographically sealed page appended to your final contract. It logs the explicit details of the transaction, providing stronger legal evidence than a traditional wet-ink signature."
+        "a": "An Audit Certificate is a downloadable completion record paired with your executed PDF. It logs signer consent, UTC timestamps, IP addresses, captured electronic signature images, and the PDF’s SHA-256 document hash for external verification."
       },
       "sc-f3": {
         "q": "How does Nexgn prove the identity of the signer?",
@@ -1048,8 +1094,8 @@
         "a": "Yes. Data is encrypted in transit using industry-standard TLS 1.3 and at rest within our databases using AES-256 protocols."
       },
       "sc-f5": {
-        "q": "What happens if a document is tampered with after signing?",
-        "a": "Every completed agreement is sealed with a tamper-evident SHA-256 hash. If a single pixel or character is altered after execution, the cryptographic seal breaks, immediately voiding the document."
+        "q": "How can I verify that a signed PDF has not been altered?",
+        "a": "Completed PDFs do not carry an embedded cryptographic PDF signature (so PDF readers will not show a signature warning panel). Instead, Nexgn records the completed PDF’s SHA-256 document hash in the Certificate of Completion and agreement record—you can verify integrity externally by running a SHA-256 checksum on the PDF and comparing it with the recorded hash."
       },
       "sc-r1": {
         "q": "Do you offer Two-Factor Authentication (2FA) for accounts?",
@@ -1413,11 +1459,11 @@
         "title": "2. Collection of Signer Telemetry",
         "desc": "To generate a legally binding Audit Certificate, Nexgn automatically collects the following information from individuals who view or sign a document:",
         "bullet1": "IPv4 and IPv6 network addresses.",
-        "bullet2": "Cryptographic UTC timestamps of viewing and signing actions.",
+        "bullet2": "Server-recorded UTC timestamps of viewing and signing actions.",
         "bullet3": "Browser and Operating System User-Agent strings.",
         "note": {
           "eyebrow": "NOTE",
-          "desc": "This data is permanently embedded into the cryptographic Audit Certificate and stored in the Data Controller’s connected storage."
+          "desc": "This data is permanently recorded in the Audit Certificate alongside the PDF’s external SHA-256 document hash and stored in the Data Controller’s connected storage."
         }
       },
       "ai": {
@@ -1639,7 +1685,7 @@
           "a1": "No. Recipients simply open their unique signing link, review consent terms, and sign via draw, type, or image upload."
         },
         "seoTitle": "Online eSignature Platform | Legally Binding | Nexgn",
-        "seoDescription": "Execute legally binding electronic signatures compliant across India, US, UK, EU, South Korea, Brazil, and Israel with SHA-256 audit seals."
+        "seoDescription": "Execute legally binding electronic signatures compliant across India, US, UK, EU, South Korea, Brazil, and Israel with external SHA-256 hash verification."
       },
       "editor": {
         "navLabel": "Document Editor",
@@ -1742,23 +1788,23 @@
       "spec": {
         "signerAcct": "Signer Account",
         "notRequired": "Not Required ($0 Free to Sign)",
-        "seal": "Tamper Proofing",
+        "seal": "Integrity Verification",
         "jurisdictions": "Compliance"
       }
     },
     "trustEvidence": {
       "seo": {
-        "title": "Audit Trail, SHA-256 Sealing & Identity",
-        "description": "Verify every signed agreement with SHA-256 cryptographic seals, UTC & IP evidence certificates, and TOTP/OTP signer identity checks built for audits."
+        "title": "Audit Trail, SHA-256 Verification & Identity",
+        "description": "Verify every signed agreement with external SHA-256 document hashes, UTC & IP evidence certificates, and TOTP/OTP signer identity checks built for audits."
       },
       "audit": {
         "navLabel": "Audit Trail & Evidence",
         "title": "Audit Trail & Evidence",
-        "subtitle": "Every signed PDF carries a tamper-evident SHA-256 checksum, UTC timestamp, and IPv4/IPv6 forensic certificate.",
+        "subtitle": "Every agreement records a deterministic SHA-256 checksum, UTC timestamp, and IPv4/IPv6 audit certificate.",
         "certificate": {
           "title": "The Certificate Breakdown",
-          "desc": "Every completed agreement carries an Audit Certificate. It records who signed, from where, on which device and at what exact moment, and seals the document with a hash so any later change can be detected.",
-          "hash": "Cryptographic SHA-256 Hash",
+          "desc": "Every completed agreement provides a Certificate of Completion recording who signed, from where, on which device, and the PDF’s SHA-256 document hash so you can verify file integrity externally.",
+          "hash": "External SHA-256 Hash Check",
           "ip": "Signer IPv4/IPv6 Telemetry",
           "time": "Precise UTC Timestamps",
           "device": "Browser/Device User-Agent"
@@ -1771,15 +1817,15 @@
           "in": "IT Act 2000 (India)"
         },
         "briefing": {
-          "summary": "Every executed Nexgn agreement appends a forensic Audit Certificate capturing millisecond UTC timestamps, signer IPv4/IPv6 network telemetry, browser User-Agent context, explicit consent records, and a deterministic SHA-256 checksum."
+          "summary": "Every executed Nexgn agreement provides a Certificate of Completion capturing UTC timestamps, signer IPv4/IPv6 network telemetry, browser User-Agent context, explicit consent records, and an external SHA-256 checksum (rather than an embedded PDF PKI signature)."
         },
         "spec": {
           "hash": "Integrity Algorithm",
           "events": "Tracked Lifecycle",
           "plans": "Plan Coverage"
         },
-        "seoTitle": "SHA-256 Tamper-Evident eSignature Audit Trail | Nexgn",
-        "seoDescription": "Capture UTC timestamps, IPv4/IPv6 logs, User-Agent history, and SHA-256 document hashes in court-ready electronic signature audit certificates."
+        "seoTitle": "SHA-256 Hash Verifiable eSignature Audit Trail | Nexgn",
+        "seoDescription": "Capture UTC timestamps, IPv4/IPv6 logs, User-Agent history, and externally verifiable SHA-256 document hashes in electronic signature Audit Certificates."
       },
       "identity": {
         "navLabel": "Signer Identity Assurance",
@@ -2136,7 +2182,7 @@
         "subtitle": "Contracts you can defend.",
         "evidence": {
           "title": "Evidence Deep Dive",
-          "desc": "Every signature is backed by a tamper-evident record that stands up in review.",
+          "desc": "Every electronic signature is backed by an append-only audit record and external SHA-256 document hash.",
           "hash": "SHA-256 Cryptographic Hashing",
           "time": "Timestamps",
           "ip": "IP & Location",
@@ -2147,7 +2193,7 @@
           "desc": "Built to meet the e-signature laws where you do business."
         },
         "briefing": {
-          "summary": "Legal & Compliance teams gain tamper-evident SHA-256 seals, explicit signer consent logging, pre-signed GDPR/DPDP Data Processing Addenda, and granular RBAC access controls without six-figure CLM contracts."
+          "summary": "Legal & Compliance teams gain externally verifiable SHA-256 document hashes, explicit signer consent logging, pre-signed GDPR/DPDP Data Processing Addenda, and granular RBAC access controls without six-figure CLM contracts."
         },
         "spec": {
           "evidence": "Forensic Record",
@@ -2155,7 +2201,7 @@
           "laws": "Statutory Scope"
         },
         "seoTitle": "Defensible eSignatures for Legal Teams | Nexgn",
-        "seoDescription": "Equip legal ops teams with SHA-256 sealed PDFs, tamper-evident audit logs, RBAC roles, and global eSignature enforceability."
+        "seoDescription": "Equip legal ops teams with SHA-256 verifiable PDFs, append-only audit logs, RBAC roles, and global eSignature enforceability."
       },
       "hero": {
         "eyebrow": "SOLUTIONS",
@@ -2220,13 +2266,13 @@
   "legality": {
     "seo": {
       "title": "Global eSignature Legality & Admissibility",
-      "description": "Court-admissible electronic signatures aligned with US ESIGN & UETA, EU eIDAS, and India IT Act 2000 (Sec. 65B) with SHA-256 tamper-evident proof."
+      "description": "Nexgn electronic signatures are valid and court-admissible worldwide under ESIGN, UETA, eIDAS, and India IT Act with verifiable audit trails and external SHA-256 document hashes."
     },
     "hero": {
       "eyebrow": "Legal & Compliance",
       "title1": "Valid, binding, & court-admissible",
       "title2": "worldwide.",
-      "text": "Nexgn is designed to meet and exceed the stringent requirements of global electronic signature laws. With cryptographic integrity and comprehensive audit trails, a Nexgn agreement provides stronger legal evidence than a traditional wet-ink signature.",
+      "text": "Nexgn is designed to meet global electronic signature laws. With detailed audit telemetry and externally verifiable SHA-256 document hashes, a Nexgn agreement provides stronger legal evidence than a traditional wet-ink signature.",
       "whitepaper": "Download Legality Whitepaper (PDF)",
       "audit": "View Audit Trail Features"
     },
@@ -2248,7 +2294,7 @@
       },
       "integrity": {
         "title": "Document Integrity",
-        "text": "Upon completion, the document is sealed with a SHA-256 cryptographic hash. Any post-signature tampering instantly breaks the seal and invalidates the file."
+        "text": "Upon completion, Nexgn records a SHA-256 document hash in the Certificate of Completion. Signed PDFs are verified externally against this hash (not via an embedded PDF/PKI signature)."
       }
     },
     "map": {
@@ -2297,12 +2343,12 @@
       "time": {
         "label": "Exact Timestamp",
         "paper": "Handwritten Date (Easily forged)",
-        "digital": "Cryptographic UTC Server Timestamp"
+        "digital": "Server-Recorded UTC Timestamp"
       },
       "tamper": {
-        "label": "Tamper Evidence",
+        "label": "Integrity Verification",
         "paper": "Page replacement is difficult to detect",
-        "digital": "SHA-256 Hash breaks if a single pixel is altered"
+        "digital": "External SHA-256 document hash mismatch reveals any file edit"
       }
     },
     "disclaimer": {
@@ -2404,7 +2450,7 @@
       "eyebrow": "Nexgn Trust Center",
       "title1": "Enterprise-grade security,",
       "title2": "without the enterprise complexity.",
-      "text": "Trust is not a feature; it is our foundation. Nexgn employs advanced cryptographic hashing, strict access controls, and a decentralized storage architecture to ensure your agreements remain private, secure, and irrefutable.",
+      "text": "Trust is not a feature; it is our foundation. Nexgn combines external SHA-256 hash verification, strict access controls, and customer-controlled storage to keep your agreements private, verifiable, and well-documented.",
       "status": "View System Status",
       "report": "Report a Vulnerability"
     },
@@ -2441,21 +2487,21 @@
         "text": "Prevent unauthorized internal access with strict Role-Based Access Control. Administrators can invite Sub-Admins and definitively restrict their permissions ensuring only authorized personnel can view documents, delete templates, or alter billing settings."
       },
       "hashing": {
-        "title": "Tamper-Evident Hashing",
-        "text": "Every completed agreement is sealed with a cryptographic SHA-256 document hash. If a single pixel or character of the signed PDF is altered after execution, the hash breaks, immediately voiding the document and alerting all parties to the tampering."
+        "title": "External SHA-256 Hash Verification",
+        "text": "For every completed agreement, Nexgn computes a SHA-256 document hash recorded on the Certificate of Completion. Signed PDFs do not embed a cryptographic PDF/PKI signature—verify file integrity externally by computing the PDF’s SHA-256 checksum and comparing it against the recorded hash."
       }
     },
     "telemetry": {
       "eyebrow": "The Telemetry We Capture",
       "title": "Irrefutable Evidence for Every Transaction.",
-      "text": "A signature is only as reliable as the evidence that backs it. Nexgn generates a comprehensive, court-admissible Audit Certificate for every completed envelope, automatically appended to the final PDF.",
+      "text": "A signature is only as reliable as the evidence that backs it. Nexgn generates a comprehensive, court-admissible Audit Certificate for every completed envelope—delivered by default alongside the signed PDF as two separate files (with an optional setting in NexVault Routing & Naming Rules to merge them when archiving to Google Drive).",
       "network": {
         "title": "Network Identity",
         "text": "Secure logging of the signer’s IPv4 and IPv6 addresses."
       },
       "temporal": {
         "title": "Temporal Accuracy",
-        "text": "Cryptographically sealed UTC timestamps for document creation, viewing, and signature execution."
+        "text": "Server-recorded UTC timestamps for document creation, viewing, and signature execution."
       },
       "intent": {
         "title": "Signer Intent",
@@ -2611,7 +2657,7 @@
     "flow": {
       "eyebrow": "Interactive Architecture Pipeline",
       "title": "How Every Agreement Moves Through Nexgn.",
-      "lead": "From initial upload to SHA-256 cryptographic sealing and Google Drive BYOS routing—zero unnecessary retention."
+      "lead": "From initial upload to SHA-256 document hash recording and Google Drive BYOS routing—zero unnecessary retention."
     },
     "quote": "Trust is not a 50-page PDF. It is verifiable architecture.",
     "defenses": {
@@ -2622,8 +2668,8 @@
         "text": "Enforce Time-based One-Time Password (TOTP) 2FA, brute-force lockouts, expiring session tokens, and granular Sub-Admin permissions."
       },
       "integrity": {
-        "title": "Cryptographic Document Integrity",
-        "text": "Every executed agreement receives a SHA-256 checksum. Any post-signing byte or pixel edit breaks verification immediately."
+        "title": "External SHA-256 Verification",
+        "text": "Every executed agreement records a SHA-256 checksum on its Certificate of Completion. Any post-signing file change can be detected externally by recomputing the PDF hash (Nexgn does not embed PKI PDF signatures)."
       },
       "byos": {
         "title": "Bring Your Own Storage (BYOS)",
@@ -2681,7 +2727,7 @@
         "links": {
           "arch": {
             "title": "Security Architecture",
-            "desc": "Encryption protocols, zero-trust workspace controls, SHA-256 sealing, and cloud infrastructure posture.",
+            "desc": "Encryption protocols, zero-trust workspace controls, external SHA-256 document hash verification, and cloud infrastructure posture.",
             "cta": "Explore Architecture"
           },
           "status": {
@@ -2748,8 +2794,8 @@
         "detail": "Signer accepts explicit electronic consent before viewing; IP, UTC time & User-Agent recorded."
       },
       "s04": {
-        "title": "SHA-256 Sealed",
-        "detail": "Final PDF + forensic Audit Certificate are sealed with a deterministic SHA-256 hash."
+        "title": "SHA-256 Hash Recorded",
+        "detail": "Nexgn records a deterministic SHA-256 checksum on the Audit Certificate for external PDF verification (no embedded PDF signature)."
       },
       "s05": {
         "title": "Deposited to Your Drive",
@@ -2972,7 +3018,7 @@
     },
     "hubFaqs": {
       "q1": "What is the best transparent alternative to DocuSign and Adobe Sign?",
-      "a1": "Nexgn offers flat-rate pricing ($0 Free, $9 Starter, $19/mo Business with 15 seats and unlimited envelopes), zero overage penalties, Google Drive BYOS storage ownership, and AES-256 + SHA-256 cryptographic sealing.",
+      "a1": "Nexgn offers flat-rate pricing ($0 Free, $9 Starter, $19/mo Business with 15 seats and unlimited envelopes), zero overage penalties, Google Drive BYOS storage ownership, and AES-256 encryption + external SHA-256 hash verification.",
       "q2": "What hidden fees do legacy e-signature providers charge?",
       "a2": "Most legacy providers enforce strict annual caps (like 100 envelopes/user/year), charge $1.50+ per invite overage, bill per sender seat ($15–$49/user/mo), and gate API access behind $1,500–$2,500+/year minimums.",
       "q3": "When should you NOT choose Nexgn over a competitor?",
@@ -3049,7 +3095,7 @@
       "apiAccess": "REST JSON API, Node/React SDKs & HMAC-SHA256 Webhooks on Business + Free Sandbox",
       "storageOwnership": "Bring Your Own Storage (BYOS) — Auto-syncs to your own Google Drive",
       "aiPrivacy": "Opt-in Nexgn AI (Summary, Builder, Clause Review) with Zero Data Retention / Zero Training",
-      "securityStack": "AES-256-GCM at rest, TLS 1.3 in transit, SHA-256 tamper-evident sealing, TOTP 2FA, IPv4/IPv6 UTC audit trail",
+      "securityStack": "AES-256-GCM at rest, TLS 1.3 in transit, external SHA-256 document hash verification, TOTP 2FA, IPv4/IPv6 UTC audit trail",
       "sustainabilityPractice": "Lean React 19 + Rsbuild WebP bundles, zero-polling webhooks, zero-duplication BYOS storage, GHG Protocol alignment"
     },
     "tradeoffs": {
@@ -3111,7 +3157,7 @@
           },
           "f2": {
             "q": "Are Nexgn signatures as legally binding as DocuSign?",
-            "a": "Yes. Both Nexgn and DocuSign comply with US ESIGN/UETA, EU eIDAS (SES), and India’s IT Act 2000, using SHA-256 tamper-evident sealing and UTC/IP audit trails."
+            "a": "Yes. Both Nexgn and DocuSign comply with US ESIGN/UETA, EU eIDAS (SES), and India’s IT Act 2000. Nexgn backs every agreement with explicit consent logging, UTC/IP audit trails, and an external SHA-256 document hash (note: Nexgn does not embed PKI/PAdES signatures inside the PDF)."
           }
         }
       },
@@ -3331,7 +3377,7 @@
         "faqs": {
           "f1": {
             "q": "Is OneSpan Sign overkill for SaaS & SMB teams?",
-            "a": "Usually yes. OneSpan is built for tier-1 banking procurement, while Nexgn gives startups and mid-market teams SHA-256 sealing, TOTP 2FA, and REST APIs in minutes for $0–$19/mo."
+            "a": "Usually yes. OneSpan is built for tier-1 banking procurement, while Nexgn gives startups and mid-market teams external SHA-256 document hashing, TOTP 2FA, and REST APIs in minutes for $0–$19/mo."
           }
         }
       },
@@ -3758,7 +3804,7 @@
         "title": "Nexgn Public Beta Launch",
         "items": {
           "beta": {
-            "desc": "Launched Nexgn Public Beta with core PDF signature placement, SHA-256 tamper-evident Audit Certificates, and multi-signer email dispatch."
+            "desc": "Launched Nexgn Public Beta with core PDF signature placement, SHA-256 Audit Certificates for external verification, and multi-signer email dispatch."
           }
         },
         "links": {
@@ -3784,15 +3830,15 @@
       },
       "v1-1-0": {
         "date": "July 02, 2026",
-        "title": "REST API v2 Sandbox, Embedded Signing & SHA-256 Sealing Engine",
+        "title": "REST API v2 Sandbox, Embedded Signing & SHA-256 Hash Engine",
         "items": {
           "rest": {
             "title": "JSON REST API & Node/React SDKs:",
             "desc": "Released test-key (`nxg_test_`) sandbox environments alongside single-use embedded signing sessions for SaaS iframe integrations."
           },
           "sha256": {
-            "title": "Cryptographic Audit Sealing:",
-            "desc": "Added deterministic SHA-256 checksum computation over finalized PDFs paired with UTC timestamps and IPv4/IPv6 telemetry."
+            "title": "External SHA-256 Document Hashing:",
+            "desc": "Added deterministic SHA-256 checksum computation over finalized PDFs paired with UTC timestamps and IPv4/IPv6 telemetry for external hash checks."
           }
         },
         "links": {
@@ -3838,7 +3884,7 @@
       },
       "stack": {
         "title": "Core Engineering Stack & Technical Focus",
-        "desc": "Our production architecture spans React 19 + Rsbuild SSR/prerendering, virtualized pdf.js document canvases, Node.js REST APIs, MongoDB Atlas, AES-256-GCM cryptography, SHA-256 completion sealing, Google Drive BYOS OAuth sync, and zero-retention AI pipelines."
+        "desc": "Our production architecture spans React 19 + Rsbuild SSR/prerendering, virtualized pdf.js document canvases, Node.js REST APIs, MongoDB Atlas, AES-256-GCM cryptography, deterministic SHA-256 document hashing, Google Drive BYOS OAuth sync, and zero-retention AI pipelines."
       },
       "cta": "Introduce Yourself via Contact"
     },
@@ -3937,7 +3983,7 @@
         "b2": "Global privacy alignment: engineered for EU/UK GDPR, India DPDP Act 2023, US CCPA, South Korea PIPA, Brazil LGPD, and Israel Privacy Protection Law.",
         "b3": "Full workspace control: organizations may adopt core eSignature workflows with or without AI assistance."
       },
-      "banner": "Cryptographic SHA-256 sealing and forensic audit trails remain deterministic and completely independent from generative AI drafts."
+      "banner": "SHA-256 document hashing and audit trails remain deterministic and completely independent from generative AI drafts."
     },
     "oversight": {
       "navLabel": "Human in the Loop",

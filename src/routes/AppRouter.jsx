@@ -8,6 +8,7 @@ import Navbar from '../components/layout/Navbar'; // one navbar for every page
 import Footer from '../components/layout/Footer';
 import { ScrollToTop } from '../components/layout/ScrollToTop';
 import { ErrorBoundary } from '../components/layout/ErrorBoundary';
+import { registerNexgnWebMcpTools } from '../utils/webmcp';
 
 // ==========================================
 // ASYNC ROUTE SPLITTING (LAZY LOADING)
@@ -137,6 +138,7 @@ const LanguageWrapper = () => {
     }
     // Keep <html lang="..."> correct for SEO and screen readers
     document.documentElement.lang = lng;
+    return registerNexgnWebMcpTools(lng);
   }, [lng, isSupported, i18n]);
 
   // Unsupported or missing language prefix -> English, but keep the page the visitor asked for:
@@ -149,10 +151,13 @@ const LanguageWrapper = () => {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+      <a href="#main-content" className="skip-link">
+        {i18n.t('nav.skipToContent', 'Skip to main content')}
+      </a>
       <Navbar />
 
       {/* flex: 1 pushes the Footer to the bottom on short pages */}
-      <main style={{ flex: 1 }}>
+      <main id="main-content" tabIndex={-1} style={{ flex: 1 }}>
         {/* key={location.pathname}: React remounts the boundary on every URL change, which clears
             a previous error. Without it the error screen stays up after the user navigates
             elsewhere (the boundary keeps hasError=true) until a manual refresh. */}

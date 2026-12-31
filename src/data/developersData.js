@@ -146,7 +146,7 @@ export const GETTING_STARTED_TOPICS = [
     points: [
       'All requests and responses strictly use application/json (except multipart PDF uploads) over HTTPS TLS 1.3.',
       'Sandbox testing is free and unlimited with nxg_test_ keys—envelopes carry a diagonal sandbox watermark.',
-      'Live agreements execute with SHA-256 tamper-evident sealing, UTC telemetry, and optional VaultLink BYOS archival.',
+      'Live agreements execute with an externally verifiable SHA-256 document hash, UTC telemetry, and optional VaultLink BYOS archival.',
     ],
   },
   {
@@ -448,7 +448,7 @@ export const API_ENDPOINTS = [
     path: '/v2/agreements/{id}/certificate',
     scope: 'Scope: agreements:read',
     title: 'Download Executed PDF & Audit Certificate',
-    summary: 'Generates short-lived encrypted stream links for both the sealed PDF binary and standalone SHA-256 Audit Certificate.',
+    summary: 'Generates short-lived encrypted stream links for both the completed PDF binary and standalone SHA-256 Audit Certificate.',
     params: [
       { name: 'id', type: 'string', required: true, location: 'path', desc: 'Completed agreement ID.' },
     ],
@@ -792,7 +792,7 @@ export const WEBHOOK_EVENTS = [
   {
     name: 'agreement.completed',
     category: 'Agreement Lifecycle',
-    trigger: 'All required signers finished & SHA-256 hash sealed',
+    trigger: 'All required signers finished & SHA-256 document hash recorded',
     automation: 'Provision SaaS account, trigger invoice, unlock onboarding',
   },
   {
@@ -824,7 +824,7 @@ export const WEBHOOK_EVENTS = [
 export const SANDBOX_MATRIX_ROWS = [
   { capability: 'API Key Prefix', sandbox: 'nxg_test_', live: 'nxg_live_' },
   { capability: 'Monthly Quota Consumed', sandbox: '0 Envelopes (Unlimited)', live: 'Counts against Workspace Plan' },
-  { capability: 'PDF Output & Legality', sandbox: 'Diagonal "SANDBOX — NOT LEGALLY BINDING" watermark', live: 'Clean, legally binding, SHA-256 sealed' },
+  { capability: 'PDF Output & Legality', sandbox: 'Diagonal "SANDBOX — NOT LEGALLY BINDING" watermark', live: 'Clean, legally binding, external SHA-256 hash recorded' },
   { capability: 'Email & SMS OTP Delivery', sandbox: 'Captured in in-app Sandbox Inbox; universal test OTP 123456', live: 'Real Resend email & live SMS OTP dispatch' },
   { capability: 'Webhook Failure Simulator', sandbox: 'Trigger synthetic 200, 429, 500, and timeout events on demand', live: 'Real live lifecycle events only' },
   { capability: 'VaultLink Sync', sandbox: 'Simulates sync payload or writes to /Nexgn_Sandbox test folder', live: 'Production Google Drive / Dedicated Vault' },

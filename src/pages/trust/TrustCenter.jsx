@@ -59,7 +59,7 @@ const PILLAR_GROUPS = [
       {
         key: 'arch',
         title: 'Security Architecture',
-        desc: 'Encryption protocols, zero-trust workspace controls, SHA-256 sealing, and cloud infrastructure posture.',
+        desc: 'Encryption protocols, zero-trust workspace controls, external SHA-256 document hash verification, and cloud infrastructure posture.',
         to: '/trust/security',
         cta: 'Explore Architecture',
       },
@@ -154,8 +154,8 @@ const PIPELINE_STEPS = [
   {
     step: '04',
     Icon: FiHash,
-    title: 'SHA-256 Sealed',
-    detail: 'Final PDF + forensic Audit Certificate are sealed with a deterministic SHA-256 hash.',
+    title: 'SHA-256 Hash Recorded',
+    detail: 'Nexgn records a deterministic SHA-256 checksum on the Audit Certificate for external PDF verification (no embedded PDF signature).',
   },
   {
     step: '05',
@@ -178,8 +178,8 @@ const DEFENSES = [
   {
     key: 'integrity',
     Icon: FiHash,
-    title: 'Cryptographic Document Integrity',
-    text: 'Every executed agreement receives a SHA-256 checksum. Any post-signing byte or pixel edit breaks verification immediately.',
+    title: 'External SHA-256 Verification',
+    text: 'Every executed agreement records a SHA-256 checksum on its Certificate of Completion. Any post-signing file change can be detected externally by recomputing the PDF hash (Nexgn does not embed PKI PDF signatures).',
   },
   {
     key: 'byos',
@@ -485,7 +485,7 @@ const TrustCenter = () => {
             <p className={styles.lead} data-s="r">
               {tr(
                 'flow.lead',
-                'From initial upload to SHA-256 cryptographic sealing and Google Drive BYOS routing—zero unnecessary retention.'
+                'From initial upload to SHA-256 document hash recording and Google Drive BYOS routing—zero unnecessary retention.'
               )}
             </p>
           </header>

@@ -12,7 +12,13 @@ import {
   FiSliders,
   FiX,
 } from 'react-icons/fi';
-import { SEOHead, buildBreadcrumbs, buildArticleNode } from '../../components/seo/SEOHead';
+import {
+  SEOHead,
+  buildBreadcrumbs,
+  buildArticleNode,
+  buildSoftwareApplicationNode,
+  buildSpeakableNode,
+} from '../../components/seo/SEOHead';
 import { buildProductNode } from '../../utils/productSchema';
 import CtaBanner from '../../components/common/CtaBanner';
 import useSecurityAnimations from '../../hooks/useSecurityAnimations';
@@ -160,7 +166,7 @@ const AlternativesHub = ({ currentLng }) => {
       q: t('alternatives.hubFaqs.q1', 'What is the best transparent alternative to DocuSign and Adobe Sign?'),
       a: t(
         'alternatives.hubFaqs.a1',
-        'Nexgn offers flat-rate pricing ($0 Free, $9 Starter, $19/mo Business with 15 seats and unlimited envelopes), zero overage penalties, Google Drive BYOS storage ownership, and AES-256 + SHA-256 cryptographic sealing.'
+        'Nexgn offers flat-rate pricing ($0 Free, $9 Starter, $19/mo Business with 15 seats and unlimited envelopes), zero overage penalties, Google Drive BYOS storage ownership, and AES-256 encryption + external SHA-256 hash verification.'
       ),
     },
     {
@@ -610,26 +616,42 @@ export const AlternativeCompare = () => {
         dateModified: '2026-12-12',
         isPartOf: { '@id': 'https://nexgn.cloud/#website' },
         mainEntity: { '@id': `${pageUrl}#article` },
+        speakable: buildSpeakableNode(['h1', 'header p']),
       },
-      buildArticleNode({
-        url: pageUrl,
-        headline: seoTitle,
-        description: seoDescription,
-        inLanguage: currentLang,
-        datePublished: '2026-06-01',
-        dateModified: '2026-12-12',
-        section: 'Platform Comparisons',
-      }),
+      {
+        ...buildArticleNode({
+          url: pageUrl,
+          headline: seoTitle,
+          description: seoDescription,
+          inLanguage: currentLang,
+          datePublished: '2026-06-01',
+          dateModified: '2026-12-12',
+          section: 'Platform Comparisons',
+        }),
+        about: {
+          '@type': 'SoftwareApplication',
+          name: compData.name,
+          applicationCategory: 'BusinessApplication',
+        },
+      },
       buildBreadcrumbs(currentLang, [
         { name: t('nav.home', 'Home'), url: '/' },
         { name: t('nav.alternatives', 'Alternatives'), url: '/alternatives' },
         { name: `${t('alternatives.hero.title1', 'Nexgn vs')} ${compData.name}`, url: pagePath },
       ]),
+      buildSoftwareApplicationNode(currentLang),
       buildProductNode({
         url: pageUrl,
         name: 'Nexgn eSignature',
         description: seoDescription,
         pricingUrl: `https://nexgn.cloud/${currentLang}/pricing`,
+        specs: [
+          { label: 'Nexgn Pricing', value: '$0 Free · $9/mo Starter · $19/mo Business (15 seats)' },
+          { label: 'Business Envelope Quota', value: 'Unlimited Envelopes (No overage fees)' },
+          { label: `${compData.name} Starting Tier`, value: compData.startingPrice },
+          { label: `${compData.name} Envelope Limit`, value: compData.envelopeCap },
+          { label: 'Nexgn Storage', value: 'Google Drive BYOS + Dedicated Vault Beta (10GB/50GB)' },
+        ],
       }),
       {
         '@type': 'FAQPage',

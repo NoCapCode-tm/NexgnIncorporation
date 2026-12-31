@@ -1,0 +1,48 @@
+{
+  "specVersion": "1.0",
+  "entries": [
+    {
+      "identifier": "urn:air:nexgn.cloud:openapi",
+      "displayName": "Nexgn REST API v2 (OpenAPI 3.1)",
+      "type": "application/vnd.oai.openapi+json;version=3.1",
+      "url": "https://nexgn.cloud/openapi.json",
+      "representativeQueries": [
+        "How do I create and send an eSignature agreement via the Nexgn REST API v2?",
+        "How do normalized PDF coordinates xPct and yPct work in Nexgn?",
+        "How do I verify X-Nexgn-Signature HMAC-SHA256 webhooks?"
+      ]
+    },
+    {
+      "identifier": "urn:air:nexgn.cloud:api-catalog",
+      "displayName": "Nexgn RFC 9727 API Catalog",
+      "type": "application/linkset+json;profile=\"https://www.rfc-editor.org/info/rfc9727\"",
+      "url": "https://nexgn.cloud/.well-known/api-catalog",
+      "representativeQueries": [
+        "Where is the machine-readable Nexgn API documentation and OpenAPI spec?",
+        "What is the service status URL for api.nexgn.cloud?"
+      ]
+    },
+    {
+      "identifier": "urn:air:nexgn.cloud:llms-index",
+      "displayName": "Nexgn Documentation Index (llms.txt)",
+      "type": "text/markdown",
+      "url": "https://nexgn.cloud/llms.txt",
+      "representativeQueries": [
+        "What is Nexgn pricing across Free, Starter, and Business tiers?",
+        "Which regional eSignature laws does Nexgn support globally?",
+        "How does Nexgn Google Drive BYOS storage work?"
+      ]
+    },
+    {
+      "identifier": "urn:air:nexgn.cloud:llms-full",
+      "displayName": "Nexgn Consolidated Knowledge Base",
+      "type": "text/markdown",
+      "url": "https://nexgn.cloud/llms-full.txt",
+      "representativeQueries": [
+        "Compare Nexgn against DocuSign, Adobe Sign, and Dropbox Sign.",
+        "Explain Nexgn external SHA-256 document hash verification and audit certificates.",
+        "Does Nexgn train AI models on customer agreements?"
+      ]
+    }
+  ]
+}
